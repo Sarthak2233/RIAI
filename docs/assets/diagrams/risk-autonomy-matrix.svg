@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="420" viewBox="0 0 1040 420" role="img" aria-labelledby="risk-title risk-desc">
+  <title id="risk-title">Risk-Proportionate Autonomy and Approval Matrix</title>
+  <desc id="risk-desc">Four-row escalation chart showing how agent autonomy decreases while approval gates and post-workstream review depth increase across Low, Moderate, High, and Destructive risk tiers—never scaled by user proficiency.</desc>
+  <defs>
+    <style>
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1038" height="418" rx="16" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="48" y="42" class="mono" font-size="11" font-weight="600" fill="#B45309" letter-spacing="1.2">AUTONOMY &amp; BOUNDARIES  ·  ADR-0005</text>
+  <text x="48" y="70" class="sans" font-size="22" font-weight="700" fill="#0F172A">Guidance Depth Scales With Risk, Never With Proficiency</text>
+
+  <!-- Column headers -->
+  <g class="mono" font-size="10" font-weight="700" fill="#64748B" letter-spacing="0.8">
+    <text x="64" y="106">RISK TIER</text>
+    <text x="234" y="106">TYPICAL EXAMPLES</text>
+    <text x="518" y="106">AGENT AUTONOMY</text>
+    <text x="688" y="106">APPROVAL GATE</text>
+    <text x="858" y="106">REVIEW DEPTH</text>
+  </g>
+  <line x1="48" y1="116" x2="992" y2="116" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- Row 1: Low -->
+  <rect x="48" y="128" width="944" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="64" y="145" width="110" height="24" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="119" y="161" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#0F766E">LOW</text>
+  <text x="234" y="154" class="sans" font-size="12.5" font-weight="500" fill="#0F172A">Typo, copy edit, isolated</text>
+  <text x="234" y="170" class="sans" font-size="11.5" fill="#64748B">local helper or style fix</text>
+  <rect x="518" y="152" width="132" height="9" rx="4.5" fill="#E2E8F0"/>
+  <rect x="518" y="152" width="122" height="9" rx="4.5" fill="#0F766E"/>
+  <text x="688" y="161" class="sans" font-size="12" fill="#475569">None if intent clear</text>
+  <rect x="858" y="152" width="110" height="9" rx="4.5" fill="#E2E8F0"/>
+  <rect x="858" y="152" width="16" height="9" rx="4.5" fill="#94A3B8"/>
+
+  <!-- Row 2: Moderate -->
+  <rect x="48" y="196" width="944" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="64" y="213" width="110" height="24" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="119" y="229" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#2563EB">MODERATE</text>
+  <text x="234" y="222" class="sans" font-size="12.5" font-weight="500" fill="#0F172A">New endpoint, schema add,</text>
+  <text x="234" y="238" class="sans" font-size="11.5" fill="#64748B">caching, async job, refactor</text>
+  <rect x="518" y="220" width="132" height="9" rx="4.5" fill="#E2E8F0"/>
+  <rect x="518" y="220" width="88" height="9" rx="4.5" fill="#2563EB"/>
+  <text x="688" y="229" class="sans" font-size="12" fill="#334155">Confirm trade-offs</text>
+  <rect x="858" y="220" width="110" height="9" rx="4.5" fill="#E2E8F0"/>
+  <rect x="858" y="220" width="54" height="9" rx="4.5" fill="#2563EB"/>
+
+  <!-- Row 3: High -->
+  <rect x="48" y="264" width="944" height="58" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+  <rect x="64" y="281" width="110" height="24" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+  <text x="119" y="297" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#B45309">HIGH</text>
+  <text x="234" y="290" class="sans" font-size="12.5" font-weight="500" fill="#0F172A">Auth, payments, PII, public</text>
+  <text x="234" y="306" class="sans" font-size="11.5" fill="#78350F">API contract, prod config</text>
+  <rect x="518" y="288" width="132" height="9" rx="4.5" fill="#FDE68A"/>
+  <rect x="518" y="288" width="44" height="9" rx="4.5" fill="#B45309"/>
+  <text x="688" y="297" class="sans" font-size="12" font-weight="600" fill="#92400E">Explicit approval</text>
+  <rect x="858" y="288" width="110" height="9" rx="4.5" fill="#FDE68A"/>
+  <rect x="858" y="288" width="88" height="9" rx="4.5" fill="#B45309"/>
+
+  <!-- Row 4: Destructive -->
+  <rect x="48" y="332" width="944" height="58" rx="10" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1.25"/>
+  <rect x="64" y="349" width="110" height="24" rx="6" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="1"/>
+  <text x="119" y="365" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#BE123C">DESTRUCTIVE</text>
+  <text x="234" y="358" class="sans" font-size="12.5" font-weight="500" fill="#881337">Data deletion, prod deploy,</text>
+  <text x="234" y="374" class="sans" font-size="11.5" fill="#9F1239">irreversible migration/call</text>
+  <rect x="518" y="356" width="132" height="9" rx="4.5" fill="#FECDD3"/>
+  <rect x="518" y="356" width="14" height="9" rx="4.5" fill="#BE123C"/>
+  <text x="688" y="365" class="sans" font-size="12" font-weight="700" fill="#9F1239">Gate before run</text>
+  <rect x="858" y="356" width="110" height="9" rx="4.5" fill="#FECDD3"/>
+  <rect x="858" y="356" width="110" height="9" rx="4.5" fill="#BE123C"/>
+</svg>

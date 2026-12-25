@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="370" viewBox="0 0 1040 370" role="img" aria-labelledby="state-title state-desc">
+  <title id="state-title">Strict Separation of User State and Project State</title>
+  <desc id="state-desc">Side-by-side diagram contrasting the local-only User Interaction Profile (never committed to Git) and the optional Project Context (codebase facts, team-shareable), separated by a hard boundary with a zero-secrets and zero-telemetry guarantee.</desc>
+  <defs>
+    <style>
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1038" height="368" rx="16" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="48" y="42" class="mono" font-size="11" font-weight="600" fill="#2563EB" letter-spacing="1.2">DATA &amp; PRIVACY BOUNDARY  ·  ADR-0003</text>
+  <text x="48" y="70" class="sans" font-size="22" font-weight="700" fill="#0F172A">User State and Project State Never Mix</text>
+
+  <!-- Left Card: User Interaction Profile -->
+  <rect x="48" y="98" width="440" height="196" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.25"/>
+  <circle cx="80" cy="130" r="15" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <circle cx="80" cy="126" r="4.5" fill="none" stroke="#2563EB" stroke-width="1.6"/>
+  <path d="M72 138a8 8 0 0 1 16 0" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="106" y="128" class="sans" font-size="15.5" font-weight="700" fill="#0F172A">User Interaction Profile</text>
+  <text x="106" y="144" class="sans" font-size="11.5" fill="#3B82F6">About the human — optional &amp; local-only</text>
+
+  <rect x="68" y="162" width="400" height="28" rx="7" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="80" y="180" class="mono" font-size="11" fill="#1E3A8A">~/.config/right-interaction/profile.json</text>
+
+  <text x="72" y="214" class="sans" font-size="12.5" fill="#334155">· Concept-level evidence states &amp; confidence</text>
+  <text x="72" y="234" class="sans" font-size="12.5" fill="#334155">· Communication depth &amp; override preferences</text>
+  <text x="72" y="254" class="sans" font-size="12.5" fill="#334155">· User owns, edits, pauses, or deletes anytime</text>
+
+  <rect x="72" y="264" width="142" height="20" rx="5" fill="#BE123C"/>
+  <text x="143" y="278" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.6">NEVER COMMIT TO GIT</text>
+
+  <!-- Center Hard Separation Divider -->
+  <line x1="520" y1="100" x2="520" y2="292" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <rect x="498" y="178" width="44" height="36" rx="9" fill="#0F172A"/>
+  <text x="520" y="203" text-anchor="middle" class="sans" font-size="20" font-weight="700" fill="#5EEAD4">≠</text>
+
+  <!-- Right Card: Project Context -->
+  <rect x="552" y="98" width="440" height="196" rx="14" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.25"/>
+  <circle cx="584" cy="130" r="15" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1"/>
+  <rect x="577" y="123" width="14" height="14" rx="2" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+  <line x1="577" y1="128" x2="591" y2="128" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="610" y="128" class="sans" font-size="15.5" font-weight="700" fill="#0F172A">Project Context</text>
+  <text x="610" y="144" class="sans" font-size="11.5" fill="#0F766E">About the codebase — optional &amp; shareable</text>
+
+  <rect x="572" y="162" width="400" height="28" rx="7" fill="#FFFFFF" stroke="#CCFBF1" stroke-width="1"/>
+  <text x="584" y="180" class="mono" font-size="11" fill="#134E4A">.right-interaction/project-context.md</text>
+
+  <text x="576" y="214" class="sans" font-size="12.5" fill="#334155">· Architecture, runtime, frameworks &amp; modules</text>
+  <text x="576" y="234" class="sans" font-size="12.5" fill="#334155">· Data stores, conventions &amp; known constraints</text>
+  <text x="576" y="254" class="sans" font-size="12.5" fill="#334155">· Recorded debt, risks &amp; key ADRs</text>
+
+  <rect x="576" y="264" width="174" height="20" rx="5" fill="#0F766E"/>
+  <text x="663" y="278" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.6">TEAM-SHAREABLE IN GIT</text>
+
+  <!-- Bottom Guarantee Bar -->
+  <rect x="48" y="310" width="944" height="40" rx="10" fill="#0F172A"/>
+  <text x="520" y="335" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#F8FAFC" letter-spacing="0.9">ZERO SECRETS   ·   ZERO PII   ·   ZERO RAW TRANSCRIPTS   ·   ZERO TELEMETRY   ·   WORKS STATELESSLY</text>
+</svg>

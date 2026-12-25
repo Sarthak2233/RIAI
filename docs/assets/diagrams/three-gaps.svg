@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="440" viewBox="0 0 1040 440" role="img" aria-labelledby="gaps-title gaps-desc">
+  <title id="gaps-title">The Three Dimensions of the Human-AI Engineering Gap</title>
+  <desc id="gaps-desc">Three column infographic showing the technical knowledge gap, contextual reasoning gap, and interaction gap, followed by a side-by-side comparison of literal fulfillment versus RIAI guidance on an order-shipped notification request.</desc>
+  <defs>
+    <style>
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1038" height="438" rx="16" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="48" y="42" class="mono" font-size="11" font-weight="600" fill="#2563EB" letter-spacing="1.2">PROBLEM STATEMENT</text>
+  <text x="48" y="70" class="sans" font-size="22" font-weight="700" fill="#0F172A">Three Reinforcing Gaps in AI-Assisted Engineering</text>
+
+  <!-- Gap 1 -->
+  <rect x="48" y="96" width="298" height="154" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.25"/>
+  <rect x="64" y="96" width="266" height="4" rx="2" fill="#2563EB"/>
+  <text x="72" y="128" class="mono" font-size="10.5" font-weight="600" fill="#2563EB" letter-spacing="0.8">GAP 01</text>
+  <text x="72" y="154" class="sans" font-size="16" font-weight="700" fill="#0F172A">Technical Knowledge</text>
+  <text x="72" y="178" class="sans" font-size="12.5" fill="#475569">Users may not know the CS concepts,</text>
+  <text x="72" y="196" class="sans" font-size="12.5" fill="#475569">failure modes, or vocabulary behind</text>
+  <text x="72" y="214" class="sans" font-size="12.5" fill="#475569">a seemingly simple feature request.</text>
+  <text x="72" y="236" class="mono" font-size="10.5" fill="#94A3B8">idempotency · retries · DLQ · indexes</text>
+
+  <!-- Gap 2 -->
+  <rect x="371" y="96" width="298" height="154" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.25"/>
+  <rect x="387" y="96" width="266" height="4" rx="2" fill="#B45309"/>
+  <text x="395" y="128" class="mono" font-size="10.5" font-weight="600" fill="#B45309" letter-spacing="0.8">GAP 02</text>
+  <text x="395" y="154" class="sans" font-size="16" font-weight="700" fill="#0F172A">Contextual Reasoning</text>
+  <text x="395" y="178" class="sans" font-size="12.5" fill="#475569">Hard to see how one isolated change</text>
+  <text x="395" y="196" class="sans" font-size="12.5" fill="#475569">ripples into existing modules, data</text>
+  <text x="395" y="214" class="sans" font-size="12.5" fill="#475569">consistency, security, or future scale.</text>
+  <text x="395" y="236" class="mono" font-size="10.5" fill="#94A3B8">coupling · boundaries · blast radius</text>
+
+  <!-- Gap 3 -->
+  <rect x="694" y="96" width="298" height="154" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.25"/>
+  <rect x="710" y="96" width="266" height="4" rx="2" fill="#0F766E"/>
+  <text x="718" y="128" class="mono" font-size="10.5" font-weight="600" fill="#0F766E" letter-spacing="0.8">GAP 03</text>
+  <text x="718" y="154" class="sans" font-size="16" font-weight="700" fill="#0F172A">Interaction Gap</text>
+  <text x="718" y="178" class="sans" font-size="12.5" fill="#475569">Unclear how to turn real intent into</text>
+  <text x="718" y="196" class="sans" font-size="12.5" fill="#475569">constraints, trade-off decisions, or</text>
+  <text x="718" y="214" class="sans" font-size="12.5" fill="#475569">post-workstream review questions.</text>
+  <text x="718" y="236" class="mono" font-size="10.5" fill="#94A3B8">constraints · approval · review</text>
+
+  <!-- Subtle plus markers between gaps -->
+  <circle cx="358.5" cy="173" r="10" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="1.2"/>
+  <path d="M354.5 173h8M358.5 169v8" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="681.5" cy="173" r="10" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="1.2"/>
+  <path d="M677.5 173h8M681.5 169v8" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Example comparison section -->
+  <text x="48" y="284" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="0.9">EXAMPLE REQUEST  ·  “SEND AN EMAIL WHEN AN ORDER SHIPS”</text>
+
+  <!-- Before card -->
+  <rect x="48" y="298" width="446" height="114" rx="12" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1.25"/>
+  <circle cx="76" cy="326" r="10" fill="#BE123C"/>
+  <path d="M72.5 322.5l7 7M79.5 322.5l-7 7" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="96" y="330.5" class="sans" font-size="13.5" font-weight="700" fill="#881337">Literal Fulfillment (Conventional Agent)</text>
+  <text x="70" y="358" class="sans" font-size="12.5" fill="#475569">Sends email inline inside the checkout/shipping request handler.</text>
+  <text x="70" y="378" class="sans" font-size="12.5" fill="#9F1239">Misses: latency spikes · provider outages · duplicate emails ·</text>
+  <text x="70" y="396" class="sans" font-size="12.5" fill="#9F1239">retry policy · existing background workers · user preferences.</text>
+
+  <!-- Arrow between before and after -->
+  <line x1="502" y1="355" x2="536" y2="355" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <!-- After card -->
+  <rect x="546" y="298" width="446" height="114" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.25"/>
+  <circle cx="574" cy="326" r="10" fill="#0F766E"/>
+  <path d="M570 326l2.8 2.8 5.4-5.6" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="594" y="330.5" class="sans" font-size="13.5" font-weight="700" fill="#134E4A">Guided Decision (With RIAI)</text>
+  <text x="568" y="358" class="sans" font-size="12.5" fill="#334155">Inspects order workflow &amp; workers first; surfaces hidden trade-offs.</text>
+  <text x="568" y="378" class="sans" font-size="12.5" fill="#0F766E">Recommends async delivery + idempotency + retries, explains why</text>
+  <text x="568" y="396" class="sans" font-size="12.5" fill="#0F766E">in plain language, gets approval, then reviews residual risks.</text>
+</svg>

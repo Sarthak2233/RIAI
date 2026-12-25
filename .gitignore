@@ -1,0 +1,28 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Environment & secrets (never commit)
+.env
+.env.*
+*.pem
+*.key
+
+# Node / validation scripts (when added)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Personal RIAI user profiles (never commit by default)
+.right-interaction/user-profile.json
+**/user-profile.json
+profile.local.json
+
+# Evaluation scratch outputs
+evals/results/*
+!evals/results/.gitkeep

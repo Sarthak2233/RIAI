@@ -12,13 +12,13 @@
 
 # 0. Executive Summary
 
-Right Interaction with AI (RIA) is an open-source framework that helps people collaborate with AI coding agents more effectively while preserving strong engineering standards.
+Right Interaction with AI (RIAI) is an open-source framework that helps people collaborate with AI coding agents more effectively while preserving strong engineering standards.
 
 The central problem is not simply that users need better prompts. The deeper problem is that users often do not know which technical questions, architectural concerns, risks, constraints, and trade-offs are hidden inside the feature they are asking an AI agent to build.
 
 A capable agent may fulfil a request while leaving important considerations unexplored. The user may not know enough computer science or software engineering vocabulary to challenge the approach, identify missing requirements, or ask the next important question. The result can be code that appears complete but is poorly aligned with the wider project, its users, its operating environment, or its likely future needs.
 
-RIA addresses this through three cooperating systems:
+RIAI addresses this through three cooperating systems:
 
 1. **Engineering Intelligence** — maintains consistent engineering expectations and guides the agent through relevant technical reasoning.
 2. **Project Intelligence** — encourages the agent to understand the actual repository, architecture, constraints, conventions, and user workflows before recommending implementation choices.
@@ -29,7 +29,7 @@ The first product should be a portable collection of standards-based agent skill
 The first public experience should be close to:
 
 ```bash
-npx skills add <owner>/right-interaction --skill right-interaction
+npx skills add Sarthak2233/RIAI --skill right-interaction
 ```
 
 The exact repository owner and skill names will be selected when the project is created. The command above is a proposed installation shape, not a live package or repository.
@@ -82,7 +82,7 @@ The estimate intentionally excludes building a hosted dashboard, user accounts, 
 
 Make high-quality engineering reasoning more accessible to anyone building software with AI coding agents, regardless of their current technical experience.
 
-RIA should help agents:
+RIAI should help agents:
 
 - Understand what the user is actually trying to accomplish.
 - Discover important decisions hidden inside a seemingly simple request.
@@ -186,7 +186,7 @@ Example:
 
 - User intent: customers should receive an order-shipped notification.
 - Proposed implementation: send an email inside the HTTP request handler.
-- RIA behaviour: understand the outcome, inspect the current system, identify delivery and failure requirements, then explain whether synchronous or asynchronous processing is appropriate.
+- RIAI behaviour: understand the outcome, inspect the current system, identify delivery and failure requirements, then explain whether synchronous or asynchronous processing is appropriate.
 
 The agent should not blindly replace user intent with its own product ideas. It should make the distinction visible when it affects the solution.
 
@@ -235,7 +235,7 @@ The agent should scale analysis according to:
 
 ## 2.5 Explain without interrupting
 
-RIA should teach in context, not turn normal development into a lecture or examination.
+RIAI should teach in context, not turn normal development into a lecture or examination.
 
 - Explain a concept when it is necessary to make a decision understandable.
 - Use a short analogy when it improves comprehension.
@@ -260,7 +260,7 @@ Require clear user authorization for actions such as:
 
 Engineering quality does not mean choosing the most sophisticated architecture.
 
-RIA should prefer the simplest approach that adequately satisfies current needs and known constraints while leaving sensible room for future change. It should explain when a more advanced design is justified and what evidence would trigger revisiting the simpler design.
+RIAI should prefer the simplest approach that adequately satisfies current needs and known constraints while leaving sensible room for future change. It should explain when a more advanced design is justified and what evidence would trigger revisiting the simpler design.
 
 ## 2.8 Separate facts, assumptions and recommendations
 
@@ -292,13 +292,13 @@ Reference:
 The preferred first command should use the existing `skills` CLI:
 
 ```bash
-npx skills add <owner>/right-interaction --skill right-interaction
+npx skills add Sarthak2233/RIAI --skill right-interaction
 ```
 
 For a collection of optional skills, the user may install selected skills using repeated `--skill` flags where supported by the CLI:
 
 ```bash
-npx skills add <owner>/right-interaction \
+npx skills add Sarthak2233/RIAI \
   --skill right-interaction \
   --skill engineering-review \
   --skill database-engineering
@@ -326,7 +326,7 @@ A custom installer creates ongoing responsibilities:
 - Conflict detection with existing skills.
 - Support for new agents and changed paths.
 
-The existing Skills CLI already solves much of the distribution problem. RIA should focus its early engineering effort on interaction quality and skill effectiveness.
+The existing Skills CLI already solves much of the distribution problem. RIAI should focus its early engineering effort on interaction quality and skill effectiveness.
 
 A branded CLI can be considered after v1.0 if it provides meaningful value beyond wrapping `npx skills add`.
 
@@ -351,7 +351,7 @@ Maintain a compatibility matrix based on tested versions and observed behaviour.
 Start with one repository. Avoid a monorepo until code volume or independent package release needs justify it.
 
 ```text
-right-interaction/
+RIAI/
 ├── README.md
 ├── LICENSE
 ├── CONTRIBUTING.md
@@ -855,7 +855,7 @@ This is the mandatory entry point.
 
 Responsibilities:
 
-- Establish the RIA mission and invariants.
+- Establish the RIAI mission and invariants.
 - Apply the interaction lifecycle.
 - Adapt explanations using evidence.
 - Preserve user agency.
@@ -1079,7 +1079,7 @@ Each phase includes its objective, tasks, deliverables, and exit criteria. Treat
 ## Phase 0 — Product discovery and problem validation
 
 **Target:** Release `0.0.1`  
-**Purpose:** Establish that RIA is solving the right problem before building a large repository.
+**Purpose:** Establish that RIAI is solving the right problem before building a large repository.
 
 ### Tasks
 
@@ -1088,7 +1088,7 @@ Each phase includes its objective, tasks, deliverables, and exit criteria. Treat
 - Describe at least three user personas: learner, independent developer and experienced engineer.
 - Collect 10–15 realistic feature requests that reveal hidden engineering considerations.
 - For each request, write what a conventional coding agent might overlook.
-- Define the outcome RIA should improve: decision quality, communication clarity, risk identification, user understanding and reduced unnecessary rework.
+- Define the outcome RIAI should improve: decision quality, communication clarity, risk identification, user understanding and reduced unnecessary rework.
 - Define explicit non-goals.
 - Choose the initial open-source license after considering the project's desired reuse model.
 - Decide how contributions and attribution will work.
@@ -1209,7 +1209,7 @@ Each phase includes its objective, tasks, deliverables, and exit criteria. Treat
 ## Phase 4 — Core interaction skill design
 
 **Target:** Prepare `0.2.0`  
-**Purpose:** Translate the RIA philosophy into instructions an agent can actually follow.
+**Purpose:** Translate the RIAI philosophy into instructions an agent can actually follow.
 
 ### Tasks
 
@@ -1457,8 +1457,8 @@ Each phase includes its objective, tasks, deliverables, and exit criteria. Treat
 - Evaluate beginner, mixed-proficiency and advanced profiles.
 - Evaluate absent, valid and malformed profile states.
 - Evaluate simple, moderate and high-risk tasks.
-- Define a baseline run without RIA.
-- Define a run with RIA.
+- Define a baseline run without RIAI.
+- Define a run with RIAI.
 - Record model, agent, version, environment and date.
 - Use human review for qualitative results.
 - Avoid treating LLM-as-judge scores as ground truth.
@@ -1479,7 +1479,7 @@ Do not claim support for an agent until the relevant version has been tested. Ex
 ### Deliverables
 
 - Evaluation scenarios and rubrics.
-- Baseline and RIA comparison report.
+- Baseline and RIAI comparison report.
 - Compatibility matrix.
 - Known limitations page.
 
@@ -1534,7 +1534,7 @@ Do not claim support for an agent until the relevant version has been tested. Ex
 
 ### Tasks
 
-- Install RIA into one or more real development repositories.
+- Install RIAI into one or more real development repositories.
 - Use it across at least three different workstream types.
 - Include a feature implementation, a refactor and a bug fix.
 - Record cases where the agent asked unnecessary questions.
@@ -1554,7 +1554,7 @@ Do not claim support for an agent until the relevant version has been tested. Ex
 
 ### Exit criteria
 
-- At least one real project has completed multiple workstreams with RIA.
+- At least one real project has completed multiple workstreams with RIAI.
 - Major workflow friction has been addressed.
 - Known limitations are documented.
 - No critical privacy or destructive-action issue remains open.
@@ -1643,7 +1643,7 @@ Do not claim support for an agent until the relevant version has been tested. Ex
 
 ### v1.0 promise
 
-RIA v1.0 promises:
+RIAI v1.0 promises:
 
 - A portable, agent-skill-based core interaction framework.
 - Consistent engineering-quality principles independent of user level.
@@ -1654,7 +1654,7 @@ RIA v1.0 promises:
 - A documented initial engineering skill library.
 - Honest compatibility and persistence limitations.
 
-RIA v1.0 does **not** promise:
+RIAI v1.0 does **not** promise:
 
 - Perfect detection of user expertise.
 - Guaranteed memory persistence in every coding agent.
@@ -1693,7 +1693,7 @@ Consider an optional runtime if real users need:
 - `ri profile reset` — reset the profile after confirmation.
 - `ri profile export` and `ri profile import` — user-controlled migration.
 - `ri validate` — validate profile and project context files.
-- `ri skills list` — show available RIA skill packs.
+- `ri skills list` — show available RIAI skill packs.
 
 These are future candidates, not v1.0 requirements.
 
@@ -1777,7 +1777,7 @@ Skill instructions are not a conventional compiled API, but they still create co
 
 # 10. Testing and Evaluation Strategy
 
-RIA's hardest quality question is not “does the Markdown parse?” It is “does the agent interact and reason better without becoming slower, noisier or overbearing?”
+RIAI's hardest quality question is not “does the Markdown parse?” It is “does the agent interact and reason better without becoming slower, noisier or overbearing?”
 
 Use several layers of testing.
 
@@ -1846,10 +1846,10 @@ Every scenario should define:
 
 For selected scenarios, compare:
 
-1. Agent without RIA.
-2. Agent with RIA core only.
-3. Agent with RIA core plus relevant domain skills.
-4. Agent with RIA plus different user profiles.
+1. Agent without RIAI.
+2. Agent with RIAI core only.
+3. Agent with RIAI core plus relevant domain skills.
+4. Agent with RIAI plus different user profiles.
 
 Record:
 
@@ -1939,7 +1939,7 @@ These are project targets, not scientifically validated benchmarks. Adjust them 
 
 # 12. Security, Privacy and Trust Model
 
-RIA influences how agents reason and interact with project files. It must be conservative about permissions and persistent data.
+RIAI influences how agents reason and interact with project files. It must be conservative about permissions and persistent data.
 
 ## 12.1 Threats to consider
 
@@ -1968,7 +1968,7 @@ RIA influences how agents reason and interact with project files. It must be con
 
 ## 12.3 Instruction precedence
 
-RIA must not claim to override system instructions, platform rules, security constraints or explicit project policies. It is an additional guidance layer. The agent must respect higher-priority instructions and communicate conflicts when they affect the task.
+RIAI must not claim to override system instructions, platform rules, security constraints or explicit project policies. It is an additional guidance layer. The agent must respect higher-priority instructions and communicate conflicts when they affect the task.
 
 ## 12.4 Sensitive/high-impact domains
 
@@ -1986,7 +1986,7 @@ Documentation is part of the product because users need to understand what the f
 
 Must answer:
 
-- What problem does RIA solve?
+- What problem does RIAI solve?
 - How is it different from a prompt library?
 - How does it preserve engineering standards?
 - How does adaptive communication work?
@@ -2140,7 +2140,7 @@ A long-lived development branch is not necessary for a small repository unless c
 
 | Risk | Why it matters | Mitigation |
 |---|---|---|
-| RIA becomes a generic prompt collection | No durable differentiation | Build operational interaction protocols and evaluation scenarios |
+| RIAI becomes a generic prompt collection | No durable differentiation | Build operational interaction protocols and evaluation scenarios |
 | Skills become excessively large | Context overhead and weak activation | Use progressive disclosure and focused references |
 | Framework over-questions users | Slows normal development | Risk-proportionate interaction and simple-task evaluations |
 | Engineering guidance becomes dogmatic | Can damage project fit | Require project evidence and explain trade-offs |
@@ -2349,7 +2349,7 @@ Right Interaction with AI will have achieved its initial purpose when a user can
 9. Reviews material consequences after the workstream.
 10. Helps the user develop technical judgment through the process of building software.
 
-The long-term ambition is not to make users dependent on RIA. It is to help users become increasingly capable collaborators with AI systems.
+The long-term ambition is not to make users dependent on RIAI. It is to help users become increasingly capable collaborators with AI systems.
 
 **The defining promise remains: AI should adapt to the human without compromising the engineering.**
 

@@ -1,1 +1,80 @@
-# RIAI
+# Right Interaction with AI (RIAI)
+
+> **Adapt the explanation, not the engineering standard.**
+
+![Right Interaction with AI overview diagram showing user request flowing through Inspect, Surface, Adapt, and Review to better software](docs/assets/diagrams/hero-overview.svg)
+
+**Right Interaction with AI (RIAI)** is an open, agent-agnostic engineering intelligence and interaction framework distributed as portable Agent Skills.
+
+It helps AI coding agents guide users toward sound architectural, security, reliability, and product decisions—**especially when the user doesn't yet know which technical questions to ask.**
+
+> [!NOTE]
+> **Status:** Pre-PRD Governance Foundation (`0.0.1`). Foundational governance documents and Architecture Decision Records (ADRs) are in place. Next milestone: Tier 4 skill authoring spec & evaluation rubrics, followed by the v0.1 PRD/TRD and the `right-interaction` core skill.
+
+---
+
+## Why RIAI Exists
+
+AI coding agents can build complex software quickly, but they rarely challenge whether a literal request is right for the whole system. That creates a growing gap:
+
+- **Technical knowledge gap:** Not knowing the CS concepts, failure modes, or terminology behind a feature request.
+- **Contextual reasoning gap:** Missing how one change affects existing architecture, data integrity, security, or future scale.
+- **Interaction gap:** Not knowing what constraints to set—or what to review after a workstream finishes.
+
+**RIAI is not a prompt library and not a static checklist.** It equips the *agent* to inspect context first, surface hidden engineering decisions proportionally to risk, teach in context without lecturing, preserve user agency, and run targeted **post-workstream reviews**.
+
+---
+
+## Core Design at a Glance
+
+- **Three separate systems:** *Engineering Intelligence*, *Project Intelligence*, and *Adaptive Interaction* — see [System Architecture](docs/architecture.md).
+- **Invariant engineering quality:** Concept-level communication adapts to the user; security, integrity, reliability, testing honesty, and maintainability never drop.
+- **Risk-proportionate guidance:** Low-risk edits stay fast; moderate/high/destructive workstreams get scaled scrutiny and human approval gates.
+- **Local-first & zero telemetry:** Works statelessly in a single session; optional local profile stays separate from project context.
+- **Agent-agnostic:** Distributed as standard Agent Skills (`SKILL.md` + on-demand `references/`), no required runtime or cloud in v1.0.
+
+---
+
+## Documentation Map
+
+### Tier 1 — Charter & Intent
+- [Problem Statement](docs/problem-statement.md)
+- [Philosophy & Core Principles](docs/philosophy.md)
+- [Personas & Proficiency Levels](docs/personas.md)
+- [Glossary](docs/glossary.md)
+
+### Tier 2 — Architecture, Policies & ADRs
+- [System Architecture Charter](docs/architecture.md)
+- [Autonomy & Decision Boundaries](docs/governance/autonomy-and-boundaries.md)
+- [Instruction Precedence & Conflict Policy](docs/governance/instruction-precedence.md)
+- [Privacy & Data Governance](docs/privacy-and-data.md)
+- Architecture Decision Records:
+  - [ADR-0001: Agent-Skills-First Distribution](docs/decisions/0001-agent-skills-first.md)
+  - [ADR-0002: No Required Runtime or Cloud Service in v1.0](docs/decisions/0002-no-runtime-in-v1.md)
+  - [ADR-0003: Separate User State and Project State](docs/decisions/0003-separate-user-and-project-state.md)
+  - [ADR-0004: Adapt Communication, Never Engineering Quality](docs/decisions/0004-adapt-communication-not-quality.md)
+  - [ADR-0005: Risk-Proportionate Guidance](docs/decisions/0005-risk-proportionate-guidance.md)
+  - [ADR-0006: Post-Workstream Review Model](docs/decisions/0006-post-workstream-review-model.md)
+
+### Tier 3 — Governance & Planning
+- [GOVERNANCE.md](GOVERNANCE.md) — decision process & skill maturity lifecycle
+- [CONTRIBUTING.md](CONTRIBUTING.md) — how to contribute & Definition of Done
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- [SECURITY.md](SECURITY.md) — reporting & threat boundaries
+- [ROADMAP.md](ROADMAP.md) — concise milestone summary
+- [CHANGELOG.md](CHANGELOG.md)
+- Master reference: [RIGHT_INTERACTION_IMPLEMENTATION_ROADMAP.md](RIGHT_INTERACTION_IMPLEMENTATION_ROADMAP.md)
+
+---
+
+## Limitations (Current Phase)
+
+- No installable `skills/` package has been published yet.
+- Compatibility matrices will only list agents and versions that have actually been tested.
+- RIAI guidance does not replace formal security audits, legal/compliance reviews, or specialist sign-off on high-impact systems (auth, payments, PII, production infrastructure).
+
+---
+
+## License
+
+[MIT](LICENSE) © 2026 Sarthak2233 (Right Interaction with AI)

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="360" viewBox="0 0 1040 360" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Right Interaction with AI Overview</title>
+  <desc id="hero-desc">Flow diagram showing how a user request passes through RIAI's four-part reasoning loop to produce sound software and stronger developer judgment while keeping engineering standards invariant.</desc>
+  <defs>
+    <style>
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Outer card -->
+  <rect x="1" y="1" width="1038" height="358" rx="16" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Eyebrow & Title -->
+  <text x="48" y="42" class="mono" font-size="11" font-weight="600" fill="#2563EB" letter-spacing="1.2">RIGHT INTERACTION WITH AI  ·  RIAI</text>
+  <text x="48" y="70" class="sans" font-size="22" font-weight="700" fill="#0F172A">From Literal Requests to Sound Engineering Decisions</text>
+
+  <!-- Stage 1: User Request -->
+  <rect x="48" y="104" width="212" height="162" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.25"/>
+  <circle cx="80" cy="136" r="14" fill="#F1F5F9"/>
+  <path d="M74 136h12M74 131h12M74 141h8" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="104" y="140" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="0.8">01 · INPUT</text>
+  <text x="68" y="176" class="sans" font-size="16" font-weight="700" fill="#0F172A">User Request</text>
+  <text x="68" y="200" class="sans" font-size="12.5" fill="#475569">“Add email notifications</text>
+  <text x="68" y="218" class="sans" font-size="12.5" fill="#475569">when an order ships.”</text>
+  <rect x="68" y="234" width="132" height="20" rx="6" fill="#F1F5F9"/>
+  <text x="78" y="248" class="sans" font-size="10.5" font-weight="500" fill="#475569">Intent, not full spec yet</text>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="264" y1="185" x2="298" y2="185" stroke="#2563EB" stroke-width="1.75" marker-end="url(#arrow-blue)"/>
+
+  <!-- Stage 2: RIAI Layer -->
+  <rect x="304" y="104" width="432" height="162" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.25"/>
+  <text x="326" y="130" class="mono" font-size="10.5" font-weight="600" fill="#2563EB" letter-spacing="0.8">02 · RIAI GUIDANCE LAYER</text>
+  <text x="716" y="130" text-anchor="end" class="sans" font-size="11" font-weight="500" fill="#3B82F6">Risk-proportionate</text>
+
+  <!-- 4 Mini Cards inside Stage 2 -->
+  <!-- Inspect -->
+  <rect x="324" y="146" width="90" height="98" rx="9" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1"/>
+  <circle cx="369" cy="176" r="14" fill="#EFF6FF"/>
+  <circle cx="367" cy="174" r="5" fill="none" stroke="#2563EB" stroke-width="1.6"/>
+  <line x1="371" y1="178" x2="375" y2="182" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="369" y="208" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#0F172A">Inspect</text>
+  <text x="369" y="224" text-anchor="middle" class="sans" font-size="10.5" fill="#64748B">Real repo</text>
+  <text x="369" y="236" text-anchor="middle" class="sans" font-size="10.5" fill="#64748B">context</text>
+
+  <!-- Mini arrow -->
+  <line x1="416" y1="195" x2="423" y2="195" stroke="#93C5FD" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+
+  <!-- Surface -->
+  <rect x="425" y="146" width="90" height="98" rx="9" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1"/>
+  <circle cx="470" cy="176" r="14" fill="#FFFBEB"/>
+  <path d="M470 169v8M470 181.5v.5" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="470" y="208" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#0F172A">Surface</text>
+  <text x="470" y="224" text-anchor="middle" class="sans" font-size="10.5" fill="#64748B">Hidden</text>
+  <text x="470" y="236" text-anchor="middle" class="sans" font-size="10.5" fill="#64748B">decisions</text>
+
+  <!-- Mini arrow -->
+  <line x1="517" y1="195" x2="524" y2="195" stroke="#93C5FD" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+
+  <!-- Adapt -->
+  <rect x="526" y="146" width="90" height="98" rx="9" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1"/>
+  <circle cx="571" cy="176" r="14" fill="#EFF6FF"/>
+  <path d="M565 181l4-8 4 5 3-3" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="571" y="208" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#0F172A">Adapt</text>
+  <text x="571" y="224" text-anchor="middle" class="sans" font-size="10.5" fill="#64748B">Explain to</text>
+  <text x="571" y="236" text-anchor="middle" class="sans" font-size="10.5" fill="#64748B">the human</text>
+
+  <!-- Mini arrow -->
+  <line x1="618" y1="195" x2="625" y2="195" stroke="#93C5FD" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+
+  <!-- Review -->
+  <rect x="627" y="146" width="90" height="98" rx="9" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1"/>
+  <circle cx="672" cy="176" r="14" fill="#F0FDFA"/>
+  <path d="M666 176l4 4 8-8" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="672" y="208" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#0F172A">Review</text>
+  <text x="672" y="224" text-anchor="middle" class="sans" font-size="10.5" fill="#64748B">After the</text>
+  <text x="672" y="236" text-anchor="middle" class="sans" font-size="10.5" fill="#64748B">workstream</text>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="740" y1="185" x2="774" y2="185" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: Outcome -->
+  <rect x="780" y="104" width="212" height="162" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.25"/>
+  <circle cx="812" cy="136" r="14" fill="#CCFBF1"/>
+  <path d="M806 136l4 4 8-8" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="836" y="140" class="mono" font-size="10.5" font-weight="600" fill="#0F766E" letter-spacing="0.8">03 · OUTCOME</text>
+  <text x="800" y="176" class="sans" font-size="16" font-weight="700" fill="#0F172A">Better Software</text>
+  <text x="800" y="198" class="sans" font-size="12.5" fill="#334155">· Sound, context-fit design</text>
+  <text x="800" y="218" class="sans" font-size="12.5" fill="#334155">· Human owns key decisions</text>
+  <text x="800" y="238" class="sans" font-size="12.5" fill="#334155">· Growing developer judgment</text>
+
+  <!-- Bottom Invariant Bar -->
+  <rect x="48" y="288" width="944" height="44" rx="10" fill="#0F172A"/>
+  <circle cx="76" cy="310" r="9" fill="#0F766E"/>
+  <path d="M72.5 310l2.5 2.5 4.8-5" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="96" y="314.5" class="mono" font-size="10.5" font-weight="600" fill="#5EEAD4" letter-spacing="0.9">DEFINING INVARIANT</text>
+  <text x="270" y="315" class="sans" font-size="14" font-weight="600" fill="#FFFFFF">Adapt the explanation, not the engineering standard.</text>
+  <text x="970" y="314" text-anchor="end" class="sans" font-size="11.5" fill="#94A3B8">Agent-agnostic · Local-first · Zero telemetry</text>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="390" viewBox="0 0 1040 390" role="img" aria-labelledby="prof-title prof-desc">
+  <title id="prof-title">Concept-Level Adaptive Proficiency Model</title>
+  <desc id="prof-desc">Four-stage progression showing how explanation scaffolding decreases as evidence grows from unfamiliar to demonstrated while engineering rigor stays flat at full height, plus domain bars illustrating that there is no single global user score.</desc>
+  <defs>
+    <style>
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1038" height="388" rx="16" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="48" y="42" class="mono" font-size="11" font-weight="600" fill="#2563EB" letter-spacing="1.2">ADAPTIVE INTERACTION  ·  NO GLOBAL SCORES</text>
+  <text x="48" y="70" class="sans" font-size="22" font-weight="700" fill="#0F172A">Concept-Level States &amp; Explanation Scaffolding</text>
+
+  <!-- Step 1 -->
+  <rect x="48" y="96" width="166" height="190" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.25"/>
+  <rect x="64" y="114" width="134" height="6" rx="3" fill="#2563EB"/>
+  <rect x="64" y="124" width="108" height="5" rx="2.5" fill="#93C5FD"/>
+  <text x="64" y="152" class="mono" font-size="11" font-weight="700" fill="#2563EB">unfamiliar</text>
+  <text x="64" y="176" class="sans" font-size="11.5" font-weight="600" fill="#0F172A">Full explanation</text>
+  <text x="64" y="196" class="sans" font-size="11" fill="#475569">Define plainly, explain</text>
+  <text x="64" y="211" class="sans" font-size="11" fill="#475569">why it matters, give a</text>
+  <text x="64" y="226" class="sans" font-size="11" fill="#475569">concrete example.</text>
+  <rect x="64" y="246" width="134" height="24" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="131" y="262" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#0F766E">RIGOR: FULL</text>
+
+  <line x1="216" y1="191" x2="229" y2="191" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+
+  <!-- Step 2 -->
+  <rect x="232" y="96" width="166" height="190" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.25"/>
+  <rect x="248" y="114" width="96" height="6" rx="3" fill="#2563EB"/>
+  <rect x="248" y="124" width="64" height="5" rx="2.5" fill="#93C5FD"/>
+  <text x="248" y="152" class="mono" font-size="11" font-weight="700" fill="#2563EB">exposed</text>
+  <text x="248" y="176" class="sans" font-size="11.5" font-weight="600" fill="#0F172A">Brief reminder</text>
+  <text x="248" y="196" class="sans" font-size="11" fill="#475569">Use term naturally</text>
+  <text x="248" y="211" class="sans" font-size="11" fill="#475569">with a one-line</text>
+  <text x="248" y="226" class="sans" font-size="11" fill="#475569">contextual refresher.</text>
+  <rect x="248" y="246" width="134" height="24" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="315" y="262" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#0F766E">RIGOR: FULL</text>
+
+  <line x1="400" y1="191" x2="413" y2="191" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+
+  <!-- Step 3 -->
+  <rect x="416" y="96" width="166" height="190" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.25"/>
+  <rect x="432" y="114" width="64" height="6" rx="3" fill="#2563EB"/>
+  <rect x="432" y="124" width="38" height="5" rx="2.5" fill="#93C5FD"/>
+  <text x="432" y="152" class="mono" font-size="10.2" font-weight="700" fill="#2563EB">applied_with_guidance</text>
+  <text x="432" y="176" class="sans" font-size="11.5" font-weight="600" fill="#0F172A">Trade-off focus</text>
+  <text x="432" y="196" class="sans" font-size="11" fill="#475569">Discuss real trade-offs</text>
+  <text x="432" y="211" class="sans" font-size="11" fill="#475569">and ask targeted</text>
+  <text x="432" y="226" class="sans" font-size="11" fill="#475569">decision questions.</text>
+  <rect x="432" y="246" width="134" height="24" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="499" y="262" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#0F766E">RIGOR: FULL</text>
+
+  <line x1="584" y1="191" x2="597" y2="191" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+
+  <!-- Step 4 -->
+  <rect x="600" y="96" width="166" height="190" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.25"/>
+  <rect x="616" y="114" width="36" height="6" rx="3" fill="#2563EB"/>
+  <text x="616" y="152" class="mono" font-size="11" font-weight="700" fill="#2563EB">demonstrated</text>
+  <text x="616" y="176" class="sans" font-size="11.5" font-weight="600" fill="#0F172A">Concise &amp; direct</text>
+  <text x="616" y="196" class="sans" font-size="11" fill="#475569">Precise terminology;</text>
+  <text x="616" y="211" class="sans" font-size="11" fill="#475569">focus on edge cases</text>
+  <text x="616" y="226" class="sans" font-size="11" fill="#475569">and failure modes.</text>
+  <rect x="616" y="246" width="134" height="24" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="683" y="262" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#0F766E">RIGOR: FULL</text>
+
+  <!-- Right mini-panel: Example Mixed Profile -->
+  <rect x="790" y="96" width="202" height="190" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.25"/>
+  <text x="808" y="122" class="mono" font-size="9.5" font-weight="700" fill="#64748B" letter-spacing="0.8">EXAMPLE: ONE DEVELOPER</text>
+  <text x="808" y="140" class="sans" font-size="12" font-weight="600" fill="#0F172A">Uneven depth is normal</text>
+
+  <text x="808" y="168" class="sans" font-size="11" fill="#475569">UI &amp; workflows</text>
+  <rect x="808" y="174" width="166" height="7" rx="3.5" fill="#E2E8F0"/>
+  <rect x="808" y="174" width="150" height="7" rx="3.5" fill="#0F766E"/>
+
+  <text x="808" y="200" class="sans" font-size="11" fill="#475569">DB transactions</text>
+  <rect x="808" y="206" width="166" height="7" rx="3.5" fill="#E2E8F0"/>
+  <rect x="808" y="206" width="82" height="7" rx="3.5" fill="#2563EB"/>
+
+  <text x="808" y="232" class="sans" font-size="11" fill="#475569">Distributed queues</text>
+  <rect x="808" y="238" width="166" height="7" rx="3.5" fill="#E2E8F0"/>
+  <rect x="808" y="238" width="34" height="7" rx="3.5" fill="#B45309"/>
+
+  <text x="808" y="269" class="sans" font-size="10" fill="#64748B">Tracked per concept, not</text>
+  <text x="808" y="280" class="sans" font-size="10" fill="#64748B">as a global label.</text>
+
+  <!-- Constant Bottom Baseline Bar -->
+  <rect x="48" y="308" width="944" height="54" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.25"/>
+  <line x1="68" y1="326" x2="972" y2="326" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="131" cy="326" r="4.5" fill="#0F766E"/>
+  <circle cx="315" cy="326" r="4.5" fill="#0F766E"/>
+  <circle cx="499" cy="326" r="4.5" fill="#0F766E"/>
+  <circle cx="683" cy="326" r="4.5" fill="#0F766E"/>
+  <text x="520" y="348" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#134E4A">Evidence Rule: Promote only on demonstrated reasoning — never on jargon repetition, passive acceptance, or job title.</text>
+</svg>

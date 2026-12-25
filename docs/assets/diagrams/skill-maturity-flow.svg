@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="270" viewBox="0 0 1040 270" role="img" aria-labelledby="mat-title mat-desc">
+  <title id="mat-title">Skill Maturity Lifecycle</title>
+  <desc id="mat-desc">Four-stage horizontal progression showing per-skill maturity labels: experimental, preview, stable, and deprecated, with entry gate criteria beneath each label.</desc>
+  <defs>
+    <style>
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arr-mat" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1038" height="268" rx="16" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="48" y="42" class="mono" font-size="11" font-weight="600" fill="#475569" letter-spacing="1.2">GOVERNANCE  ·  PER-SKILL STATUS</text>
+  <text x="48" y="68" class="sans" font-size="21" font-weight="700" fill="#0F172A">Skill Maturity Lifecycle</text>
+
+  <!-- Stage 1: experimental -->
+  <rect x="48" y="96" width="210" height="136" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.25"/>
+  <rect x="66" y="114" width="104" height="22" rx="6" fill="#F1F5F9"/>
+  <text x="118" y="129" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#475569">experimental</text>
+  <text x="66" y="158" class="sans" font-size="12" font-weight="600" fill="#0F172A">Early draft</text>
+  <text x="66" y="178" class="sans" font-size="11.5" fill="#64748B">Authoring template met</text>
+  <text x="66" y="194" class="sans" font-size="11.5" fill="#64748B">&amp; static format/link</text>
+  <text x="66" y="210" class="sans" font-size="11.5" fill="#64748B">checks pass.</text>
+
+  <line x1="262" y1="164" x2="286" y2="164" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr-mat)"/>
+
+  <!-- Stage 2: preview -->
+  <rect x="292" y="96" width="210" height="136" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.25"/>
+  <rect x="310" y="114" width="76" height="22" rx="6" fill="#DBEAFE"/>
+  <text x="348" y="129" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#1D4ED8">preview</text>
+  <text x="310" y="158" class="sans" font-size="12" font-weight="600" fill="#0F172A">Real-project usable</text>
+  <text x="310" y="178" class="sans" font-size="11.5" fill="#475569">Reviewed against core</text>
+  <text x="310" y="194" class="sans" font-size="11.5" fill="#475569">principles + initial</text>
+  <text x="310" y="210" class="sans" font-size="11.5" fill="#475569">scenario walkthroughs.</text>
+
+  <line x1="506" y1="164" x2="530" y2="164" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr-mat)"/>
+
+  <!-- Stage 3: stable -->
+  <rect x="536" y="96" width="210" height="136" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.25"/>
+  <rect x="554" y="114" width="70" height="22" rx="6" fill="#0F766E"/>
+  <text x="589" y="129" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#FFFFFF">stable</text>
+  <text x="554" y="158" class="sans" font-size="12" font-weight="600" fill="#134E4A">Evaluated &amp; supported</text>
+  <text x="554" y="178" class="sans" font-size="11.5" fill="#334155">Passes full rubric across</text>
+  <text x="554" y="194" class="sans" font-size="11.5" fill="#334155">profiles + tested agent</text>
+  <text x="554" y="210" class="sans" font-size="11.5" fill="#334155">compatibility entry.</text>
+
+  <line x1="750" y1="164" x2="774" y2="164" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr-mat)"/>
+
+  <!-- Stage 4: deprecated -->
+  <rect x="780" y="96" width="212" height="136" rx="12" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.25" stroke-dasharray="5 3"/>
+  <rect x="798" y="114" width="94" height="22" rx="6" fill="#FFE4E6"/>
+  <text x="845" y="129" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#BE123C">deprecated</text>
+  <text x="798" y="158" class="sans" font-size="12" font-weight="600" fill="#881337">Migration only</text>
+  <text x="798" y="178" class="sans" font-size="11.5" fill="#64748B">Superseded notice and</text>
+  <text x="798" y="194" class="sans" font-size="11.5" fill="#64748B">migration guidance</text>
+  <text x="798" y="210" class="sans" font-size="11.5" fill="#64748B">documented clearly.</text>
+</svg>
