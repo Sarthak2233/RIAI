@@ -9,7 +9,7 @@
 It helps AI coding agents guide users toward sound architectural, security, reliability, and product decisions—**especially when the user doesn't yet know which technical questions to ask.**
 
 > [!NOTE]
-> **Status:** Pre-PRD Governance Foundation (`0.0.1`). Foundational governance documents and Architecture Decision Records (ADRs) are in place. Next milestone: Tier 4 skill authoring spec & evaluation rubrics, followed by the v0.1 PRD/TRD and the `right-interaction` core skill.
+> **Status:** Pre-PRD Skill Spec & Eval Governance (`0.0.2`). Foundational governance, ADRs, skill authoring spec/template, risk & trust model, compatibility policy, and evaluation rubrics/scenarios are in place. Next milestone: Tier 5 v0.1 PRD/TRD (`0.0.3`), followed by the `right-interaction` core skill (`0.1.0`).
 
 ---
 
@@ -64,6 +64,13 @@ AI coding agents can build complex software quickly, but they rarely challenge w
 - [ROADMAP.md](ROADMAP.md) — **single canonical roadmap**, version map, 18 phases & task tracker
 - [CHANGELOG.md](CHANGELOG.md)
 - [AGENTS.md](AGENTS.md) — instructions for AI coding agents working in this repo
+
+### Tier 4 — Skill Spec, Risk, Compatibility & Evals
+- [Skill Authoring Guide](docs/skill-authoring-guide.md) — Agent Skills spec, 10-part contract & progressive disclosure
+- [Skill Template](templates/skill-template/SKILL.md) — copy-ready starter (`references/` rules in [README](templates/skill-template/references/README.md))
+- [Risk & Trust Model](docs/risk-and-trust-model.md) — threat matrix, sensitive-domain policy & non-claims
+- [Compatibility Policy & Matrix](docs/compatibility.md) — evidence-only agent capability tracking
+- [Evaluation Framework](evals/README.md) — 4 rubrics, 4 baseline modes & 7 scenario specs
 
 ---
 

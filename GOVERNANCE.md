@@ -35,7 +35,7 @@ Existing accepted ADRs are **never silently rewritten**—supersede them with a 
 
 ### 3. New Skills & Behavioral Changes
 - Open a [Skill Proposal issue](.github/ISSUE_TEMPLATE/skill-proposal.md) before authoring a large new skill.
-- Behavioral changes to existing skills should cite or add an evaluation scenario showing expected impact (once `evals/` is active in Tier 4).
+- Behavioral changes to existing skills should cite or add an evaluation scenario under [evals/README.md](evals/README.md) showing expected impact.
 
 ---
 

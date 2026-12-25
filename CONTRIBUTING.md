@@ -13,8 +13,8 @@ Before proposing changes, read:
 
 - **Governance & ADRs:** Propose or refine policies and architectural decisions (use [docs/decisions/0000-adr-template.md](docs/decisions/0000-adr-template.md)).
 - **Core interaction improvements:** Sharpen lifecycle clarity, risk calibration, or adaptive communication rules.
-- **Domain skills:** Focused, context-triggered engineering skills *(once the skill authoring guide and template are finalized in Tier 4)*.
-- **Evaluation scenarios & rubrics:** Real-world prompts exposing hidden decisions and regression tests.
+- **Domain skills:** Focused, context-triggered engineering skills following the [Skill Authoring Guide](docs/skill-authoring-guide.md) and [Skill Template](templates/skill-template/SKILL.md).
+- **Evaluation scenarios & rubrics:** Real-world prompts and regression checks under [evals/README.md](evals/README.md).
 - **Compatibility reports:** Observed behavior across specific coding agents and versions via [Compatibility Report](.github/ISSUE_TEMPLATE/compatibility-report.md).
 - **Documentation & bug fixes:** Clarify wording, fix broken links, or report defects/misleading guidance via [Bug Report](.github/ISSUE_TEMPLATE/bug-report.md).
 

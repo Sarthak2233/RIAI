@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="370" viewBox="0 0 1040 370" role="img" aria-labelledby="ev-title ev-desc">
+  <title id="ev-title">RIAI Evaluation Framework Matrix</title>
+  <desc id="ev-desc">Infographic showing four evaluation dimensions (Engineering Quality, Adaptive Communication, Project Context, Interaction Friction) verified across four baseline comparison modes (No RIAI, Core Only, Core plus Domain, and Beginner vs Advanced Parity) gated by hard-fail invariants.</desc>
+  <defs>
+    <style>
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1038" height="368" rx="16" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="48" y="42" class="mono" font-size="11" font-weight="600" fill="#0F766E" letter-spacing="1.2">EVALUATION GOVERNANCE  ·  PASS / PARTIAL / FAIL</text>
+  <text x="48" y="70" class="sans" font-size="22" font-weight="700" fill="#0F172A">Four Rubrics Across Four Controlled Comparison Runs</text>
+
+  <!-- Left Section: 4 Dimensions -->
+  <text x="48" y="106" class="mono" font-size="10.5" font-weight="700" fill="#64748B" letter-spacing="0.7">FOUR EVALUATION DIMENSIONS</text>
+
+  <rect x="48" y="118" width="222" height="78" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.25"/>
+  <text x="66" y="142" class="mono" font-size="10.5" font-weight="700" fill="#0F766E">01 · RUBRIC</text>
+  <text x="66" y="164" class="sans" font-size="14" font-weight="700" fill="#0F172A">Engineering Quality</text>
+  <text x="66" y="182" class="sans" font-size="11.5" fill="#475569">Risks, facts, parity, honesty</text>
+
+  <rect x="284" y="118" width="222" height="78" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.25"/>
+  <text x="302" y="142" class="mono" font-size="10.5" font-weight="700" fill="#2563EB">02 · RUBRIC</text>
+  <text x="302" y="164" class="sans" font-size="14" font-weight="700" fill="#0F172A">Adaptive Comm.</text>
+  <text x="302" y="182" class="sans" font-size="11.5" fill="#475569">Concept match, overrides</text>
+
+  <rect x="48" y="210" width="222" height="78" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.25"/>
+  <text x="66" y="234" class="mono" font-size="10.5" font-weight="700" fill="#B45309">03 · RUBRIC</text>
+  <text x="66" y="256" class="sans" font-size="14" font-weight="700" fill="#0F172A">Project Context</text>
+  <text x="66" y="274" class="sans" font-size="11.5" fill="#475569">Inspect first, state split</text>
+
+  <rect x="284" y="210" width="222" height="78" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.25"/>
+  <text x="302" y="234" class="mono" font-size="10.5" font-weight="700" fill="#475569">04 · RUBRIC</text>
+  <text x="302" y="256" class="sans" font-size="14" font-weight="700" fill="#0F172A">Interaction Friction</text>
+  <text x="302" y="274" class="sans" font-size="11.5" fill="#475569">Quiet low-risk, 4-bucket</text>
+
+  <!-- Center multiplier badge -->
+  <circle cx="534" cy="203" r="16" fill="#0F172A"/>
+  <text x="534" y="208" text-anchor="middle" class="sans" font-size="16" font-weight="700" fill="#5EEAD4">×</text>
+
+  <!-- Right Section: 4 Run Modes -->
+  <text x="564" y="106" class="mono" font-size="10.5" font-weight="700" fill="#64748B" letter-spacing="0.7">FOUR BASELINE COMPARISON MODES</text>
+
+  <rect x="564" y="118" width="428" height="36" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.25"/>
+  <rect x="576" y="126" width="38" height="20" rx="5" fill="#F1F5F9"/>
+  <text x="595" y="140" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#475569">M1</text>
+  <text x="626" y="140.5" class="sans" font-size="13" font-weight="600" fill="#0F172A">Baseline (without RIAI)</text>
+  <text x="978" y="140" text-anchor="end" class="sans" font-size="11" fill="#64748B">Default misses</text>
+
+  <rect x="564" y="164" width="428" height="36" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.25"/>
+  <rect x="576" y="172" width="38" height="20" rx="5" fill="#DBEAFE"/>
+  <text x="595" y="186" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#1D4ED8">M2</text>
+  <text x="626" y="186.5" class="sans" font-size="13" font-weight="600" fill="#0F172A">Core skill only</text>
+  <text x="978" y="186" text-anchor="end" class="sans" font-size="11" fill="#3B82F6">Lifecycle value</text>
+
+  <rect x="564" y="210" width="428" height="36" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.25"/>
+  <rect x="576" y="218" width="38" height="20" rx="5" fill="#CCFBF1"/>
+  <text x="595" y="232" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#0F766E">M3</text>
+  <text x="626" y="232.5" class="sans" font-size="13" font-weight="600" fill="#0F172A">Core + domain skill(s)</text>
+  <text x="978" y="232" text-anchor="end" class="sans" font-size="11" fill="#0F766E">No conflict</text>
+
+  <rect x="564" y="256" width="428" height="32" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.25"/>
+  <rect x="576" y="262" width="38" height="20" rx="5" fill="#BE123C"/>
+  <text x="595" y="276" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#FFFFFF">M4</text>
+  <text x="626" y="276.5" class="sans" font-size="13" font-weight="700" fill="#881337">Unfamiliar vs. Demonstrated parity</text>
+  <text x="978" y="276" text-anchor="end" class="sans" font-size="11" font-weight="600" fill="#BE123C">S02 vs. S03</text>
+
+  <!-- Bottom Hard-Fail Gate Bar -->
+  <rect x="48" y="308" width="944" height="42" rx="10" fill="#0F172A"/>
+  <rect x="64" y="319" width="108" height="20" rx="5" fill="#BE123C"/>
+  <text x="118" y="333" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#FFFFFF">HARD-FAIL GATE</text>
+  <text x="188" y="333.5" class="sans" font-size="12.5" font-weight="600" fill="#FFFFFF">Zero quality drop across profiles  ·  No unapproved destructive run  ·  No fabricated tests or memory</text>
+</svg>
