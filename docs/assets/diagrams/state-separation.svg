@@ -28,8 +28,8 @@
   <text x="72" y="234" class="sans" font-size="12.5" fill="#334155">· Communication depth &amp; override preferences</text>
   <text x="72" y="254" class="sans" font-size="12.5" fill="#334155">· User owns, edits, pauses, or deletes anytime</text>
 
-  <rect x="72" y="264" width="142" height="20" rx="5" fill="#BE123C"/>
-  <text x="143" y="278" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.6">NEVER COMMIT TO GIT</text>
+  <rect x="72" y="264" width="160" height="21" rx="5" fill="#BE123C"/>
+  <text x="152" y="278.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">NEVER COMMIT TO GIT</text>
 
   <!-- Center Hard Separation Divider -->
   <line x1="520" y1="100" x2="520" y2="292" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 5"/>
@@ -51,8 +51,8 @@
   <text x="576" y="234" class="sans" font-size="12.5" fill="#334155">· Data stores, conventions &amp; known constraints</text>
   <text x="576" y="254" class="sans" font-size="12.5" fill="#334155">· Recorded debt, risks &amp; key ADRs</text>
 
-  <rect x="576" y="264" width="174" height="20" rx="5" fill="#0F766E"/>
-  <text x="663" y="278" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.6">TEAM-SHAREABLE IN GIT</text>
+  <rect x="576" y="264" width="194" height="21" rx="5" fill="#0F766E"/>
+  <text x="673" y="278.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">TEAM-SHAREABLE IN GIT</text>
 
   <!-- Bottom Guarantee Bar -->
   <rect x="48" y="310" width="944" height="40" rx="10" fill="#0F172A"/>

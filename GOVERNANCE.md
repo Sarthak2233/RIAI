@@ -25,7 +25,7 @@ Changes that affect:
 - autonomy boundaries or instruction precedence,
 - skill specification or distribution strategy,
 
-**must** be recorded as an ADR in `docs/decisions/NNNN-short-title.md` with:
+**must** be recorded as an ADR in `docs/decisions/NNNN-short-title.md` using [0000-adr-template.md](docs/decisions/0000-adr-template.md) (indexed in [docs/decisions/README.md](docs/decisions/README.md)) with:
 - Status (`Proposed`, `Accepted`, `Superseded`, `Deprecated`),
 - Context,
 - Decision,

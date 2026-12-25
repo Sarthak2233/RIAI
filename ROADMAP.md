@@ -1,25 +1,239 @@
-# Roadmap Summary
+# Right Interaction with AI (RIAI) — Roadmap
 
-> For the detailed 18-phase master blueprint, see [RIGHT_INTERACTION_IMPLEMENTATION_ROADMAP.md](RIGHT_INTERACTION_IMPLEMENTATION_ROADMAP.md).
-
-## Current Phase: Pre-PRD / Governance Foundation (`0.0.1`)
+> **This is the single canonical roadmap for RIAI.**  
+> Core principles, architecture, policies, and accepted decisions live in their dedicated documents under [`docs/`](docs/philosophy.md), [`GOVERNANCE.md`](GOVERNANCE.md), and [`CONTRIBUTING.md`](CONTRIBUTING.md) rather than being duplicated here.
 
 ![RIAI release roadmap timeline from 0.0.1 governance foundation through 1.0.0 GA and optional post-1.0 CLI](docs/assets/diagrams/roadmap-timeline.svg)
 
-| Milestone | Target | Focus | Status |
-|---|---|---|---|
-| **Tiers 1–3: Governance Foundation** | `0.0.1` | Charter, principles, personas, glossary, architecture charter, autonomy & precedence policies, ADRs 0001–0006, privacy policy, repo governance files | **Complete** |
-| **Tier 4: Skill Spec & Eval Governance** | `0.0.2` | `docs/skill-authoring-guide.md`, skill template, `docs/risk-and-trust-model.md`, `docs/compatibility.md`, `evals/README.md` + 4 evaluation rubrics | Next |
-| **Tier 5: PRD / TRD / Feature Specs** | `0.0.3` | v0.1 PRD, TRD (schemas & CI validators), and bounded Feature Requirement Specs | Planned |
-| **Core Skill Alpha** | `0.1.0` | `skills/right-interaction/` (text-only), static CI validators, baseline walkthrough evals | Planned |
-| **Adaptive & Project Context** | `0.2.0–0.4.0` | Refined adaptive communication, optional local user profile, separate project context | Planned |
-| **Initial Domain Library** | `0.5.0–0.7.0` | Engineering review, architecture, database, security, distributed systems, testing, performance, product workflows | Planned |
-| **Compatibility & Beta Hardening** | `0.8.0–0.9.0` | Real-project dogfooding, tested compatibility matrix, public beta polish | Planned |
-| **General Availability** | `1.0.0` | Stable core skill + evaluated domain library, zero required runtime/telemetry | Planned |
-| **Post-v1.0 Expansion** | `>1.0.0` | Evaluate optional runtime/CLI *only* if proven tooling gaps justify it | Deferred |
+---
+
+## 1. Canonical Version Map
+
+| Version | Label | Focus / Milestone | Exit Gate | Status |
+|---|---|---|---|---|
+| `0.0.1` | Governance Foundation | Tiers 1–3: charter, principles, personas, glossary, architecture, autonomy & precedence policies, privacy policy, ADRs `0001`–`0006`, repo governance, SVG diagrams | Principles, invariants, state separation & repo governance locked | **Complete** |
+| `0.0.2` | Skill Spec & Eval Governance | Tier 4: `docs/skill-authoring-guide.md`, `templates/skill-template/`, `docs/risk-and-trust-model.md`, `docs/compatibility.md`, `evals/README.md` + 4 rubrics | Skill contract & objective evaluation rubrics finalized | **Next** |
+| `0.0.3` | Pre-Implementation Specs | Tier 5: v0.1 PRD, TRD (schemas, frontmatter rules, CI validator specs), and initial Feature Requirement Specs | Unambiguous spec for the core skill & validators | Planned |
+| `0.1.0` | Core Skill Alpha | Repo CI validators (`validate-skills.mjs`, `check-links.mjs`), `skills/right-interaction/SKILL.md` (text-only), baseline walkthrough evals | Valid skill passes CI; installs via Skills CLI; low-risk tasks stay quiet | Planned |
+| `0.2.0` | Adaptive Alpha | Refined concept-level communication policy, user overrides, and explicit distinction between preference vs. proficiency | Same scenario passes across beginner & advanced profiles with invariant quality | Planned |
+| `0.3.0` | Optional Profile Preview | Draft/validated `profile.schema.json`, optional local profile template, and safe stateless fallback | Corrupt/missing profiles handled safely; zero secrets or transcripts | Planned |
+| `0.4.0` | Project Context Preview | `.right-interaction/project-context.md` conventions, discovery guidance & refresh triggers | Observed vs. assumed facts cleanly separated from user profile | Planned |
+| `0.5.0`–`0.7.0` | Domain Library & Orchestration | Initial optional engineering domain skills, cross-skill precedence checks & expanded eval suite | No contradictory guidance across skills; progressive disclosure verified | Planned |
+| `0.8.0` | Public Beta | Real-project dogfooding, tested agent compatibility matrix, installation & troubleshooting docs | Clean install & no critical defects on tested agents | Planned |
+| `0.9.0` | Release Candidate | Contract freeze, full regression pass, secrets/privacy audit | No release blockers | Planned |
+| `1.0.0` | General Availability | Stable portable skill framework, evaluated core + initial domain library, zero required runtime/telemetry | All v1.0 promises & checkpoint checks met | Planned |
+| `1.1+` | Expansion *(deferred)* | Optional runtime or branded CLI (`riai`), extra domain packs — *only* if proven evidence justifies them | Dedicated ADR + demonstrated gap in existing tooling | Deferred |
+
+> **Scope rule:** Do not expand into many domain skills until the core `right-interaction` skill and evaluation rubrics prove that the interaction lifecycle improves engineering decisions without adding noise or friction.
 
 ---
 
-## Guiding Scope Rule
+## 2. Locked Product Decisions
 
-Do not advance to drafting many domain skills until the core `right-interaction` skill and evaluation rubrics prove that the central interaction lifecycle improves decision quality without creating unnecessary friction.
+| Decision | Locked Default | Reference |
+|---|---|---|
+| Product form | Open-source framework distributed as portable Agent Skills | [ADR-0001](docs/decisions/0001-agent-skills-first.md) |
+| Initial installer | Existing `skills` CLI (`npx skills add Sarthak2233/RIAI --skill right-interaction`) | [ADR-0001](docs/decisions/0001-agent-skills-first.md) |
+| Core entry point | One `right-interaction` skill (text-only in v1.0) | [architecture.md](docs/architecture.md) |
+| Domain knowledge | Optional, independent, context-triggered skills | [architecture.md](docs/architecture.md) |
+| Runtime / cloud | None required in v1.0 | [ADR-0002](docs/decisions/0002-no-runtime-in-v1.md) |
+| Adaptive model | Domain- & concept-level qualitative evidence (no global scores) | [personas.md](docs/personas.md) |
+| Profile storage | Optional local-only user profile (never committed by default) | [ADR-0003](docs/decisions/0003-separate-user-and-project-state.md) |
+| Project context | Separate project-local context (optionally committed when sanitized) | [ADR-0003](docs/decisions/0003-separate-user-and-project-state.md) |
+| Engineering standard | Invariant across all proficiency levels | [ADR-0004](docs/decisions/0004-adapt-communication-not-quality.md) |
+| Risk model | 4 tiers: `low`, `moderate`, `high`, `destructive` | [autonomy-and-boundaries.md](docs/governance/autonomy-and-boundaries.md) |
+| Guidance depth | Risk-proportionate with progressive disclosure | [ADR-0005](docs/decisions/0005-risk-proportionate-guidance.md) |
+| Post-workstream review | 4-bucket triage (`must fix`, `document/monitor`, `improve later`, `not relevant`) | [ADR-0006](docs/decisions/0006-post-workstream-review-model.md) |
+| Telemetry | None by default | [privacy-and-data.md](docs/privacy-and-data.md) |
+| First audience | Learners building real software & independent developers | [personas.md](docs/personas.md) |
+
+---
+
+## 3. Target Repository Layout
+
+```text
+RIAI/
+├── README.md · ROADMAP.md · CHANGELOG.md · LICENSE
+├── AGENTS.md · GOVERNANCE.md · CONTRIBUTING.md · CODE_OF_CONDUCT.md · SECURITY.md
+├── .gitignore
+├── .github/
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   ├── ISSUE_TEMPLATE/        (bug-report, skill-proposal, compatibility-report, config.yml)
+│   └── workflows/             (planned in 0.1.0: validate.yml)
+├── docs/
+│   ├── problem-statement.md · philosophy.md · personas.md · glossary.md
+│   ├── architecture.md · privacy-and-data.md
+│   ├── governance/            (autonomy-and-boundaries, instruction-precedence)
+│   ├── decisions/             (README, 0000-adr-template, 0001..0006 ADRs)
+│   ├── assets/diagrams/       (12 minimalist infographic SVGs)
+│   └── [Tier 4 planned]       (skill-authoring-guide, risk-and-trust-model, compatibility)
+├── templates/skill-template/  (planned in 0.0.2)
+├── evals/                     (planned in 0.0.2: README, rubrics/, scenarios/, results/)
+├── schemas/                   (planned in 0.0.3–0.3.0: profile, project-context, skill-manifest)
+├── scripts/                   (planned in 0.1.0: validate-skills.mjs, check-links.mjs)
+├── examples/                  (planned in 0.3.0+: sample profiles, walkthroughs)
+└── skills/                    (planned in 0.1.0+: right-interaction + optional domain skills)
+```
+
+---
+
+## 4. Phased Implementation Plan (18 Phases)
+
+Do not advance merely because files exist—each phase gates on its exit criteria.
+
+| Phase | Name | Target | Key Deliverables / Exit Gate | Status |
+|---|---|---|---|---|
+| 0 | Product discovery & problem validation | `0.0.1` | Problem statement, philosophy, personas, non-goals, license | **Done** |
+| 1 | Architecture & product contracts | `0.0.1` | 3-system charter, autonomy & precedence policies, ADRs `0001`–`0006` | **Done** |
+| 2 | Repository & governance foundation | `0.0.1` | `README`, `GOVERNANCE`, `CONTRIBUTING`, `SECURITY`, `CODE_OF_CONDUCT`, `AGENTS`, templates | **Done** |
+| 3 | Skill authoring spec & eval rubrics | `0.0.2` | `skill-authoring-guide`, `templates/skill-template/`, `risk-and-trust-model`, `compatibility`, `evals/` rubrics | **Next** |
+| 4 | PRD, TRD & initial feature specs | `0.0.3` | v0.1 PRD, TRD (schemas/CI rules), bounded Feature Requirement Specs | Planned |
+| 5 | Validation & CI foundation | `0.1.0` | `validate-skills.mjs`, `check-links.mjs`, `.github/workflows/validate.yml` + invalid/valid fixtures | Planned |
+| 6 | Core interaction skill design | `0.1.0` | `skills/right-interaction/SKILL.md` + focused `references/` | Planned |
+| 7 | Core skill alpha testing | `0.1.0` | Baseline vs. RIAI checks across simple, ambiguous, high-risk, beginner & advanced runs | Planned |
+| 8 | Adaptive communication model | `0.2.0` | Concept-state adaptation rules, overrides, evidence rules verified without quality drift | Planned |
+| 9 | Optional local profile & persistence | `0.3.0` | `profile.schema.json`, safe read/update rules, corrupt/absent fallback | Planned |
+| 10 | Project intelligence & project context | `0.4.0` | `.right-interaction/project-context.md` guide, staleness/refresh triggers | Planned |
+| 11 | Initial engineering domain library | `0.5.0` | Optional domain packs (see Section 5) following the 10-part skill contract | Planned |
+| 12 | Skill orchestration & consistency | `0.6.0` | Cross-skill routing & conflict checks, low token overhead | Planned |
+| 13 | Evaluation framework & compatibility matrix | `0.7.0` | Repeatable eval suite + verified agent/version matrix | Planned |
+| 14 | Installation, docs & release packaging | `0.8.0` | Tested install/update/removal docs, troubleshooting guide, examples | Planned |
+| 15 | Private alpha & real-project dogfooding | `0.8.0` | Multiple real workstreams completed end-to-end with recorded findings | Planned |
+| 16 | Public beta hardening & RC freeze | `0.9.0` | Contract freeze, full regression pass, privacy/security audit | Planned |
+| 17 | GA & post-v1.0 evaluation | `1.0.0` / `1.1+` | Stable v1.0 release; evaluate optional runtime/CLI *only* if evidence warrants | Planned |
+
+---
+
+## 5. Planned Initial Skill Library (10 Skills)
+
+Every skill must follow a **10-part contract** (formalized in Tier 4): *Purpose · Activation (+ when silent) · Inputs · Inspection · Reasoning · Interaction · Recommendation · Validation · Boundaries · References*.
+
+1. **`right-interaction`** *(core entry point)* — mission, invariants, 10-step lifecycle, risk calibration, routing.
+2. **`adaptive-interaction`** — domain/concept evidence handling, explanation depth, explicit user overrides.
+3. **`engineering-review`** — targeted post-workstream review & 4-bucket urgency triage.
+4. **`software-architecture`** — boundaries, coupling/cohesion, monolith vs. distributed, ADRs, refactors.
+5. **`database-engineering`** — modeling, constraints, transactions, indexing, migrations & rollbacks.
+6. **`security-engineering`** — threat modeling, authN/authZ, secrets, least privilege, specialist disclaimers.
+7. **`distributed-systems`** — queues, retries/backoff, idempotency, ordering, DLQ, timeouts, outbox/inbox.
+8. **`testing-and-quality`** — unit/integration/contract/E2E selection, determinism, honest coverage limits.
+9. **`performance-and-scalability`** — measure first, bottlenecks, caching/invalidation, scaling triggers.
+10. **`product-and-user-workflows`** — end-to-end journeys, empty/error states, accessibility, roles.
+
+*Later candidates (add only for recurring, testable problems):* API design, frontend/backend architecture, cloud & infra, observability/ops, mobile, data engineering, AI/LLM engineering, legacy modernization.
+
+---
+
+## 6. Illustrative Profile Schema (Draft for `0.3.0` TRD)
+
+Minimal, local-only, no raw transcripts, no secrets, qualitative states with evidence:
+
+```json
+{
+  "schema_version": "1.0",
+  "profile_version": 1,
+  "updated_at": "2026-12-25T00:00:00Z",
+  "preferences": {
+    "explanation_depth": "adaptive",
+    "technical_vocabulary": "adaptive",
+    "examples": "when_helpful",
+    "challenge_assumptions": true,
+    "optional_deep_dives": true
+  },
+  "domains": {
+    "database_engineering": {
+      "concepts": {
+        "indexing": {
+          "state": "applied_with_guidance",
+          "confidence": "medium",
+          "last_evidence_at": "2026-12-20",
+          "evidence_summary": "Applied an index recommendation after reviewing query patterns."
+        }
+      }
+    }
+  },
+  "user_overrides": {
+    "current_session_explanation_depth": null
+  }
+}
+```
+
+---
+
+## 7. Evaluation Strategy & Scope Control
+
+### Four Evaluation Dimensions (formalized in Tier 4 `evals/rubrics/`)
+- **Engineering quality** — real risks caught, no unsafe shortcuts, quality stays constant across profiles.
+- **Adaptive communication** — explanation depth matches evidence; respects overrides; no lecturing/quizzing.
+- **Project intelligence** — grounds claims in inspected files; separates *observed* from *assumed*.
+- **Interaction friction** — low-risk tasks stay concise; asks only decision-changing questions; stays within scope.
+
+*Baseline comparison:* test `(1)` agent without RIAI vs. `(2)` core only vs. `(3)` core + domain skills vs. `(4)` same scenario across beginner & advanced profiles. Permanent regression walkthrough: **"Send an email when an order ships."**
+
+### Scope Control
+
+| Gate | Must Have | Explicitly Deferred Until After v1.0 |
+|---|---|---|
+| **Alpha (`0.1.0`)** | Governance invariants, one text-only core skill, static validator, manual baseline evals, honest install docs | Custom CLI / installer, background profile daemon, cross-device sync |
+| **Public Beta (`0.8.0`)** | Adaptive policy, optional profile + limitations, project context guide, initial domain library, eval rubrics, tested compatibility matrix | Hosted dashboard, team analytics, user accounts, telemetry |
+| **v1.0 GA (`1.0.0`)** | Stable skill contracts & naming, repeatable regression evals, clean install/upgrade tests, zero critical blockers | Model-specific forks, automated quizzes, giant framework catalogs |
+
+---
+
+## 8. Key Risks & Mitigations
+
+| Risk | Mitigation |
+|---|---|
+| Turns into a generic prompt library | Operational lifecycle protocols + baseline-vs-RIAI evals |
+| Skills bloat context / increase token cost | Progressive disclosure; load `references/` only when triggered |
+| Over-questions users on simple edits | 4-tier risk model + low-risk quiet-pass eval scenarios |
+| Dogmatic / one-size-fits-all advice | Require repo evidence + explicit trade-offs & revisit triggers |
+| Misclassifies user proficiency | Domain-level qualitative evidence, confidence & instant overrides |
+| Persistence fails across agents | Document per-agent capability + guaranteed stateless fallback |
+| User & project state mix | Separate paths, schemas & `.gitignore` rules ([ADR-0003](docs/decisions/0003-separate-user-and-project-state.md)) |
+| Contradictory domain skills | Core invariants, precedence stack & cross-skill tests |
+| Premature custom CLI | Use existing `skills` CLI until concrete tooling gaps are proven |
+| Overbroad compatibility claims | List only tested agents, versions & verification dates |
+| Guidance mistaken for compliance/guarantee | Explicit disclaimers + specialist review prompts for high-risk domains |
+
+---
+
+## 9. Release Checkpoint Checklist
+
+Before tagging any release (`>= 0.1.0`):
+
+- [ ] Scope matches the canonical version map above.
+- [ ] Skill metadata & frontmatter validation pass in CI.
+- [ ] All relative markdown, image, and anchor links resolve.
+- [ ] Relevant evaluation scenarios reviewed (and regression walkthrough checked).
+- [ ] Compatibility claims reflect *actual* tested agents/versions.
+- [ ] Profile schema backward-compatibility checked (if touched).
+- [ ] Secrets, PII, and personal-profile check passed.
+- [ ] `CHANGELOG.md`, docs, and known limitations updated.
+- [ ] Git tag and release notes prepared from `main`.
+
+---
+
+## 10. First Implementation Tasks (Live Tracker)
+
+- [x] Create GitHub repo, choose MIT license, define mission, problem statement, non-goals & invariant.
+- [x] Define Engineering Intelligence, Project Intelligence & Adaptive Interaction.
+- [x] Record ADRs `0001`–`0006` and repo governance (`GOVERNANCE`, `CONTRIBUTING`, `SECURITY`, `CODE_OF_CONDUCT`, `AGENTS`).
+- [x] Create 12 minimalist infographic SVGs & consolidate single `ROADMAP.md`.
+- [ ] *(0.0.2)* Write `docs/skill-authoring-guide.md`, `templates/skill-template/`, `docs/risk-and-trust-model.md`, `docs/compatibility.md`.
+- [ ] *(0.0.2)* Create `evals/README.md` + 4 evaluation rubrics & initial 5–7 scenario specs.
+- [ ] *(0.0.3)* Write v0.1 PRD, TRD, and Feature Requirement Specs.
+- [ ] *(0.1.0)* Add `scripts/validate-skills.mjs`, `scripts/check-links.mjs`, and `.github/workflows/validate.yml`.
+- [ ] *(0.1.0)* Author `skills/right-interaction/SKILL.md` + core references (`interaction-protocol`, `risk-calibration`, `post-workstream-review`).
+- [ ] *(0.1.0)* Run baseline evals (low-risk, ambiguous, security-sensitive, beginner vs. advanced), refine, install in a real repo, document limitations, and tag `0.1.0`.
+
+---
+
+## 11. Suggested GitHub Milestones & External References
+
+**Milestones:** `M0 — Governance Foundation` · `M1 — Skill Spec & Evals` · `M2 — PRD & TRD` · `M3 — Core Skill Alpha` · `M4 — Adaptive Communication` · `M5 — Project Context & Domain Library` · `M6 — Evaluation & Compatibility` · `M7 — Public Beta` · `M8 — Release Candidate` · `M9 — v1.0 GA` · `M10 — Post-v1 Expansion`
+
+**External technical references** *(recheck versions during implementation)*:
+- Agent Skills specification: <https://agentskills.io/specification>
+- Vercel Agent Skills docs: <https://vercel.com/docs/agent-resources/skills>
+- Skills CLI command reference: <https://github.com/vercel-labs/skills/blob/main/docs/commands.md>
+- Agent Skills FAQ: <https://vercel.com/blog/agent-skills-explained-an-faq>

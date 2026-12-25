@@ -61,9 +61,9 @@ AI coding agents can build complex software quickly, but they rarely challenge w
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how to contribute & Definition of Done
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 - [SECURITY.md](SECURITY.md) — reporting & threat boundaries
-- [ROADMAP.md](ROADMAP.md) — concise milestone summary
+- [ROADMAP.md](ROADMAP.md) — **single canonical roadmap**, version map, 18 phases & task tracker
 - [CHANGELOG.md](CHANGELOG.md)
-- Master reference: [RIGHT_INTERACTION_IMPLEMENTATION_ROADMAP.md](RIGHT_INTERACTION_IMPLEMENTATION_ROADMAP.md)
+- [AGENTS.md](AGENTS.md) — instructions for AI coding agents working in this repo
 
 ---
 

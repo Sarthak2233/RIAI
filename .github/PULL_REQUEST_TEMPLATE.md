@@ -9,7 +9,7 @@
 ## Scope Check
 
 - **Area touched:** [ ] Governance / Docs  [ ] ADR  [ ] Core Skill  [ ] Domain Skill  [ ] Evals  [ ] CI / Scripts
-- **Risk tier of this change:** [ ] Low  [ ] Moderate  [ ] High
+- **Risk tier of this change:** [ ] Low  [ ] Moderate  [ ] High  [ ] Destructive
 - **Affects user profile or project context rules?** [ ] No  [ ] Yes (describe below)
 - **Affects compatibility claims?** [ ] No  [ ] Yes (evidence attached)
 

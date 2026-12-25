@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security Vulnerability Reporting
+    url: https://github.com/Sarthak2233/RIAI/blob/main/SECURITY.md
+    about: Do not report security or prompt-injection vulnerabilities in public issues.
+  - name: Roadmap & Planned Work
+    url: https://github.com/Sarthak2233/RIAI/blob/main/ROADMAP.md
+    about: Check the canonical roadmap and current milestone before opening a proposal.

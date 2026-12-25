@@ -25,8 +25,8 @@
   <text x="100" y="196" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#0F172A">Tiers 1–3</text>
   <text x="100" y="213" text-anchor="middle" class="sans" font-size="10.5" fill="#475569">Charter, ADRs,</text>
   <text x="100" y="227" text-anchor="middle" class="sans" font-size="10.5" fill="#475569">repo governance</text>
-  <rect x="64" y="240" width="72" height="18" rx="5" fill="#CCFBF1"/>
-  <text x="100" y="253" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#0F766E">COMPLETE</text>
+  <rect x="58" y="240" width="84" height="20" rx="5" fill="#CCFBF1"/>
+  <text x="100" y="254" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#0F766E">COMPLETE</text>
 
   <!-- Node 2: 0.0.2 Next -->
   <circle cx="240" cy="158" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="3"/>
@@ -35,8 +35,8 @@
   <text x="240" y="196" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#0F172A">Tier 4 Spec</text>
   <text x="240" y="213" text-anchor="middle" class="sans" font-size="10.5" fill="#475569">Authoring guide,</text>
   <text x="240" y="227" text-anchor="middle" class="sans" font-size="10.5" fill="#475569">eval rubrics</text>
-  <rect x="212" y="240" width="56" height="18" rx="5" fill="#DBEAFE"/>
-  <text x="240" y="253" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#1D4ED8">NEXT</text>
+  <rect x="208" y="240" width="64" height="20" rx="5" fill="#DBEAFE"/>
+  <text x="240" y="254" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#1D4ED8">NEXT</text>
 
   <!-- Node 3: 0.0.3 -->
   <circle cx="380" cy="158" r="11" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
@@ -69,12 +69,12 @@
 
   <!-- Node 7: >1.0 -->
   <circle cx="940" cy="158" r="11" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3 3"/>
-  <text x="940" y="128" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#94A3B8">&gt;1.0</text>
+  <text x="940" y="128" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#94A3B8">1.1+</text>
   <text x="940" y="196" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#64748B">Optional CLI</text>
   <text x="940" y="213" text-anchor="middle" class="sans" font-size="10.5" fill="#94A3B8">Only if evidence</text>
   <text x="940" y="227" text-anchor="middle" class="sans" font-size="10.5" fill="#94A3B8">justifies runtime</text>
-  <rect x="900" y="240" width="80" height="18" rx="5" fill="#F1F5F9"/>
-  <text x="940" y="253" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#64748B">DEFERRED</text>
+  <rect x="896" y="240" width="88" height="20" rx="5" fill="#F1F5F9"/>
+  <text x="940" y="254" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#64748B">DEFERRED</text>
 
   <!-- Scope Rule Footer -->
   <rect x="48" y="278" width="944" height="38" rx="9" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>

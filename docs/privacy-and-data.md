@@ -21,7 +21,7 @@ RIAI is **local-first, privacy-by-default, and zero-telemetry** for v1.0.
 | Category | Stored Where | Committed to Git? | Contains Secrets? | Retention Control |
 |---|---|---|---|---|
 | **Skill files & references** | Installed agent skills directory | Yes (in RIAI repo) | Never | Repo version / user uninstall |
-| **User interaction profile** *(optional)* | `~/.config/right-interaction/profile.json` (or explicit local opt-in path) | **No** (gitignored) | Never | User owns & deletes file |
+| **User interaction profile** *(optional)* | Linux/XDG: `~/.config/right-interaction/profile.json` · macOS: `~/Library/Application Support/right-interaction/profile.json` · Windows: `%APPDATA%\right-interaction\profile.json` *(or explicit local opt-in path)* | **No** (gitignored) | Never | User owns & deletes file |
 | **Project context** *(optional)* | `.right-interaction/project-context.md` | Optional (team choice) | Never | Repo maintainer controls |
 | **Conversation transcripts** | Not stored by RIAI | No | N/A | Governed solely by user's agent |
 
