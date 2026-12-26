@@ -10,6 +10,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [0.0.3] - 2026-12-26
+
+### Added
+- **Tier 5 — Pre-Implementation Specs (`docs/specs/`):** [README.md](docs/specs/README.md) (index & traceability matrix), [prd-v0.1.md](docs/specs/prd-v0.1.md) (`US-01`–`US-08`, scope & `0.1.0` exit gate), [trd-v0.1.md](docs/specs/trd-v0.1.md) (core skill layout, strict zero-dependency YAML subset, `SKL-001`–`SKL-011` / `LNK` / `DOC` / `SVG` validator specs, fixture matrix, CI workflow & CLI install verification).
+- **Feature Requirement Specs (`docs/specs/features/`):** reusable [0000-fr-template.md](docs/specs/features/0000-fr-template.md) and bounded specs [FR-001](docs/specs/features/FR-001-core-interaction-lifecycle.md), [FR-002](docs/specs/features/FR-002-risk-calibration-and-gates.md), [FR-003](docs/specs/features/FR-003-post-workstream-review.md), [FR-004](docs/specs/features/FR-004-validator-and-ci-pipeline.md).
+- **JSON Schema:** [schemas/skill-manifest.schema.json](schemas/skill-manifest.schema.json) (Draft 2020-12 normalized skill frontmatter & derived metrics; `profile` / `project-context` schemas intentionally deferred to `0.3.0` / `0.4.0`).
+- **Visual Documentation:** [spec-to-implementation.svg](docs/assets/diagrams/spec-to-implementation.svg).
+
+### Changed
+- Advanced [roadmap-timeline.svg](docs/assets/diagrams/roadmap-timeline.svg), [ROADMAP.md](ROADMAP.md), and [README.md](README.md) to `0.0.3` Complete / `0.1.0` Core Skill Alpha Next.
+
+---
+
 ## [0.0.2] - 2026-12-26
 
 ### Added

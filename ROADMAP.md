@@ -13,8 +13,8 @@
 |---|---|---|---|---|
 | `0.0.1` | Governance Foundation | Tiers 1–3: charter, principles, personas, glossary, architecture, autonomy & precedence policies, privacy policy, ADRs `0001`–`0006`, repo governance, SVG diagrams | Principles, invariants, state separation & repo governance locked | **Complete** |
 | `0.0.2` | Skill Spec & Eval Governance | Tier 4: `docs/skill-authoring-guide.md`, `templates/skill-template/`, `docs/risk-and-trust-model.md`, `docs/compatibility.md`, `evals/README.md` + 4 rubrics & 7 scenarios | Skill contract & objective evaluation rubrics finalized | **Complete** |
-| `0.0.3` | Pre-Implementation Specs | Tier 5: v0.1 PRD, TRD (schemas, frontmatter rules, CI validator specs), and initial Feature Requirement Specs | Unambiguous spec for the core skill & validators | **Next** |
-| `0.1.0` | Core Skill Alpha | Repo CI validators (`validate-skills.mjs`, `check-links.mjs`), `skills/right-interaction/SKILL.md` (text-only), baseline walkthrough evals | Valid skill passes CI; installs via Skills CLI; low-risk tasks stay quiet | Planned |
+| `0.0.3` | Pre-Implementation Specs | Tier 5: v0.1 PRD, TRD, `schemas/skill-manifest.schema.json`, FR template & `FR-001`–`FR-004` | Unambiguous spec for the core skill & validators | **Complete** |
+| `0.1.0` | Core Skill Alpha | Repo CI validators (`validate-skills.mjs`, `check-links.mjs`), `skills/right-interaction/SKILL.md` (text-only), baseline walkthrough evals | Valid skill passes CI; installs via Skills CLI; low-risk tasks stay quiet | **Next** |
 | `0.2.0` | Adaptive Alpha | Refined concept-level communication policy, user overrides, and explicit distinction between preference vs. proficiency | Same scenario passes across beginner & advanced profiles with invariant quality | Planned |
 | `0.3.0` | Optional Profile Preview | Draft/validated `profile.schema.json`, optional local profile template, and safe stateless fallback | Corrupt/missing profiles handled safely; zero secrets or transcripts | Planned |
 | `0.4.0` | Project Context Preview | `.right-interaction/project-context.md` conventions, discovery guidance & refresh triggers | Observed vs. assumed facts cleanly separated from user profile | Planned |
@@ -65,11 +65,12 @@ RIAI/
 │   ├── architecture.md · privacy-and-data.md
 │   ├── governance/            (autonomy-and-boundaries, instruction-precedence)
 │   ├── decisions/             (README, 0000-adr-template, 0001..0006 ADRs)
-│   ├── assets/diagrams/       (14 minimalist infographic SVGs)
+│   ├── assets/diagrams/       (15 minimalist infographic SVGs)
+│   ├── specs/                 (README, prd-v0.1, trd-v0.1, features/0000+FR-001..004)
 │   └── skill-authoring-guide.md · risk-and-trust-model.md · compatibility.md
 ├── templates/skill-template/  (SKILL.md, references/README.md)
 ├── evals/                     (README, 4 rubrics/, 7 scenarios/, results/.gitkeep)
-├── schemas/                   (planned in 0.0.3–0.3.0: profile, project-context, skill-manifest)
+├── schemas/                   (skill-manifest.schema.json; profile/project-context deferred to 0.3.0/0.4.0)
 ├── scripts/                   (planned in 0.1.0: validate-skills.mjs, check-links.mjs)
 ├── examples/                  (planned in 0.3.0+: sample profiles, walkthroughs)
 └── skills/                    (planned in 0.1.0+: right-interaction + optional domain skills)
@@ -87,8 +88,8 @@ Do not advance merely because files exist—each phase gates on its exit criteri
 | 1 | Architecture & product contracts | `0.0.1` | 3-system charter, autonomy & precedence policies, ADRs `0001`–`0006` | **Done** |
 | 2 | Repository & governance foundation | `0.0.1` | `README`, `GOVERNANCE`, `CONTRIBUTING`, `SECURITY`, `CODE_OF_CONDUCT`, `AGENTS`, templates | **Done** |
 | 3 | Skill authoring spec & eval rubrics | `0.0.2` | `skill-authoring-guide`, `templates/skill-template/`, `risk-and-trust-model`, `compatibility`, `evals/` rubrics & 7 scenarios | **Done** |
-| 4 | PRD, TRD & initial feature specs | `0.0.3` | v0.1 PRD, TRD (schemas/CI rules), bounded Feature Requirement Specs | **Next** |
-| 5 | Validation & CI foundation | `0.1.0` | `validate-skills.mjs`, `check-links.mjs`, `.github/workflows/validate.yml` + invalid/valid fixtures | Planned |
+| 4 | PRD, TRD & initial feature specs | `0.0.3` | v0.1 PRD, TRD, `skill-manifest.schema.json`, `FR-001`–`FR-004` | **Done** |
+| 5 | Validation & CI foundation | `0.1.0` | `validate-skills.mjs`, `check-links.mjs`, `.github/workflows/validate.yml` + invalid/valid fixtures | **Next** |
 | 6 | Core interaction skill design | `0.1.0` | `skills/right-interaction/SKILL.md` + focused `references/` | Planned |
 | 7 | Core skill alpha testing | `0.1.0` | Baseline vs. RIAI checks across simple, ambiguous, high-risk, beginner & advanced runs | Planned |
 | 8 | Adaptive communication model | `0.2.0` | Concept-state adaptation rules, overrides, evidence rules verified without quality drift | Planned |
@@ -221,7 +222,7 @@ Before tagging any release (`>= 0.1.0`):
 - [x] Create 12 minimalist infographic SVGs & consolidate single `ROADMAP.md`.
 - [x] *(0.0.2)* Write `docs/skill-authoring-guide.md`, `templates/skill-template/`, `docs/risk-and-trust-model.md`, `docs/compatibility.md`.
 - [x] *(0.0.2)* Create `evals/README.md` + 4 evaluation rubrics & initial 7 scenario specs.
-- [ ] *(0.0.3)* Write v0.1 PRD, TRD, and Feature Requirement Specs.
+- [x] *(0.0.3)* Write v0.1 PRD, TRD, `schemas/skill-manifest.schema.json`, and `FR-001`–`FR-004`.
 - [ ] *(0.1.0)* Add `scripts/validate-skills.mjs`, `scripts/check-links.mjs`, and `.github/workflows/validate.yml`.
 - [ ] *(0.1.0)* Author `skills/right-interaction/SKILL.md` + core references (`interaction-protocol`, `risk-calibration`, `post-workstream-review`).
 - [ ] *(0.1.0)* Run baseline evals (low-risk, ambiguous, security-sensitive, beginner vs. advanced), refine, install in a real repo, document limitations, and tag `0.1.0`.

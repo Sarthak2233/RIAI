@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Sarthak2233/RIAI/schemas/skill-manifest.schema.json",
+  "title": "RIAI Skill Manifest",
+  "description": "Normalized representation of an RIAI skill's SKILL.md YAML frontmatter and derived static validation metrics (aligned with agentskills.io and docs/skill-authoring-guide.md).",
+  "type": "object",
+  "required": ["name", "description"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Canonical skill slug. Lowercase alphanumeric with single hyphens only; no leading, trailing, or consecutive hyphens; must match parent directory name."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "Concise summary of what the skill does, when to activate it, and when to skip."
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1,
+      "description": "License identifier or reference to a bundled license file (e.g., MIT)."
+    },
+    "compatibility": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Optional environment or product requirements."
+    },
+    "allowed-tools": {
+      "type": "string",
+      "description": "Experimental Agent Skills field. Disallowed in RIAI core v1.0 skills."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "properties": {
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
+        },
+        "maturity": {
+          "type": "string",
+          "enum": ["experimental", "preview", "stable", "deprecated"]
+        },
+        "riai-contract": {
+          "type": "string",
+          "const": "1.0"
+        }
+      }
+    },
+    "derived": {
+      "type": "object",
+      "description": "Optional static metrics computed by scripts/validate-skills.mjs.",
+      "additionalProperties": false,
+      "properties": {
+        "line_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 499
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^references/[^/]+\\.md$"
+          },
+          "uniqueItems": true
+        },
+        "has_scripts": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

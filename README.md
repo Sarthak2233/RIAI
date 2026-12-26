@@ -9,7 +9,7 @@
 It helps AI coding agents guide users toward sound architectural, security, reliability, and product decisions—**especially when the user doesn't yet know which technical questions to ask.**
 
 > [!NOTE]
-> **Status:** Pre-PRD Skill Spec & Eval Governance (`0.0.2`). Foundational governance, ADRs, skill authoring spec/template, risk & trust model, compatibility policy, and evaluation rubrics/scenarios are in place. Next milestone: Tier 5 v0.1 PRD/TRD (`0.0.3`), followed by the `right-interaction` core skill (`0.1.0`).
+> **Status:** Pre-Implementation Specs Complete (`0.0.3`). Governance, ADRs, authoring spec/template, risk/trust model, compatibility policy, eval rubrics/scenarios, and the v0.1 PRD/TRD/FRs are locked. Next milestone: **`0.1.0` Core Skill Alpha** (`skills/right-interaction/` + static CI validators).
 
 ---
 
@@ -71,6 +71,13 @@ AI coding agents can build complex software quickly, but they rarely challenge w
 - [Risk & Trust Model](docs/risk-and-trust-model.md) — threat matrix, sensitive-domain policy & non-claims
 - [Compatibility Policy & Matrix](docs/compatibility.md) — evidence-only agent capability tracking
 - [Evaluation Framework](evals/README.md) — 4 rubrics, 4 baseline modes & 7 scenario specs
+
+### Tier 5 — Pre-Implementation Specs (`0.0.3`)
+- [Specs Index & Traceability Matrix](docs/specs/README.md)
+- [v0.1 PRD](docs/specs/prd-v0.1.md) — user stories, scope, non-goals & release gate
+- [v0.1 TRD](docs/specs/trd-v0.1.md) — core skill layout, zero-dependency validators, CI & install commands
+- [Skill Manifest JSON Schema](schemas/skill-manifest.schema.json) — Draft 2020-12 normalized metadata schema
+- Feature Requirement Specs: [FR Template](docs/specs/features/0000-fr-template.md) · [FR-001](docs/specs/features/FR-001-core-interaction-lifecycle.md) · [FR-002](docs/specs/features/FR-002-risk-calibration-and-gates.md) · [FR-003](docs/specs/features/FR-003-post-workstream-review.md) · [FR-004](docs/specs/features/FR-004-validator-and-ci-pipeline.md)
 
 ---
 
