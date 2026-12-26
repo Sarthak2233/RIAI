@@ -30,7 +30,7 @@ Without automated static checks in CI, malformed frontmatter, broken relative li
 - **`FR-004-03` (Link, Anchor, Naming & SVG Rules):** `check-links.mjs` enforces `LNK-001` (relative paths), `LNK-002` (heading `#anchor` slugs), `DOC-001` (no standalone `RIA` outside `AGENTS.md`), and `SVG-001` (`viewBox`, `role="img"`, `<title>`, `<desc>`, `font-size >= 10`, no `<script>` or external `http` hrefs).
 - **`FR-004-04` (Deterministic Exit Codes):** `0` on pass, `1` on validation failure, `2` on CLI usage or IO error.
 - **`FR-004-05` (Fixtures & Negative Tests):** Every rule `SKL-001`–`SKL-011` (critical path fixtures listed in [trd-v0.1.md](../trd-v0.1.md) §4) has at least one deliberately malformed fixture verified to fail with its expected rule ID—plus a minimal valid fixture verified to pass.
-- **`FR-004-06` (Offline Least-Privilege CI):** `.github/workflows/validate.yml` uses `permissions: contents: read`, requires zero secrets or network access after checkout, and runs `validate-skills.mjs --strict`, `check-links.mjs`, `node --test`, and `xmllint --noout docs/assets/diagrams/*.svg`.
+- **`FR-004-06` (Offline Least-Privilege CI):** `.github/workflows/validate.yml` uses `permissions: contents: read`, requires zero secrets or network access after checkout, and runs `validate-skills.mjs --strict`, `check-links.mjs`, `node --test`, and a `python3` stdlib `xml.etree.ElementTree` well-formedness check across `docs/assets/diagrams/*.svg` (`xmllint` optional locally).
 
 ## 4. Edge Cases & Failure Modes
 

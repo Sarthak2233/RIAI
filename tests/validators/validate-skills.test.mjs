@@ -70,3 +70,20 @@ test("CRLF frontmatter normalizes cleanly", () => {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test("reference file over 300 lines emits soft SKL-010 warning without failing", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "riai-refwarn-"));
+  try {
+    const skillDir = path.join(tmp, "sample-skill");
+    const refsDir = path.join(skillDir, "references");
+    fs.mkdirSync(refsDir, { recursive: true });
+    const base = fs.readFileSync(path.join(FIXTURES, "valid-minimal", "sample-skill", "SKILL.md"), "utf8");
+    fs.writeFileSync(path.join(skillDir, "SKILL.md"), `${base}\nSee \`references/deep.md\`.\n`);
+    fs.writeFileSync(path.join(refsDir, "deep.md"), Array.from({ length: 305 }, (_, i) => `Line ${i + 1}`).join("\n") + "\n");
+    const res = validateSkillsRoot(tmp, { strict: true });
+    assert.deepEqual(res.errors, []);
+    assert.ok(res.warnings.some((w) => w.rule === "SKL-010"));
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});

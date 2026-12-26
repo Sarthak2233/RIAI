@@ -243,8 +243,17 @@ export function validateSkillsRoot(rootDir, { strict = false, cwd = process.cwd(
         const relRef = `references/${item.name}`;
         if (item.isDirectory()) {
           addError(path.relative(cwd, path.join(refsDir, item.name)), 1, "SKL-010", "Nested subdirectories inside references/ are forbidden (keep one level deep).");
-        } else if (item.name.endsWith(".md") && item.name !== "README.md" && !linkedRefs.has(relRef)) {
-          addError(path.relative(cwd, path.join(refsDir, item.name)), 1, "SKL-010", `Unreferenced file '${relRef}' must be linked from SKILL.md Section 10.`);
+        } else if (item.name.endsWith(".md") && item.name !== "README.md") {
+          const refPath = path.join(refsDir, item.name);
+          const relRefPath = path.relative(cwd, refPath);
+          if (!linkedRefs.has(relRef)) {
+            addError(relRefPath, 1, "SKL-010", `Unreferenced file '${relRef}' must be linked from SKILL.md Section 10.`);
+          }
+          const refRaw = fs.readFileSync(refPath, "utf8").replace(/\r\n/g, "\n");
+          const refLines = refRaw.endsWith("\n") ? refRaw.split("\n").length - 1 : refRaw.split("\n").length;
+          if (refLines > 300) {
+            addWarning(relRefPath, refLines, "SKL-010", `Reference '${relRef}' has ${refLines} lines (recommended <= 300 for focused progressive disclosure).`);
+          }
         }
       }
     }

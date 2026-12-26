@@ -61,7 +61,7 @@ Both scripts are pure Node.js ES modules (`*.mjs`, built-in `node:fs`, `node:pat
 | `SKL-007` | `allowed-tools` rejected in core (`right-interaction`) and warned/rejected unless explicitly allowed |
 | `SKL-008` | `SKILL.md` line count strictly `< 500` lines (warning emitted above `350` lines) |
 | `SKL-009` | All 10 mandatory RIAI contract headings appear (`Purpose`, `Activation`, `Inputs`, `Inspection`, `Reasoning`, `Interaction`, `Recommendation`, `Validation`, `Boundaries`, `References`) |
-| `SKL-010` | Every local `references/*.md` link in `SKILL.md` exists; no nested subdirectories inside `references/`; no orphan unlinked files inside `references/` (excluding `README.md`) |
+| `SKL-010` | Every local `references/*.md` link in `SKILL.md` exists; no nested subdirectories inside `references/`; no orphan unlinked files inside `references/` (excluding `README.md`); non-blocking warning emitted if a single reference exceeds `300` lines |
 | `SKL-011` | `scripts/` directory forbidden inside `skills/right-interaction/` in v1.0 |
 
 ### 3.2 `scripts/check-links.mjs`
@@ -106,7 +106,7 @@ tests/validators/
   1. `node scripts/validate-skills.mjs --strict`
   2. `node scripts/check-links.mjs`
   3. `node --test tests/validators/*.test.mjs`
-  4. `xmllint --noout docs/assets/diagrams/*.svg`
+  4. `python3` stdlib `xml.etree.ElementTree` XML well-formedness check across `docs/assets/diagrams/*.svg` *(uses stdlib so CI stays offline on `ubuntu-latest` without `apt-get`; `xmllint --noout` remains optional locally)*
 
 ---
 
