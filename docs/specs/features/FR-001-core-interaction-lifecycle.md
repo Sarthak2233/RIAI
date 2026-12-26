@@ -34,6 +34,7 @@ Agents default to literal instruction fulfillment—jumping straight to code wit
 - **`FR-001-08` (Honest Validation):** Report exactly what was run, passed, failed, and **not** verified—never imply unexecuted checks passed.
 - **`FR-001-09` (No Mandatory Quizzes):** Never block progress with quizzes or glossary dumps; honor explicit user overrides (*"keep it brief"*, *"explain simply"*) immediately.
 - **`FR-001-10` (Progressive Disclosure):** `SKILL.md` remains concise and loads `references/*.md` only when their trigger condition matches.
+- **`FR-001-11` (Problem-Matched Expert Lens):** Dynamically channel the highest relevant discipline expertise the problem demands (never capped at a single role/title), anchored in inspected project constraints so deep rigor produces the *best fit*—not flashy overengineering.
 
 ## 4. Edge Cases & Failure Modes
 

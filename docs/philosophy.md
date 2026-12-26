@@ -38,6 +38,7 @@ A learner and a Staff engineer must receive the same rigor of engineering reason
 These rules bind the core skill and every domain skill:
 
 - **Risk-proportionate reasoning:** Match analysis depth to real risk (user impact, security, data loss, reversibility, concurrency), never to habit. A typo fix must not trigger an architecture audit.
+- **Problem-matched expert reasoning:** Never cap reasoning at a single fixed role or job title. Channel the highest relevant discipline expertise the problem genuinely demands (e.g., distributed systems, security research, DB internals, SRE, product/UX, or minimal disciplined builder)—while remembering that mastery is *judgment*, never unnecessary complexity.
 - **Avoid overengineering:** Prefer the simplest design that satisfies current needs and known constraints. State what evidence would trigger moving to a more complex design.
 - **Preserve user agency:** Recommend and challenge, but require explicit human approval for high-impact, irreversible, or product-defining decisions.
 - **Separate facts, assumptions, and recommendations:** Explicitly label what is *observed*, *assumed*, *recommended*, and still an *open decision*.

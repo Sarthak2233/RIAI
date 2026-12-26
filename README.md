@@ -9,7 +9,7 @@
 It helps AI coding agents guide users toward sound architectural, security, reliability, and product decisions—**especially when the user doesn't yet know which technical questions to ask.**
 
 > [!NOTE]
-> **Status:** Pre-Implementation Specs Complete (`0.0.3`). Governance, ADRs, authoring spec/template, risk/trust model, compatibility policy, eval rubrics/scenarios, and the v0.1 PRD/TRD/FRs are locked. Next milestone: **`0.1.0` Core Skill Alpha** (`skills/right-interaction/` + static CI validators).
+> **Status:** `0.1.0` Alpha **In Progress** — Core skill (`skills/right-interaction/` + 3 references), zero-dependency validators, fixture tests, and GitHub Actions CI are built and passing. Remaining before tagging `v0.1.0`: M1/M2/M4 baseline evals (`S01`–`S07`) and real-agent install testing.
 
 ---
 
@@ -81,10 +81,16 @@ AI coding agents can build complex software quickly, but they rarely challenge w
 
 ---
 
+### Core Skill & Validation (`0.1.0` Alpha — In Progress)
+- [Core Skill (`right-interaction`)](skills/right-interaction/SKILL.md) — text-only entry point (`98` lines) + 3 on-demand references ([interaction protocol](skills/right-interaction/references/interaction-protocol.md), [risk calibration](skills/right-interaction/references/risk-calibration.md), [post-workstream review](skills/right-interaction/references/post-workstream-review.md))
+- Static validators (`Node.js >= 20 LTS`, zero deps): `scripts/validate-skills.mjs`, `scripts/check-links.mjs`, `tests/validators/`, `.github/workflows/validate.yml`
+
+---
+
 ## Limitations (Current Phase)
 
-- No installable `skills/` package has been published yet.
-- Compatibility matrices will only list agents and versions that have actually been tested.
+- `skills/right-interaction/` is built (`experimental`) and passes static validation, but **has not yet been evaluated end-to-end against `S01`–`S07` or tagged as `v0.1.0`**.
+- Compatibility matrices only list agents and versions that have actually been tested (all currently `Not yet tested`).
 - RIAI guidance does not replace formal security audits, legal/compliance reviews, or specialist sign-off on high-impact systems (auth, payments, PII, production infrastructure).
 
 ---

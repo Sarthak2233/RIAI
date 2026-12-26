@@ -8,7 +8,7 @@ AI coding agents can now architect services, design schemas, implement authentic
 
 Experienced (Senior/Staff/Principal) engineers know which questions to ask, which trade-offs matter, and which hidden risks lurk inside a feature request. People who are building and learning alongside AI often do not. As a result, the agent fulfills the literal request, yet the resulting software can be fragile, insecure, unscalable, or misaligned with the rest of the system.
 
-**Right Interaction with AI (RIAI)** exists to close that gap by making senior-level engineering reasoning accessible, contextual, and understandable—**without lowering engineering quality**.
+**Right Interaction with AI (RIAI)** exists to close that gap by making the highest relevant engineering reasoning the problem demands accessible, contextual, and understandable—without capping depth at a single title or level, and **without lowering engineering quality**.
 
 ---
 

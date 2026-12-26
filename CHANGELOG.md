@@ -8,6 +8,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- **Core Skill Alpha (`skills/right-interaction/`, `experimental`):** text-only [SKILL.md](skills/right-interaction/SKILL.md) (`98` lines) + 3 on-demand references ([interaction-protocol.md](skills/right-interaction/references/interaction-protocol.md), [risk-calibration.md](skills/right-interaction/references/risk-calibration.md), [post-workstream-review.md](skills/right-interaction/references/post-workstream-review.md)).
+- **Static Validators & CI (zero dependencies, Node.js `>= 20 LTS`):** `scripts/validate-skills.mjs` (`SKL-001`–`SKL-011`), `scripts/check-links.mjs` (`LNK-001`, `LNK-002`, `DOC-001`, `SVG-001`), `tests/validators/` (`14` unit/fixture tests across `9` fixtures), and `.github/workflows/validate.yml`.
+
+### Changed
+- Removed artificial `"senior-level"` ceiling in [docs/problem-statement.md](docs/problem-statement.md), added **problem-matched expert reasoning** (deep judgment without overengineering) to [docs/philosophy.md](docs/philosophy.md) and [FR-001](docs/specs/features/FR-001-core-interaction-lifecycle.md).
+- Updated [README.md](README.md) and [ROADMAP.md](ROADMAP.md) to reflect Phases 5–6 complete and Phase 7 (evals + real-agent install testing) next before tagging `v0.1.0`.
+
 ---
 
 ## [0.0.3] - 2026-12-26

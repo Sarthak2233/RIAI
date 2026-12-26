@@ -1,0 +1,34 @@
+name: Validate RIAI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate Agent Skills
+        run: node scripts/validate-skills.mjs --strict
+
+      - name: Check Markdown links, anchors, naming, and SVGs
+        run: node scripts/check-links.mjs
+
+      - name: Run validator unit & fixture tests
+        run: node --test tests/validators/*.test.mjs
+
+      - name: Validate SVG XML well-formedness
+        run: xmllint --noout docs/assets/diagrams/*.svg
