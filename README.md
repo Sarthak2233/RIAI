@@ -9,7 +9,7 @@
 It helps AI coding agents guide users toward sound architectural, security, reliability, and product decisions—**especially when the user doesn't yet know which technical questions to ask.**
 
 > [!NOTE]
-> **Status:** `0.1.0` Alpha **In Progress** — Core skill (`skills/right-interaction/` + 3 references), zero-dependency validators, fixture tests, and GitHub Actions CI are built and passing. Remaining before tagging `v0.1.0`: M1/M2/M4 baseline evals (`S01`–`S07`) and real-agent install testing.
+> **Status:** `0.1.0` Alpha **In Progress** — Phase 5 (CI validators/fixtures) & Phase 6 (high-cognition `skills/right-interaction/` + 4 references) are complete and passing green CI. Remaining in Phase 7 before tagging `v0.1.0`: M1/M2/M4 baseline evals (`S01`–`S07`) and real-agent install testing.
 
 ---
 
@@ -82,7 +82,7 @@ AI coding agents can build complex software quickly, but they rarely challenge w
 ---
 
 ### Core Skill & Validation (`0.1.0` Alpha — In Progress)
-- [Core Skill (`right-interaction`)](skills/right-interaction/SKILL.md) — text-only entry point (`98` lines) + 3 on-demand references ([interaction protocol](skills/right-interaction/references/interaction-protocol.md), [risk calibration](skills/right-interaction/references/risk-calibration.md), [post-workstream review](skills/right-interaction/references/post-workstream-review.md))
+- [Core Skill (`right-interaction`)](skills/right-interaction/SKILL.md) — text-only entry point + 4 deep on-demand references ([systems impact & invariants](skills/right-interaction/references/systems-impact-and-invariants.md), [interaction protocol](skills/right-interaction/references/interaction-protocol.md), [risk calibration](skills/right-interaction/references/risk-calibration.md), [post-workstream review](skills/right-interaction/references/post-workstream-review.md))
 - Static validators (`Node.js >= 20 LTS`, zero deps): `scripts/validate-skills.mjs`, `scripts/check-links.mjs`, `tests/validators/`, `.github/workflows/validate.yml`
 
 ---

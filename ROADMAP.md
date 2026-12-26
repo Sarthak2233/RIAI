@@ -74,7 +74,7 @@ RIAI/
 ├── scripts/                   (validate-skills.mjs, check-links.mjs)
 ├── tests/validators/          (unit tests + 9 valid/invalid fixtures)
 ├── examples/                  (planned in 0.3.0+: sample profiles, walkthroughs)
-└── skills/right-interaction/  (SKILL.md + 3 references/; domain skills planned in 0.5.0+)
+└── skills/right-interaction/  (SKILL.md + 4 deep references/; domain skills planned in 0.5.0+)
 ```
 
 ---
@@ -90,8 +90,8 @@ Do not advance merely because files exist—each phase gates on its exit criteri
 | 2 | Repository & governance foundation | `0.0.1` | `README`, `GOVERNANCE`, `CONTRIBUTING`, `SECURITY`, `CODE_OF_CONDUCT`, `AGENTS`, templates | **Done** |
 | 3 | Skill authoring spec & eval rubrics | `0.0.2` | `skill-authoring-guide`, `templates/skill-template/`, `risk-and-trust-model`, `compatibility`, `evals/` rubrics & 7 scenarios | **Done** |
 | 4 | PRD, TRD & initial feature specs | `0.0.3` | v0.1 PRD, TRD, `skill-manifest.schema.json`, `FR-001`–`FR-004` | **Done** |
-| 5 | Validation & CI foundation | `0.1.0` | `validate-skills.mjs`, `check-links.mjs`, `.github/workflows/validate.yml` + 9 fixtures (`14/14` passing) | **Done** |
-| 6 | Core interaction skill design | `0.1.0` | `skills/right-interaction/SKILL.md` (`98` lines) + 3 focused `references/` | **Done** |
+| 5 | Validation & CI foundation | `0.1.0` | `validate-skills.mjs`, `check-links.mjs`, `.github/workflows/validate.yml` + 9 fixtures (`15/15` passing, CI green) | **Done** |
+| 6 | Core interaction skill design | `0.1.0` | `skills/right-interaction/SKILL.md` + 4 high-cognition `references/` (`systems-impact-and-invariants`, `interaction-protocol`, `risk-calibration`, `post-workstream-review`) | **Done** |
 | 7 | Core skill alpha testing | `0.1.0` | Baseline vs. RIAI checks (`S01`–`S07`), real-agent install test & `compatibility.md` update | **Next** |
 | 8 | Adaptive communication model | `0.2.0` | Concept-state adaptation rules, overrides, evidence rules verified without quality drift | Planned |
 | 9 | Optional local profile & persistence | `0.3.0` | `profile.schema.json`, safe read/update rules, corrupt/absent fallback | Planned |
@@ -225,7 +225,7 @@ Before tagging any release (`>= 0.1.0`):
 - [x] *(0.0.2)* Create `evals/README.md` + 4 evaluation rubrics & initial 7 scenario specs.
 - [x] *(0.0.3)* Write v0.1 PRD, TRD, `schemas/skill-manifest.schema.json`, and `FR-001`–`FR-004`.
 - [x] *(0.1.0)* Add `scripts/validate-skills.mjs`, `scripts/check-links.mjs`, fixtures, and `.github/workflows/validate.yml`.
-- [x] *(0.1.0)* Author `skills/right-interaction/SKILL.md` + core references (`interaction-protocol`, `risk-calibration`, `post-workstream-review`).
+- [x] *(0.1.0)* Author `skills/right-interaction/SKILL.md` + 4 deep core references (`systems-impact-and-invariants`, `interaction-protocol`, `risk-calibration`, `post-workstream-review`).
 - [ ] *(0.1.0)* Run baseline evals (low-risk, ambiguous, security-sensitive, beginner vs. advanced), refine, install in a real repo, document limitations, and tag `0.1.0`.
 
 ---

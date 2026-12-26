@@ -13,8 +13,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **Static Validators & CI (zero dependencies, Node.js `>= 20 LTS`):** `scripts/validate-skills.mjs` (`SKL-001`–`SKL-011`), `scripts/check-links.mjs` (`LNK-001`, `LNK-002`, `DOC-001`, `SVG-001`), `tests/validators/` (`14` unit/fixture tests across `9` fixtures), and `.github/workflows/validate.yml`.
 
 ### Changed
+- **Phase 6 Deep Upgrade (`skills/right-interaction/`):** Added flagship 10-dimension [systems-impact-and-invariants.md](skills/right-interaction/references/systems-impact-and-invariants.md) and substantially deepened `interaction-protocol.md` (first-principles decomposition, pre-mortem gate, action-mode matrix, validation template), `risk-calibration.md` (multi-factor rubric, blast-radius/rollback proofs, expand→migrate→contract, threat-path trace, challenge phrasing standard), `post-workstream-review.md` (diff-driven regression audit, Good vs. Noisy triage examples), and `SKILL.md` (selective falsification gate).
+- Reconciled Phase 5 spec drift (`python3` stdlib XML check in CI) and added soft `SKL-010` warning for references `> 300` lines (`ba7fb66`).
+- Updated `prd-v0.1.md`, `trd-v0.1.md`, `docs/specs/README.md`, `FR-001`, `README.md`, `ROADMAP.md`, and `spec-to-implementation.svg` (`3` → `4` core references).
 - Removed artificial `"senior-level"` ceiling in [docs/problem-statement.md](docs/problem-statement.md), added **problem-matched expert reasoning** (deep judgment without overengineering) to [docs/philosophy.md](docs/philosophy.md) and [FR-001](docs/specs/features/FR-001-core-interaction-lifecycle.md).
-- Updated [README.md](README.md) and [ROADMAP.md](ROADMAP.md) to reflect Phases 5–6 complete and Phase 7 (evals + real-agent install testing) next before tagging `v0.1.0`.
 
 ---
 

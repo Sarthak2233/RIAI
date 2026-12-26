@@ -11,11 +11,12 @@
 
 ```text
 skills/right-interaction/
-├── SKILL.md                         # Target <= 250 lines (hard cap < 500)
-└── references/                      # One level deep only; loaded on demand
-    ├── interaction-protocol.md      # 10-step lifecycle, action modes, fact/assumption tags
-    ├── risk-calibration.md          # 4-tier risk model, 6 approval gates, sensitive domains
-    └── post-workstream-review.md    # Step 9 4-bucket triage & silent-omission rules
+├── SKILL.md                             # Target <= 250 lines (hard cap < 500)
+└── references/                          # One level deep only; loaded on demand
+    ├── systems-impact-and-invariants.md # 10 orthogonal break-nothing dimensions & falsification
+    ├── interaction-protocol.md          # 10-step lifecycle, pre-mortem, action modes, fact tags
+    ├── risk-calibration.md              # Multi-factor risk, blast-radius/rollback proofs, expand/contract
+    └── post-workstream-review.md        # Diff-driven Step 9 audit & 4-bucket triage examples
 ```
 
 - **Text-only guarantee:** No `scripts/` directory, no binaries, no `allowed-tools` frontmatter key.

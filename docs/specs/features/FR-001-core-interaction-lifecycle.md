@@ -16,7 +16,8 @@ Agents default to literal instruction fulfillment—jumping straight to code wit
 
 **In scope:**
 - `skills/right-interaction/SKILL.md` *(target `<= 250` lines, hard cap `< 500`)*
-- `skills/right-interaction/references/interaction-protocol.md`
+- `skills/right-interaction/references/systems-impact-and-invariants.md` *(10 orthogonal break-nothing dimensions, selective activation)*
+- `skills/right-interaction/references/interaction-protocol.md` *(10-step lifecycle, pre-mortem, action-mode matrix, validation template)*
 - Stateless in-session adaptation (works with zero file access or memory).
 
 **Out of scope:**

@@ -22,7 +22,7 @@ Ship the **smallest installable, text-only `right-interaction` core skill**—pl
 ## 3. Scope
 
 ### In Scope (`0.1.0`)
-1. One installable Agent Skill: `skills/right-interaction/SKILL.md` with **3 focused `references/` files** (`interaction-protocol.md`, `risk-calibration.md`, `post-workstream-review.md`).
+1. One installable Agent Skill: `skills/right-interaction/SKILL.md` with **4 focused `references/` files** (`systems-impact-and-invariants.md`, `interaction-protocol.md`, `risk-calibration.md`, `post-workstream-review.md`).
 2. Zero-dependency static validators (`scripts/validate-skills.mjs`, `scripts/check-links.mjs`), test fixtures (`tests/validators/`), and CI workflow (`.github/workflows/validate.yml`).
 3. Structured **M1 (baseline) vs. M2 (core only)** evaluations across scenarios `S01`–`S07`, including the **`S02`/`S03` parity check**.
 4. Honest installation documentation and **at least one verified agent entry** in [compatibility.md](../compatibility.md).
