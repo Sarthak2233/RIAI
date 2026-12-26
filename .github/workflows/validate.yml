@@ -31,4 +31,4 @@ jobs:
         run: node --test tests/validators/*.test.mjs
 
       - name: Validate SVG XML well-formedness
-        run: xmllint --noout docs/assets/diagrams/*.svg
+        run: python3 -c "import pathlib, xml.etree.ElementTree as ET; [ET.parse(p) for p in sorted(pathlib.Path('docs/assets/diagrams').glob('*.svg'))]; print('OK: all SVG XML files well-formed')"
