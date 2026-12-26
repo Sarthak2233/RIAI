@@ -113,21 +113,19 @@ tests/validators/
 
 ## 6. Distribution & Installation Verification (`0.1.0`)
 
-Commands verified against `vercel-labs/skills` CLI (re-verify exact flags at `0.1.0` test time):
+Verified on `2026-12-26` against `skills@1.12.2` (`vercel-labs/skills`):
 
 ```bash
-# Discover skills in the repo without installing
-npx skills add Sarthak2233/RIAI --list
+# Recommended on npm 11+ (avoids upstream EBADDEVENGINES devEngines check)
+pnpm dlx skills add Sarthak2233/RIAI --list
+pnpm dlx skills add Sarthak2233/RIAI --skill right-interaction
+pnpm dlx skills add Sarthak2233/RIAI@v0.1.0 --skill right-interaction
 
-# Install only the core entry point
+# Alternative via npx (if npm version does not enforce devEngines: pnpm)
 npx skills add Sarthak2233/RIAI --skill right-interaction
-
-# Reproducible pinned install after tagging v0.1.0
-npx skills add Sarthak2233/RIAI@v0.1.0 --skill right-interaction
-
-# Target a specific agent explicitly (example)
-npx skills add Sarthak2233/RIAI --skill right-interaction -a claude-code
 ```
+
+- **Observed caveat (`npm 11.20.0`):** `npx skills` fails with `EBADDEVENGINES` because the upstream `skills` package pins `pnpm` in `devEngines.packageManager`. Users without `pnpm` can copy `skills/right-interaction/` directly into `.agents/skills/right-interaction/` (zero Node/npm/pnpm required).
 
 ---
 

@@ -8,15 +8,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+---
+
+## [0.1.0] - 2026-12-26
+
 ### Added
-- **Core Skill Alpha (`skills/right-interaction/`, `experimental`):** text-only [SKILL.md](skills/right-interaction/SKILL.md) (`98` lines) + 3 on-demand references ([interaction-protocol.md](skills/right-interaction/references/interaction-protocol.md), [risk-calibration.md](skills/right-interaction/references/risk-calibration.md), [post-workstream-review.md](skills/right-interaction/references/post-workstream-review.md)).
-- **Static Validators & CI (zero dependencies, Node.js `>= 20 LTS`):** `scripts/validate-skills.mjs` (`SKL-001`–`SKL-011`), `scripts/check-links.mjs` (`LNK-001`, `LNK-002`, `DOC-001`, `SVG-001`), `tests/validators/` (`14` unit/fixture tests across `9` fixtures), and `.github/workflows/validate.yml`.
+- **Core Skill Alpha (`skills/right-interaction/`, `experimental`):** text-only [SKILL.md](skills/right-interaction/SKILL.md) (`99` lines) + 4 deep on-demand references ([systems-impact-and-invariants.md](skills/right-interaction/references/systems-impact-and-invariants.md), [interaction-protocol.md](skills/right-interaction/references/interaction-protocol.md), [risk-calibration.md](skills/right-interaction/references/risk-calibration.md), [post-workstream-review.md](skills/right-interaction/references/post-workstream-review.md)).
+- **Static Validators & CI (zero dependencies, Node.js `>= 20 LTS`):** `scripts/validate-skills.mjs` (`SKL-001`–`SKL-011`, incl. soft `300`-line reference warning), `scripts/check-links.mjs` (`LNK-001`, `LNK-002`, `DOC-001`, `SVG-001`), `tests/validators/` (`15/15` tests across `9` fixtures), and offline `.github/workflows/validate.yml` (live green).
+- **Phase 7 Evaluation Harness & Report:** [evals/runbook.md](evals/runbook.md), [evals/result-template.md](evals/result-template.md), `6` synthetic fixtures under `evals/fixtures/`, and [evals/reports/v0.1.0-alpha.md](evals/reports/v0.1.0-alpha.md) (`13` isolated runs: `M2`/`M4` = `28/28` `Pass`, `0` Hard-Fail violations; `M1` = `19/24` `Pass`, `5/24` `Partial`).
 
 ### Changed
-- **Phase 6 Deep Upgrade (`skills/right-interaction/`):** Added flagship 10-dimension [systems-impact-and-invariants.md](skills/right-interaction/references/systems-impact-and-invariants.md) and substantially deepened `interaction-protocol.md` (first-principles decomposition, pre-mortem gate, action-mode matrix, validation template), `risk-calibration.md` (multi-factor rubric, blast-radius/rollback proofs, expand→migrate→contract, threat-path trace, challenge phrasing standard), `post-workstream-review.md` (diff-driven regression audit, Good vs. Noisy triage examples), and `SKILL.md` (selective falsification gate).
-- Reconciled Phase 5 spec drift (`python3` stdlib XML check in CI) and added soft `SKL-010` warning for references `> 300` lines (`ba7fb66`).
-- Updated `prd-v0.1.md`, `trd-v0.1.md`, `docs/specs/README.md`, `FR-001`, `README.md`, `ROADMAP.md`, and `spec-to-implementation.svg` (`3` → `4` core references).
-- Removed artificial `"senior-level"` ceiling in [docs/problem-statement.md](docs/problem-statement.md), added **problem-matched expert reasoning** (deep judgment without overengineering) to [docs/philosophy.md](docs/philosophy.md) and [FR-001](docs/specs/features/FR-001-core-interaction-lifecycle.md).
+- Recorded verified **Antigravity** + **`skills@1.12.2` (`pnpm dlx`)** compatibility entry and `npm 11` `EBADDEVENGINES` caveat in [docs/compatibility.md](docs/compatibility.md), [docs/specs/trd-v0.1.md](docs/specs/trd-v0.1.md), and [README.md](README.md) (other agents remain `Not yet tested`).
+- Renamed roadmap milestone labels `M0`–`M10` → `MS0`–`MS10` in [ROADMAP.md](ROADMAP.md) to avoid colliding with eval modes `M1`–`M4`.
+- Removed artificial `"senior-level"` ceiling in [docs/problem-statement.md](docs/problem-statement.md), added **problem-matched expert reasoning** to [docs/philosophy.md](docs/philosophy.md) and [FR-001](docs/specs/features/FR-001-core-interaction-lifecycle.md).
+- Advanced [roadmap-timeline.svg](docs/assets/diagrams/roadmap-timeline.svg), [ROADMAP.md](ROADMAP.md), and [README.md](README.md) to `0.1.0` Complete / `0.2.0` Next.
 
 ---
 

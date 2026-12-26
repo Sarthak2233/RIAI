@@ -22,17 +22,22 @@ Every tested entry records observed behavior across 7 dimensions:
 
 ---
 
-## 2. Compatibility Matrix *(Pre-Alpha Baseline)*
+## 2. Compatibility Matrix (`0.1.0` Alpha Baseline)
 
-No installable `skills/` package has been published yet (`0.0.2`). All targets below are **planned test targets**, not verified claims—entries will be updated with evidence starting in `0.1.0` alpha testing.
+Only **Antigravity** (via isolated subagent runs + `skills@1.12.2` packaging test) has been verified so far. All other agents remain honestly marked **`Not yet tested`**.
 
-| Agent | Version Tested | Discovery | `references/` On-Demand | Local Profile R/W | Persistence | Invocation | Last Verified | Status |
+| Agent | Tested Environment | Discovery | `references/` On-Demand | Local Profile R/W | Persistence | Invocation | Last Verified | Status |
 |---|---|---|---|---|---|---|---|---|
-| **Claude Code** | — | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Not yet tested | — | Planned (`0.1.0`) |
-| **Cursor** | — | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Not yet tested | — | Planned (`0.1.0`) |
-| **Codex** | — | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Not yet tested | — | Planned (`0.1.0`) |
-| **OpenCode** | — | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Not yet tested | — | Planned (`0.1.0`) |
-| **Antigravity** | — | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Not yet tested | — | Planned (`0.1.0`) |
+| **Antigravity** | Linux · `4fa3ab6` · `skills@1.12.2` *(read-only subagents)* | `.agents/skills/right-interaction/` *(copied cleanly by `pnpm dlx skills`)* | **Verified** (`0` refs on `S01`, `2` on `S05`/`S07`, `3` on `S02`/`S03`/`S04`/`S06`) | Not yet tested *(stateless `0.1.0`)* | Not yet tested *(stateless fallback verified)* | Explicit read verified; auto-match untested | `2026-12-26` | **Tested (`0.1.0` Alpha)** |
+| **Claude Code** | — | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Not yet tested | — | Planned |
+| **Cursor** | — | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Not yet tested | — | Planned |
+| **Codex** | — | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Not yet tested | — | Planned |
+| **OpenCode** | — | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Not yet tested | — | Planned |
+
+### Observed CLI Packaging Notes (`2026-12-26`)
+- **`pnpm dlx skills add Sarthak2233/RIAI --skill right-interaction`** (`skills@1.12.2`): **Worked cleanly** — discovered `right-interaction`, copied all 5 files (`SKILL.md` + 4 `references/*.md`), and wrote `skills-lock.json`.
+- **`npx skills add ...` on `npm 11.20.0`:** **Blocked with `EBADDEVENGINES`** because the upstream `skills` package pins `pnpm` in `devEngines.packageManager`. Workaround: use `pnpm dlx skills ...` or copy `skills/right-interaction/` manually into `.agents/skills/right-interaction/`.
+- Full eval scorecard & caveats: [evals/reports/v0.1.0-alpha.md](../evals/reports/v0.1.0-alpha.md).
 
 ---
 

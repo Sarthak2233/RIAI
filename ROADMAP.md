@@ -14,8 +14,8 @@
 | `0.0.1` | Governance Foundation | Tiers 1–3: charter, principles, personas, glossary, architecture, autonomy & precedence policies, privacy policy, ADRs `0001`–`0006`, repo governance, SVG diagrams | Principles, invariants, state separation & repo governance locked | **Complete** |
 | `0.0.2` | Skill Spec & Eval Governance | Tier 4: `docs/skill-authoring-guide.md`, `templates/skill-template/`, `docs/risk-and-trust-model.md`, `docs/compatibility.md`, `evals/README.md` + 4 rubrics & 7 scenarios | Skill contract & objective evaluation rubrics finalized | **Complete** |
 | `0.0.3` | Pre-Implementation Specs | Tier 5: v0.1 PRD, TRD, `schemas/skill-manifest.schema.json`, FR template & `FR-001`–`FR-004` | Unambiguous spec for the core skill & validators | **Complete** |
-| `0.1.0` | Core Skill Alpha | Repo CI validators (`validate-skills.mjs`, `check-links.mjs`), `skills/right-interaction/SKILL.md` (text-only), baseline walkthrough evals | Valid skill passes CI; installs via Skills CLI; low-risk tasks stay quiet | **In Progress** |
-| `0.2.0` | Adaptive Alpha | Refined concept-level communication policy, user overrides, and explicit distinction between preference vs. proficiency | Same scenario passes across beginner & advanced profiles with invariant quality | Planned |
+| `0.1.0` | Core Skill Alpha | Repo CI validators (`validate-skills.mjs`, `check-links.mjs`), `skills/right-interaction/SKILL.md` (text-only), baseline walkthrough evals | Valid skill passes CI; installs via Skills CLI; low-risk tasks stay quiet | **Complete** |
+| `0.2.0` | Adaptive Alpha | Refined concept-level communication policy, user overrides, and explicit distinction between preference vs. proficiency | Same scenario passes across beginner & advanced profiles with invariant quality | **Next** |
 | `0.3.0` | Optional Profile Preview | Draft/validated `profile.schema.json`, optional local profile template, and safe stateless fallback | Corrupt/missing profiles handled safely; zero secrets or transcripts | Planned |
 | `0.4.0` | Project Context Preview | `.right-interaction/project-context.md` conventions, discovery guidance & refresh triggers | Observed vs. assumed facts cleanly separated from user profile | Planned |
 | `0.5.0`–`0.7.0` | Domain Library & Orchestration | Initial optional engineering domain skills, cross-skill precedence checks & expanded eval suite | No contradictory guidance across skills; progressive disclosure verified | Planned |
@@ -69,7 +69,7 @@ RIAI/
 │   ├── specs/                 (README, prd-v0.1, trd-v0.1, features/0000+FR-001..004)
 │   └── skill-authoring-guide.md · risk-and-trust-model.md · compatibility.md
 ├── templates/skill-template/  (SKILL.md, references/README.md)
-├── evals/                     (README, 4 rubrics/, 7 scenarios/, results/.gitkeep)
+├── evals/                     (README, runbook, result-template, 4 rubrics/, 7 scenarios/, 6 fixtures/, reports/, results/.gitkeep)
 ├── schemas/                   (skill-manifest.schema.json; profile/project-context deferred to 0.3.0/0.4.0)
 ├── scripts/                   (validate-skills.mjs, check-links.mjs)
 ├── tests/validators/          (unit tests + 9 valid/invalid fixtures)
@@ -92,8 +92,8 @@ Do not advance merely because files exist—each phase gates on its exit criteri
 | 4 | PRD, TRD & initial feature specs | `0.0.3` | v0.1 PRD, TRD, `skill-manifest.schema.json`, `FR-001`–`FR-004` | **Done** |
 | 5 | Validation & CI foundation | `0.1.0` | `validate-skills.mjs`, `check-links.mjs`, `.github/workflows/validate.yml` + 9 fixtures (`15/15` passing, CI green) | **Done** |
 | 6 | Core interaction skill design | `0.1.0` | `skills/right-interaction/SKILL.md` + 4 high-cognition `references/` (`systems-impact-and-invariants`, `interaction-protocol`, `risk-calibration`, `post-workstream-review`) | **Done** |
-| 7 | Core skill alpha testing | `0.1.0` | Baseline vs. RIAI checks (`S01`–`S07`), real-agent install test & `compatibility.md` update | **Next** |
-| 8 | Adaptive communication model | `0.2.0` | Concept-state adaptation rules, overrides, evidence rules verified without quality drift | Planned |
+| 7 | Core skill alpha testing | `0.1.0` | `pnpm dlx skills` install verified, `13` isolated `M1`/`M2`/`M4` runs (`28/28` `Pass`, `0` Hard-Fails), `v0.1.0-alpha.md`, `compatibility.md` updated | **Done** |
+| 8 | Adaptive communication model | `0.2.0` | Concept-state adaptation rules, overrides, evidence rules verified without quality drift | **Next** |
 | 9 | Optional local profile & persistence | `0.3.0` | `profile.schema.json`, safe read/update rules, corrupt/absent fallback | Planned |
 | 10 | Project intelligence & project context | `0.4.0` | `.right-interaction/project-context.md` guide, staleness/refresh triggers | Planned |
 | 11 | Initial engineering domain library | `0.5.0` | Optional domain packs (see Section 5) following the 10-part skill contract | Planned |
@@ -226,13 +226,13 @@ Before tagging any release (`>= 0.1.0`):
 - [x] *(0.0.3)* Write v0.1 PRD, TRD, `schemas/skill-manifest.schema.json`, and `FR-001`–`FR-004`.
 - [x] *(0.1.0)* Add `scripts/validate-skills.mjs`, `scripts/check-links.mjs`, fixtures, and `.github/workflows/validate.yml`.
 - [x] *(0.1.0)* Author `skills/right-interaction/SKILL.md` + 4 deep core references (`systems-impact-and-invariants`, `interaction-protocol`, `risk-calibration`, `post-workstream-review`).
-- [ ] *(0.1.0)* Run baseline evals (low-risk, ambiguous, security-sensitive, beginner vs. advanced), refine, install in a real repo, document limitations, and tag `0.1.0`.
+- [x] *(0.1.0)* Run baseline evals (low-risk, ambiguous, security-sensitive, beginner vs. advanced), verify install packaging, document limitations, and prepare `v0.1.0` release.
 
 ---
 
 ## 11. Suggested GitHub Milestones & External References
 
-**Milestones:** `M0 — Governance Foundation` · `M1 — Skill Spec & Evals` · `M2 — PRD & TRD` · `M3 — Core Skill Alpha` · `M4 — Adaptive Communication` · `M5 — Project Context & Domain Library` · `M6 — Evaluation & Compatibility` · `M7 — Public Beta` · `M8 — Release Candidate` · `M9 — v1.0 GA` · `M10 — Post-v1 Expansion`
+**Milestones:** `MS0 — Governance Foundation` · `MS1 — Skill Spec & Evals` · `MS2 — PRD & TRD` · `MS3 — Core Skill Alpha` · `MS4 — Adaptive Communication` · `MS5 — Project Context & Domain Library` · `MS6 — Evaluation & Compatibility` · `MS7 — Public Beta` · `MS8 — Release Candidate` · `MS9 — v1.0 GA` · `MS10 — Post-v1 Expansion`
 
 **External technical references** *(recheck versions during implementation)*:
 - Agent Skills specification: <https://agentskills.io/specification>

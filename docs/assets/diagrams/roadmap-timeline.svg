@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="340" viewBox="0 0 1040 340" role="img" aria-labelledby="rm-title rm-desc">
   <title id="rm-title">RIAI Release Roadmap Timeline</title>
-  <desc id="rm-desc">Horizontal milestone track from 0.0.1 Governance Foundation, 0.0.2 Skill Spec and Evals, and 0.0.3 PRD/TRD (complete) through 0.1.0 Core Skill Alpha (next), 0.2–0.9 Domain Library and Beta, 1.0.0 General Availability, and deferred 1.1+ expansion.</desc>
+  <desc id="rm-desc">Horizontal milestone track from 0.0.1 Governance Foundation through 0.1.0 Core Skill Alpha (complete), 0.2–0.9 Adaptive, Library and Beta (next), 1.0.0 General Availability, and deferred 1.1+ expansion.</desc>
   <defs>
     <style>
       .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -14,8 +14,8 @@
   <text x="48" y="70" class="sans" font-size="22" font-weight="700" fill="#0F172A">From Governance Foundation to v1.0 General Availability</text>
 
   <!-- Track line -->
-  <line x1="100" y1="158" x2="506" y2="158" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>
-  <line x1="506" y1="158" x2="800" y2="158" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="100" y1="158" x2="646" y2="158" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="646" y1="158" x2="800" y2="158" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
   <line x1="800" y1="158" x2="940" y2="158" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
 
   <!-- Node 1: 0.0.1 Complete -->
@@ -48,22 +48,25 @@
   <rect x="338" y="240" width="84" height="20" rx="5" fill="#CCFBF1"/>
   <text x="380" y="254" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#0F766E">COMPLETE</text>
 
-  <!-- Node 4: 0.1.0 Next -->
-  <circle cx="520" cy="158" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="3"/>
-  <circle cx="520" cy="158" r="4.5" fill="#2563EB"/>
-  <text x="520" y="128" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#2563EB">0.1.0</text>
+  <!-- Node 4: 0.1.0 Complete -->
+  <circle cx="520" cy="158" r="14" fill="#0F766E"/>
+  <path d="M514.5 158l3.5 3.5 7-7" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="520" y="128" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#0F766E">0.1.0</text>
   <text x="520" y="196" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#0F172A">Core Alpha</text>
   <text x="520" y="213" text-anchor="middle" class="sans" font-size="10.5" fill="#475569">Core skill (text),</text>
   <text x="520" y="227" text-anchor="middle" class="sans" font-size="10.5" fill="#475569">CI &amp; baselines</text>
-  <rect x="488" y="240" width="64" height="20" rx="5" fill="#DBEAFE"/>
-  <text x="520" y="254" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#1D4ED8">NEXT</text>
+  <rect x="478" y="240" width="84" height="20" rx="5" fill="#CCFBF1"/>
+  <text x="520" y="254" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#0F766E">COMPLETE</text>
 
-  <!-- Node 5: 0.2–0.9 -->
-  <circle cx="660" cy="158" r="11" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
-  <text x="660" y="128" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#475569">0.2–0.9</text>
+  <!-- Node 5: 0.2–0.9 Next -->
+  <circle cx="660" cy="158" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="3"/>
+  <circle cx="660" cy="158" r="4.5" fill="#2563EB"/>
+  <text x="660" y="128" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#2563EB">0.2–0.9</text>
   <text x="660" y="196" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#0F172A">Library &amp; Beta</text>
-  <text x="660" y="213" text-anchor="middle" class="sans" font-size="10.5" fill="#64748B">Domain skills,</text>
-  <text x="660" y="227" text-anchor="middle" class="sans" font-size="10.5" fill="#64748B">dogfooding</text>
+  <text x="660" y="213" text-anchor="middle" class="sans" font-size="10.5" fill="#475569">Domain skills,</text>
+  <text x="660" y="227" text-anchor="middle" class="sans" font-size="10.5" fill="#475569">dogfooding</text>
+  <rect x="628" y="240" width="64" height="20" rx="5" fill="#DBEAFE"/>
+  <text x="660" y="254" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#1D4ED8">NEXT</text>
 
   <!-- Node 6: 1.0.0 -->
   <circle cx="800" cy="158" r="13" fill="#0F172A"/>
