@@ -10,6 +10,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [0.1.1] - 2026-12-27
+
+### Changed
+- Clarified [SKILL.md](skills/right-interaction/SKILL.md) §4 and [risk-calibration.md](skills/right-interaction/references/risk-calibration.md) §6 to explicitly restrict inspection to **local workspace files only** (no unsolicited external fetching), preserving the untrusted-data prompt-injection guard while addressing the Snyk `W011` false-positive finding on `skills.sh`.
+- Bumped `right-interaction` metadata version to `0.1.1`.
+
+---
+
 ## [0.1.0] - 2026-12-26
 
 ### Added
