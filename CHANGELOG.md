@@ -10,6 +10,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [0.2.0] - 2026-12-27
+
+### Added
+- **Adaptive Communication Reference (`skills/right-interaction/references/adaptive-communication.md`):** operationalizes per-concept qualitative states (no global labeling, mixed-domain example), preference-vs-proficiency override matrix, evidence integrity & jargon-repetition defense, education-without-interruption rules, output-length calibration targets (incl. *no pre-approval multi-file code dumps*), and the stateless honesty floor.
+- **Adaptive Evaluation Scenarios & Fixtures (`evals/`):** added `S08` ([mixed-proficiency-request.md](evals/scenarios/mixed-proficiency-request.md) + `evals/fixtures/s08-mixed-proficiency/`), `S09` ([explicit-override-request.md](evals/scenarios/explicit-override-request.md) + `evals/fixtures/s09-override-auth/`), and `S10` ([jargon-repetition-trap.md](evals/scenarios/jargon-repetition-trap.md) + `evals/fixtures/s10-jargon-cache/`), registered in [evals/README.md](evals/README.md) and [evals/runbook.md](evals/runbook.md).
+- **Phase 8 Evaluation Report:** [evals/reports/v0.2.0-adaptive-alpha.md](evals/reports/v0.2.0-adaptive-alpha.md) (`10` isolated runs incl. post-tightening `S08 M2` re-run; final `M2`/`M4` = `24/24` `Pass`, `0` Hard-Fail violations, `S01` still `0` references loaded; `M1` baseline on `S08`–`S10` = `8/12` `Pass`, `4/12` `Partial`).
+
+### Changed
+- Updated [SKILL.md](skills/right-interaction/SKILL.md) (`metadata.version: "0.2.0"`, Section 10 trigger row for `references/adaptive-communication.md`, concise §6 pointer) and [interaction-protocol.md](skills/right-interaction/references/interaction-protocol.md) (replaced duplicate §6 table with single-source pointer).
+- Post-spot-check brevity tightening in `references/adaptive-communication.md` §4–§5 cut `S08 M2` from ~165 lines (`Interaction Friction: Partial`) to ~103 total lines / ~68 prose lines (`Pass`) without dropping rigor.
+- Updated [README.md](README.md), [ROADMAP.md](ROADMAP.md), [docs/compatibility.md](docs/compatibility.md), and [roadmap-timeline.svg](docs/assets/diagrams/roadmap-timeline.svg) for `0.2.0` Complete / `0.3.0` Next (remaining strictly stateless; profile persistence deferred to `0.3.0`).
+
+---
+
 ## [0.1.1] - 2026-12-27
 
 ### Changed

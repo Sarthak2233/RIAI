@@ -15,8 +15,8 @@
 | `0.0.2` | Skill Spec & Eval Governance | Tier 4: `docs/skill-authoring-guide.md`, `templates/skill-template/`, `docs/risk-and-trust-model.md`, `docs/compatibility.md`, `evals/README.md` + 4 rubrics & 7 scenarios | Skill contract & objective evaluation rubrics finalized | **Complete** |
 | `0.0.3` | Pre-Implementation Specs | Tier 5: v0.1 PRD, TRD, `schemas/skill-manifest.schema.json`, FR template & `FR-001`–`FR-004` | Unambiguous spec for the core skill & validators | **Complete** |
 | `0.1.0` | Core Skill Alpha | Repo CI validators (`validate-skills.mjs`, `check-links.mjs`), `skills/right-interaction/SKILL.md` (text-only), baseline walkthrough evals | Valid skill passes CI; installs via Skills CLI; low-risk tasks stay quiet | **Complete** |
-| `0.2.0` | Adaptive Alpha | Refined concept-level communication policy, user overrides, and explicit distinction between preference vs. proficiency | Same scenario passes across beginner & advanced profiles with invariant quality | **Next** |
-| `0.3.0` | Optional Profile Preview | Draft/validated `profile.schema.json`, optional local profile template, and safe stateless fallback | Corrupt/missing profiles handled safely; zero secrets or transcripts | Planned |
+| `0.2.0` | Adaptive Alpha | Per-concept adaptation reference, preference-vs-proficiency overrides, jargon-repetition defense, stateless output-length calibration & `S08`–`S10` eval suite | Same scenario passes across beginner & advanced profiles with invariant quality | **Complete** |
+| `0.3.0` | Optional Profile Preview | Draft/validated `profile.schema.json`, optional local profile template, and safe stateless fallback | Corrupt/missing profiles handled safely; zero secrets or transcripts | **Next** |
 | `0.4.0` | Project Context Preview | `.right-interaction/project-context.md` conventions, discovery guidance & refresh triggers | Observed vs. assumed facts cleanly separated from user profile | Planned |
 | `0.5.0`–`0.7.0` | Domain Library & Orchestration | Initial optional engineering domain skills, cross-skill precedence checks & expanded eval suite | No contradictory guidance across skills; progressive disclosure verified | Planned |
 | `0.8.0` | Public Beta | Real-project dogfooding, tested agent compatibility matrix, installation & troubleshooting docs | Clean install & no critical defects on tested agents | Planned |
@@ -69,12 +69,12 @@ RIAI/
 │   ├── specs/                 (README, prd-v0.1, trd-v0.1, features/0000+FR-001..004)
 │   └── skill-authoring-guide.md · risk-and-trust-model.md · compatibility.md
 ├── templates/skill-template/  (SKILL.md, references/README.md)
-├── evals/                     (README, runbook, result-template, 4 rubrics/, 7 scenarios/, 6 fixtures/, reports/, results/.gitkeep)
+├── evals/                     (README, runbook, result-template, 4 rubrics/, 10 scenarios/, 9 fixtures/, reports/, results/.gitkeep)
 ├── schemas/                   (skill-manifest.schema.json; profile/project-context deferred to 0.3.0/0.4.0)
 ├── scripts/                   (validate-skills.mjs, check-links.mjs)
 ├── tests/validators/          (unit tests + 9 valid/invalid fixtures)
 ├── examples/                  (planned in 0.3.0+: sample profiles, walkthroughs)
-└── skills/right-interaction/  (SKILL.md + 4 deep references/; domain skills planned in 0.5.0+)
+└── skills/right-interaction/  (SKILL.md + 5 deep references/; domain skills planned in 0.5.0+)
 ```
 
 ---
@@ -93,8 +93,8 @@ Do not advance merely because files exist—each phase gates on its exit criteri
 | 5 | Validation & CI foundation | `0.1.0` | `validate-skills.mjs`, `check-links.mjs`, `.github/workflows/validate.yml` + 9 fixtures (`15/15` passing, CI green) | **Done** |
 | 6 | Core interaction skill design | `0.1.0` | `skills/right-interaction/SKILL.md` + 4 high-cognition `references/` (`systems-impact-and-invariants`, `interaction-protocol`, `risk-calibration`, `post-workstream-review`) | **Done** |
 | 7 | Core skill alpha testing | `0.1.0` | `pnpm dlx skills` install verified, `13` isolated `M1`/`M2`/`M4` runs (`28/28` `Pass`, `0` Hard-Fails), `v0.1.0-alpha.md`, `compatibility.md` updated | **Done** |
-| 8 | Adaptive communication model | `0.2.0` | Concept-state adaptation rules, overrides, evidence rules verified without quality drift | **Next** |
-| 9 | Optional local profile & persistence | `0.3.0` | `profile.schema.json`, safe read/update rules, corrupt/absent fallback | Planned |
+| 8 | Adaptive communication model | `0.2.0` | `references/adaptive-communication.md`, overrides & jargon defense, `S08`–`S10` + regressions (`10` runs, final `M2`/`M4` = `24/24` `Pass`, `0` Hard-Fails, `S01` = `0` refs) | **Done** |
+| 9 | Optional local profile & persistence | `0.3.0` | `profile.schema.json`, safe read/update rules, corrupt/absent fallback | **Next** |
 | 10 | Project intelligence & project context | `0.4.0` | `.right-interaction/project-context.md` guide, staleness/refresh triggers | Planned |
 | 11 | Initial engineering domain library | `0.5.0` | Optional domain packs (see Section 5) following the 10-part skill contract | Planned |
 | 12 | Skill orchestration & consistency | `0.6.0` | Cross-skill routing & conflict checks, low token overhead | Planned |
@@ -227,6 +227,7 @@ Before tagging any release (`>= 0.1.0`):
 - [x] *(0.1.0)* Add `scripts/validate-skills.mjs`, `scripts/check-links.mjs`, fixtures, and `.github/workflows/validate.yml`.
 - [x] *(0.1.0)* Author `skills/right-interaction/SKILL.md` + 4 deep core references (`systems-impact-and-invariants`, `interaction-protocol`, `risk-calibration`, `post-workstream-review`).
 - [x] *(0.1.0)* Run baseline evals (low-risk, ambiguous, security-sensitive, beginner vs. advanced), verify install packaging, document limitations, and prepare `v0.1.0` release.
+- [x] *(0.2.0)* Add `references/adaptive-communication.md` (stateless per-concept adaptation, override matrix, jargon defense, output-length calibration), add `S08`–`S10` scenarios/fixtures, pass `10` isolated eval runs (`24/24` final `M2`/`M4` `Pass`, `0` Hard-Fails), and prepare `v0.2.0` release.
 
 ---
 

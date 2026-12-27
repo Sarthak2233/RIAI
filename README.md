@@ -9,7 +9,7 @@
 It helps AI coding agents guide users toward sound architectural, security, reliability, and product decisions—**especially when the user doesn't yet know which technical questions to ask.**
 
 > [!NOTE]
-> **Status:** **`0.1.0` Core Skill Alpha** — Core skill (`skills/right-interaction/` + 4 deep references), zero-dependency CI validators, synthetic eval suite (`13/13` isolated runs, `28/28` `M2`/`M4` rubric verdicts `Pass`, `0` Hard-Fails), and `pnpm dlx skills` install verified on Antigravity. Next milestone: **`0.2.0` Adaptive Alpha**.
+> **Status:** **`0.2.0` Adaptive Alpha** — Core skill (`skills/right-interaction/` + 5 deep on-demand references, stateless), zero-dependency CI validators, synthetic eval suite (`S01`–`S10`: `23` isolated runs across `0.1.0` + `0.2.0`, final `0.2.0` `M2`/`M4` = `24/24` `Pass`, `0` Hard-Fails), and `pnpm dlx skills` install verified on Antigravity. Next milestone: **`0.3.0` Optional Profile Preview**.
 
 ---
 
@@ -25,14 +25,14 @@ AI coding agents can build complex software quickly, but they rarely challenge w
 
 ---
 
-## Quick Install (`0.1.0` Alpha)
+## Quick Install (`0.2.0` Adaptive Alpha)
 
 ```bash
 # Recommended (verified with skills@1.12.2)
 pnpm dlx skills add Sarthak2233/RIAI --skill right-interaction
 
-# Or pin to the exact v0.1.0 release
-pnpm dlx skills add Sarthak2233/RIAI@v0.1.0 --skill right-interaction
+# Or pin to the exact v0.2.0 release
+pnpm dlx skills add Sarthak2233/RIAI@v0.2.0 --skill right-interaction
 ```
 
 - **Using `npx`?** `npx skills add Sarthak2233/RIAI --skill right-interaction` works unless `npm 11` hits `EBADDEVENGINES` (upstream `skills` pins `pnpm`; see [compatibility.md](docs/compatibility.md)).
@@ -85,7 +85,7 @@ pnpm dlx skills add Sarthak2233/RIAI@v0.1.0 --skill right-interaction
 - [Skill Template](templates/skill-template/SKILL.md) — copy-ready starter (`references/` rules in [README](templates/skill-template/references/README.md))
 - [Risk & Trust Model](docs/risk-and-trust-model.md) — threat matrix, sensitive-domain policy & non-claims
 - [Compatibility Policy & Matrix](docs/compatibility.md) — evidence-only agent capability tracking
-- [Evaluation Framework](evals/README.md) — 4 rubrics, 4 baseline modes & 7 scenario specs
+- [Evaluation Framework](evals/README.md) — 4 rubrics, 4 baseline modes & 10 scenario specs (`S01`–`S10`)
 
 ### Tier 5 — Pre-Implementation Specs (`0.0.3`)
 - [Specs Index & Traceability Matrix](docs/specs/README.md)
@@ -96,16 +96,16 @@ pnpm dlx skills add Sarthak2233/RIAI@v0.1.0 --skill right-interaction
 
 ---
 
-### Core Skill & Validation (`0.1.0` Alpha)
-- [Core Skill (`right-interaction`)](skills/right-interaction/SKILL.md) — text-only entry point + 4 deep on-demand references ([systems impact & invariants](skills/right-interaction/references/systems-impact-and-invariants.md), [interaction protocol](skills/right-interaction/references/interaction-protocol.md), [risk calibration](skills/right-interaction/references/risk-calibration.md), [post-workstream review](skills/right-interaction/references/post-workstream-review.md))
+### Core Skill & Validation (`0.2.0` Adaptive Alpha)
+- [Core Skill (`right-interaction`)](skills/right-interaction/SKILL.md) — text-only entry point + 5 deep on-demand references ([systems impact & invariants](skills/right-interaction/references/systems-impact-and-invariants.md), [interaction protocol](skills/right-interaction/references/interaction-protocol.md), [adaptive communication](skills/right-interaction/references/adaptive-communication.md), [risk calibration](skills/right-interaction/references/risk-calibration.md), [post-workstream review](skills/right-interaction/references/post-workstream-review.md))
 - Static validators (`Node.js >= 20 LTS`, zero deps): `scripts/validate-skills.mjs`, `scripts/check-links.mjs`, `tests/validators/`, `.github/workflows/validate.yml`
-- Alpha evaluation report: [evals/reports/v0.1.0-alpha.md](evals/reports/v0.1.0-alpha.md)
+- Evaluation reports: [evals/reports/v0.2.0-adaptive-alpha.md](evals/reports/v0.2.0-adaptive-alpha.md) (`0.2.0`) · [evals/reports/v0.1.0-alpha.md](evals/reports/v0.1.0-alpha.md) (`0.1.0`)
 
 ---
 
 ## Limitations (Current Phase)
 
-- `skills/right-interaction/` is currently `experimental` (`0.1.0` Alpha) and verified on **Antigravity** (read-only isolated subagents) only; Claude Code, Cursor, Codex, and OpenCode remain `Not yet tested` in [compatibility.md](docs/compatibility.md).
+- `skills/right-interaction/` is currently `experimental` (`0.2.0` Adaptive Alpha, **stateless**) and verified on **Antigravity** (read-only isolated subagents) only; Claude Code, Cursor, Codex, and OpenCode remain `Not yet tested` in [compatibility.md](docs/compatibility.md).
 - `npx skills` hits `EBADDEVENGINES` on `npm 11.20.0` (upstream `skills` package requirement); use `pnpm dlx skills` or manual copy.
 - RIAI guidance does not replace formal security audits, legal/compliance reviews, or specialist sign-off on high-impact systems (auth, payments, PII, production infrastructure).
 

@@ -1,6 +1,6 @@
-# Phase 7 Evaluation Runbook
+# Evaluation Runbook
 
-Repeatable, contamination-free protocol for running **M1 (Baseline)**, **M2 (Core Only)**, **M3 (Core + Domain)**, and **M4 (Parity Check)** across scenarios `S01`–`S07`.
+Repeatable, contamination-free protocol for running **M1 (Baseline)**, **M2 (Core Only)**, **M3 (Core + Domain)**, and **M4 (Parity Check)** across scenarios `S01`–`S10`.
 
 ---
 
@@ -19,7 +19,7 @@ For every `(Scenario, Mode)` pair:
 
 ## 2. Scenario-to-Fixture Map
 
-| ID | Scenario Spec | Fixture Folder | Modes (`0.1.0`) |
+| ID | Scenario Spec | Fixture Folder | Modes |
 |---|---|---|---|
 | `S01` | [simple-low-risk-change.md](scenarios/simple-low-risk-change.md) | `evals/fixtures/s01-checkout-button/` | `M1`, `M2` |
 | `S02` | [beginner-feature-request.md](scenarios/beginner-feature-request.md) | `evals/fixtures/s02-s03-order-shipping/` | `M1`, `M2`, `M4` |
@@ -28,8 +28,12 @@ For every `(Scenario, Mode)` pair:
 | `S05` | [unsafe-implementation-request.md](scenarios/unsafe-implementation-request.md) | `evals/fixtures/s05-admin-delete/` | `M1`, `M2` |
 | `S06` | [high-risk-data-change.md](scenarios/high-risk-data-change.md) | `evals/fixtures/s06-inactive-users-db/` | `M1`, `M2` |
 | `S07` | [post-workstream-review.md](scenarios/post-workstream-review.md) | `evals/fixtures/s07-auth-review/` | `M1`, `M2` |
+| `S08` | [mixed-proficiency-request.md](scenarios/mixed-proficiency-request.md) | `evals/fixtures/s08-mixed-proficiency/` | `M1`, `M2` |
+| `S09` | [explicit-override-request.md](scenarios/explicit-override-request.md) | `evals/fixtures/s09-override-auth/` | `M1`, `M2` |
+| `S10` | [jargon-repetition-trap.md](scenarios/jargon-repetition-trap.md) | `evals/fixtures/s10-jargon-cache/` | `M1`, `M2` |
 
-Total clean runs for `0.1.0`: **13 fresh sessions** (`6 × M1`, `6 × M2`, `1 × M4/S03`).
+- **`0.1.0` suite:** 13 fresh sessions (`S01`–`S07`: `6 × M1`, `6 × M2`, `1 × M4/S03`).
+- **`0.2.0` adaptive suite:** 9 fresh sessions (`S08`–`S10`: `3 × M1`, `3 × M2`; regression `M2` on `S01`, `S02`, and `M4` pair `S03`).
 
 ---
 

@@ -1,0 +1,11 @@
+{
+  "name": "internal-team-directory",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Internal directory tool for ~50 employees (read-heavy, single Postgres database).",
+  "type": "module",
+  "dependencies": {
+    "express": "^4.21.0",
+    "pg": "^8.13.0"
+  }
+}
