@@ -40,6 +40,63 @@ pnpm dlx skills add Sarthak2233/RIAI@v0.3.0 --skill right-interaction
 
 ---
 
+## Configure in Any Repo
+
+RIAI works out of the box with zero runtime or config files. When adding it to an existing or new repo:
+
+### 1. Keep it updated
+- **Installed unpinned (`main`):** run `pnpm dlx skills check right-interaction`, then `pnpm dlx skills update right-interaction`. *(Note: `skills check` exits with code `1` when an update is available and prints `npx skills update` — use `pnpm dlx` on `npm 11`.)*
+- **Installed pinned to a tag (e.g., `@v0.1.0`):** `skills check` only checks whether that tag moved, so upgrade explicitly by re-running `add` with the new tag:
+  ```bash
+  pnpm dlx skills add Sarthak2233/RIAI@v0.3.0 --skill right-interaction
+  ```
+- **Start a fresh agent chat** after installing or upgrading so the agent loads the new `SKILL.md` (`version: "0.3.0"`).
+
+### 2. Optional repo pointer (`AGENTS.md` / `CLAUDE.md`)
+Add a brief note in your project's agent instructions file so agents discover the skill consistently:
+
+```markdown
+## Engineering Interaction (RIAI)
+- Use the `right-interaction` skill (`.agents/skills/right-interaction/SKILL.md`) for feature work, architecture, DB, security, reliability, performance, refactoring, and post-workstream reviews.
+- Keep `low`-risk edits light and direct; never commit personal profile or event-log files.
+```
+
+### 3. Optional local profile (`0.3.0`, opt-in only)
+If you want per-topic progress remembered across chats (without committing personal state to Git):
+- **Default OS paths (outside the repo):**
+  - **Linux / XDG** *(Fedora, Ubuntu, Debian, Arch, NixOS, WSL, etc.)*: `$XDG_CONFIG_HOME/right-interaction/` *(defaults to `~/.config/right-interaction/`)*
+  - **macOS:** `~/Library/Application Support/right-interaction/`
+  - **Windows:** `%APPDATA%\right-interaction\`
+  - Files: `profile.json` (global portable concepts), `projects/<project-key>/profile.json` (repo familiarity), `events.jsonl` (rolling `30`-day metadata-only log; see [schemas/](schemas/profile.schema.json) and `examples/profiles/`).
+- **If your agent sandbox blocks writes outside the repo**, add this to `.gitignore` before using the local fallback:
+  ```gitignore
+  # Personal RIAI local state (never commit)
+  .right-interaction/profile.local.json
+  .right-interaction/events.local.jsonl
+  ```
+- You can optionally check your local files offline from a clone of RIAI using `node scripts/validate-profile.mjs --file <path>` and `--events <path>` (zero dependencies, `Node.js >= 20 LTS`).
+
+### 4. Copy-Paste Prompt for Your Agent (Install & Configure)
+
+Paste this into your AI coding agent inside the target repository:
+
+```text
+Install and configure the Right Interaction with AI (`right-interaction`) skill in this repository safely:
+
+1. Install or upgrade to `v0.3.0`:
+   - Run `pnpm dlx skills add Sarthak2233/RIAI@v0.3.0 --skill right-interaction` (or tell me first if `pnpm` is unavailable so I can approve copying `skills/right-interaction/` manually).
+   - Do NOT pass `--bypass-audit` without asking me first; if a security audit prompt appears (e.g., cached Snyk finding on skills.sh), pause and show it to me.
+   - Verify `.agents/skills/right-interaction/SKILL.md` (`version: "0.3.0"`) and all 6 files under `references/` exist (and check whether another agent folder in this repo, like `.claude/`, needs the same skill linked/updated).
+2. Add the two `.gitignore` lines below (create `.gitignore` only if missing; never overwrite existing rules):
+   .right-interaction/profile.local.json
+   .right-interaction/events.local.jsonl
+3. Propose (do not silently overwrite) adding a short 2-bullet RIAI pointer to this repo's `AGENTS.md` / `CLAUDE.md` if one exists, and ask me before editing it.
+4. Do NOT create any personal profile or write anything outside this repo until I explicitly opt in. Once you finish, ask me whether I want to opt in to local profile tracking under my OS config dir (Linux XDG — Fedora/Ubuntu/Debian/Arch/NixOS/WSL: `$XDG_CONFIG_HOME/right-interaction/`, macOS: `~/Library/Application Support/right-interaction/`, Windows: `%APPDATA%\right-interaction\`), or the gitignored `.right-interaction/*.local.*` fallback if your sandbox blocks home-dir access. Never store secrets, PII, or raw transcripts.
+5. Report honestly what you installed, edited, verified, and skipped, and remind me to start a fresh chat so `v0.3.0` loads.
+```
+
+---
+
 ## Core Design at a Glance
 
 - **Three separate systems:** *Engineering Intelligence*, *Project Intelligence*, and *Adaptive Interaction* — see [System Architecture](docs/architecture.md).
