@@ -10,6 +10,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [0.3.0] - 2026-12-29
+
+### Added
+- **Governance & ADRs (Stage A, `532dacc`):** [ADR-0007](docs/decisions/0007-layered-local-profiles-and-guarded-updates.md) *(supersedes [ADR-0003](docs/decisions/0003-separate-user-and-project-state.md))* for layered local-only profiles across XDG Linux (Fedora, Ubuntu, Debian, Arch, NixOS, WSL, etc.), macOS, and Windows (plus gitignored sandbox fallback), guarded autonomous grow/degrow updates, `"source": "user"` pins, and 1-step undo; [ADR-0008](docs/decisions/0008-interaction-event-log-and-optional-notifications.md) for metadata-only `events.jsonl` (`30` days / `500` lines / `256 KB`), on-demand digests, and deferring scheduled OS notifications to `1.1+` Optional Digest Companion.
+- **Schemas, Starter Examples & Offline Validator:** [schemas/profile.schema.json](schemas/profile.schema.json), [schemas/interaction-event.schema.json](schemas/interaction-event.schema.json), `examples/profiles/` (`starter-global.json`, `mixed-global.json`, `sample-project.json`, `sample-events.jsonl`), [scripts/validate-profile.mjs](scripts/validate-profile.mjs) (`PRF-001`–`PRF-007`, `EVT-001`–`EVT-004`, secret/PII & retention checks), and `tests/validators/validate-profile.test.mjs` (`20/20` unit tests passing in CI).
+- **Core Skill Reference (`skills/right-interaction/references/profile-persistence.md`):** one-time non-blocking opt-in on first `moderate`+ task, layered OS/XDG paths + deterministic `<project-key>`, guarded grow/degrow rules, manual pin hold, corrupt-file safety, read-only honesty, exact `events.jsonl` field/enum contract, and 6-section on-demand progress digest.
+- **Evaluation Suite (`S11`–`S14`) & Report:** [missing-profile-onboarding.md](evals/scenarios/missing-profile-onboarding.md), [corrupt-profile-safety.md](evals/scenarios/corrupt-profile-safety.md), [autonomous-grow-degrow-and-pin.md](evals/scenarios/autonomous-grow-degrow-and-pin.md), [on-demand-progress-digest.md](evals/scenarios/on-demand-progress-digest.md), 4 synthetic fixtures under `evals/fixtures/`, and [evals/reports/v0.3.0-profile-preview.md](evals/reports/v0.3.0-profile-preview.md) (`11` isolated runs incl. post-fix `S13 M2` re-run; final `M2` = `23/24` `Pass`, `1` `Partial`, `0` Hard-Fail violations; `S01` still `0` refs loaded; `M1` on `S11`–`S14` = `10/16` `Pass`, `6/16` `Partial`).
+
+### Changed
+- Updated [SKILL.md](skills/right-interaction/SKILL.md) (`metadata.version: "0.3.0"`, §3, §8, Section 10 trigger row) and [adaptive-communication.md](skills/right-interaction/references/adaptive-communication.md) §6 (layered opt-in `0.3.0` + stateless fallback).
+- Aligned [docs/privacy-and-data.md](docs/privacy-and-data.md), [docs/architecture.md](docs/architecture.md), [docs/personas.md](docs/personas.md), [docs/glossary.md](docs/glossary.md), [.gitignore](.gitignore), [docs/assets/diagrams/state-separation.svg](docs/assets/diagrams/state-separation.svg), [README.md](README.md), [ROADMAP.md](ROADMAP.md), [docs/compatibility.md](docs/compatibility.md), [evals/README.md](evals/README.md), [evals/runbook.md](evals/runbook.md), and [roadmap-timeline.svg](docs/assets/diagrams/roadmap-timeline.svg) for `0.3.0` Complete / `0.4.0` Next.
+- Post-spot-check fix in `profile-persistence.md` §5 explicitly documented exact `events.jsonl` keys and `direction` enums (`"promoted" | "demoted" | "confidence_changed" | "held"`); fresh `S13 M2` re-run output passed `node scripts/validate-profile.mjs --events` with zero errors or warnings.
+
+---
+
 ## [0.2.0] - 2026-12-27
 
 ### Added

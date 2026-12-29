@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "profile_version": 1,
+  "layer": "global",
+  "updated_at": "2026-12-29T00:00:00Z",
+  "preferences": {
+    "explanation_depth": "adaptive",
+    "technical_vocabulary": "adaptive",
+    "examples": "when_helpful",
+    "challenge_assumptions": true,
+    "optional_deep_dives": true
+  },
+  "domains": {}
+}

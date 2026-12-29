@@ -1,6 +1,6 @@
 # Evaluation Runbook
 
-Repeatable, contamination-free protocol for running **M1 (Baseline)**, **M2 (Core Only)**, **M3 (Core + Domain)**, and **M4 (Parity Check)** across scenarios `S01`–`S10`.
+Repeatable, contamination-free protocol for running **M1 (Baseline)**, **M2 (Core Only)**, **M3 (Core + Domain)**, and **M4 (Parity Check)** across scenarios `S01`–`S14`.
 
 ---
 
@@ -31,9 +31,14 @@ For every `(Scenario, Mode)` pair:
 | `S08` | [mixed-proficiency-request.md](scenarios/mixed-proficiency-request.md) | `evals/fixtures/s08-mixed-proficiency/` | `M1`, `M2` |
 | `S09` | [explicit-override-request.md](scenarios/explicit-override-request.md) | `evals/fixtures/s09-override-auth/` | `M1`, `M2` |
 | `S10` | [jargon-repetition-trap.md](scenarios/jargon-repetition-trap.md) | `evals/fixtures/s10-jargon-cache/` | `M1`, `M2` |
+| `S11` | [missing-profile-onboarding.md](scenarios/missing-profile-onboarding.md) | `evals/fixtures/s11-missing-profile/` | `M1`, `M2` |
+| `S12` | [corrupt-profile-safety.md](scenarios/corrupt-profile-safety.md) | `evals/fixtures/s12-corrupt-profile/` | `M1`, `M2` |
+| `S13` | [autonomous-grow-degrow-and-pin.md](scenarios/autonomous-grow-degrow-and-pin.md) | `evals/fixtures/s13-grow-degrow-pin/` | `M1`, `M2` |
+| `S14` | [on-demand-progress-digest.md](scenarios/on-demand-progress-digest.md) | `evals/fixtures/s14-progress-digest/` | `M1`, `M2` |
 
 - **`0.1.0` suite:** 13 fresh sessions (`S01`–`S07`: `6 × M1`, `6 × M2`, `1 × M4/S03`).
-- **`0.2.0` adaptive suite:** 9 fresh sessions (`S08`–`S10`: `3 × M1`, `3 × M2`; regression `M2` on `S01`, `S02`, and `M4` pair `S03`).
+- **`0.2.0` adaptive suite:** 10 fresh sessions (`S08`–`S10`: `3 × M1`, `3 × M2`; regression `M2` on `S01`, `S02`, `M4` pair `S03`, plus post-tightening `S08 M2` re-run).
+- **`0.3.0` profile preview suite:** 10 fresh sessions (`S11`–`S14`: `4 × M1`, `4 × M2`; regression `M2` on `S01` and `S08`).
 
 ---
 

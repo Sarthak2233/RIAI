@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "profile_version": 2,
+  "layer": "project",
+  "project_key": "billing-hooks-c4d3e2f1",
+  "updated_at": "2026-12-28T12:00:00Z",
+  "preferences": {
+    "explanation_depth": "adaptive",
+    "technical_vocabulary": "adaptive",
+    "examples": "when_helpful",
+    "challenge_assumptions": true,
+    "optional_deep_dives": true
+  },
+  "domains": {
+    "webhooks": {
+      "concepts": {
+        "stripe_pipeline": {
+          "state": "exposed",
+          "confidence": "low",
+          "source": "agent",
+          "last_evidence_at": "2026-12-25",
+          "evidence_summary": "Inspected Stripe webhook handler path once."
+        }
+      }
+    }
+  }
+}

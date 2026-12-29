@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "profile_version": 4,
+  "layer": "global",
+  "updated_at": "2026-12-27T10:00:00Z",
+  "domains": {
+    "database_engineering": {
+      "concepts": {
+        "migrations": {
+          "state": "applied_with_guidance",
+          "confidence": "medium",
+          "source": "user",
+          "last_evidence_at": "2026-12-26",
+          "evidence_summary": "Manually noted expand-contract experience

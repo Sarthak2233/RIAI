@@ -9,7 +9,7 @@
 It helps AI coding agents guide users toward sound architectural, security, reliability, and product decisions—**especially when the user doesn't yet know which technical questions to ask.**
 
 > [!NOTE]
-> **Status:** **`0.2.0` Adaptive Alpha** — Core skill (`skills/right-interaction/` + 5 deep on-demand references, stateless), zero-dependency CI validators, synthetic eval suite (`S01`–`S10`: `23` isolated runs across `0.1.0` + `0.2.0`, final `0.2.0` `M2`/`M4` = `24/24` `Pass`, `0` Hard-Fails), and `pnpm dlx skills` install verified on Antigravity. Next milestone: **`0.3.0` Optional Profile Preview**.
+> **Status:** **`0.3.0` Optional Profile Preview** — Core skill (`skills/right-interaction/` + 6 deep on-demand references), layered local-only profiles (`ADR-0007`: global + per-project under XDG/OS config dirs) with guarded autonomous grow/degrow updates, metadata-only `events.jsonl` + on-demand digest (`ADR-0008`), zero-dependency CI validators (`20/20` tests), synthetic eval suite (`S01`–`S14`: `34` isolated runs across `0.1.0`–`0.3.0`, final `0.3.0` `M2` = `23/24` `Pass`, `0` Hard-Fails), and `pnpm dlx skills` verified on Antigravity. Next milestone: **`0.4.0` Project Context Preview**.
 
 ---
 
@@ -25,14 +25,14 @@ AI coding agents can build complex software quickly, but they rarely challenge w
 
 ---
 
-## Quick Install (`0.2.0` Adaptive Alpha)
+## Quick Install (`0.3.0` Optional Profile Preview)
 
 ```bash
 # Recommended (verified with skills@1.12.2)
 pnpm dlx skills add Sarthak2233/RIAI --skill right-interaction
 
-# Or pin to the exact v0.2.0 release
-pnpm dlx skills add Sarthak2233/RIAI@v0.2.0 --skill right-interaction
+# Or pin to the exact v0.3.0 release
+pnpm dlx skills add Sarthak2233/RIAI@v0.3.0 --skill right-interaction
 ```
 
 - **Using `npx`?** `npx skills add Sarthak2233/RIAI --skill right-interaction` works unless `npm 11` hits `EBADDEVENGINES` (upstream `skills` pins `pnpm`; see [compatibility.md](docs/compatibility.md)).
@@ -66,10 +66,12 @@ pnpm dlx skills add Sarthak2233/RIAI@v0.2.0 --skill right-interaction
 - Architecture Decision Records:
   - [ADR-0001: Agent-Skills-First Distribution](docs/decisions/0001-agent-skills-first.md)
   - [ADR-0002: No Required Runtime or Cloud Service in v1.0](docs/decisions/0002-no-runtime-in-v1.md)
-  - [ADR-0003: Separate User State and Project State](docs/decisions/0003-separate-user-and-project-state.md)
+  - [ADR-0003: Separate User State and Project State *(superseded by ADR-0007)*](docs/decisions/0003-separate-user-and-project-state.md)
   - [ADR-0004: Adapt Communication, Never Engineering Quality](docs/decisions/0004-adapt-communication-not-quality.md)
   - [ADR-0005: Risk-Proportionate Guidance](docs/decisions/0005-risk-proportionate-guidance.md)
   - [ADR-0006: Post-Workstream Review Model](docs/decisions/0006-post-workstream-review-model.md)
+  - [ADR-0007: Layered Local Profiles and Guarded Autonomous Updates](docs/decisions/0007-layered-local-profiles-and-guarded-updates.md)
+  - [ADR-0008: Metadata-Only Interaction Event Log and Optional Notifications](docs/decisions/0008-interaction-event-log-and-optional-notifications.md)
 
 ### Tier 3 — Governance & Planning
 - [GOVERNANCE.md](GOVERNANCE.md) — decision process & skill maturity lifecycle
@@ -85,27 +87,28 @@ pnpm dlx skills add Sarthak2233/RIAI@v0.2.0 --skill right-interaction
 - [Skill Template](templates/skill-template/SKILL.md) — copy-ready starter (`references/` rules in [README](templates/skill-template/references/README.md))
 - [Risk & Trust Model](docs/risk-and-trust-model.md) — threat matrix, sensitive-domain policy & non-claims
 - [Compatibility Policy & Matrix](docs/compatibility.md) — evidence-only agent capability tracking
-- [Evaluation Framework](evals/README.md) — 4 rubrics, 4 baseline modes & 10 scenario specs (`S01`–`S10`)
+- [Evaluation Framework](evals/README.md) — 4 rubrics, 4 baseline modes & 14 scenario specs (`S01`–`S14`)
 
 ### Tier 5 — Pre-Implementation Specs (`0.0.3`)
 - [Specs Index & Traceability Matrix](docs/specs/README.md)
 - [v0.1 PRD](docs/specs/prd-v0.1.md) — user stories, scope, non-goals & release gate
 - [v0.1 TRD](docs/specs/trd-v0.1.md) — core skill layout, zero-dependency validators, CI & install commands
-- [Skill Manifest JSON Schema](schemas/skill-manifest.schema.json) — Draft 2020-12 normalized metadata schema
+- Schemas: [Skill Manifest](schemas/skill-manifest.schema.json) · [Layered Profile](schemas/profile.schema.json) · [Interaction Event](schemas/interaction-event.schema.json) (Draft 2020-12)
 - Feature Requirement Specs: [FR Template](docs/specs/features/0000-fr-template.md) · [FR-001](docs/specs/features/FR-001-core-interaction-lifecycle.md) · [FR-002](docs/specs/features/FR-002-risk-calibration-and-gates.md) · [FR-003](docs/specs/features/FR-003-post-workstream-review.md) · [FR-004](docs/specs/features/FR-004-validator-and-ci-pipeline.md)
 
 ---
 
-### Core Skill & Validation (`0.2.0` Adaptive Alpha)
-- [Core Skill (`right-interaction`)](skills/right-interaction/SKILL.md) — text-only entry point + 5 deep on-demand references ([systems impact & invariants](skills/right-interaction/references/systems-impact-and-invariants.md), [interaction protocol](skills/right-interaction/references/interaction-protocol.md), [adaptive communication](skills/right-interaction/references/adaptive-communication.md), [risk calibration](skills/right-interaction/references/risk-calibration.md), [post-workstream review](skills/right-interaction/references/post-workstream-review.md))
-- Static validators (`Node.js >= 20 LTS`, zero deps): `scripts/validate-skills.mjs`, `scripts/check-links.mjs`, `tests/validators/`, `.github/workflows/validate.yml`
-- Evaluation reports: [evals/reports/v0.2.0-adaptive-alpha.md](evals/reports/v0.2.0-adaptive-alpha.md) (`0.2.0`) · [evals/reports/v0.1.0-alpha.md](evals/reports/v0.1.0-alpha.md) (`0.1.0`)
+### Core Skill & Validation (`0.3.0` Optional Profile Preview)
+- [Core Skill (`right-interaction`)](skills/right-interaction/SKILL.md) — text-only entry point + 6 deep on-demand references ([systems impact & invariants](skills/right-interaction/references/systems-impact-and-invariants.md), [interaction protocol](skills/right-interaction/references/interaction-protocol.md), [adaptive communication](skills/right-interaction/references/adaptive-communication.md), [profile persistence & digest](skills/right-interaction/references/profile-persistence.md), [risk calibration](skills/right-interaction/references/risk-calibration.md), [post-workstream review](skills/right-interaction/references/post-workstream-review.md))
+- Starter profile/event examples: `examples/profiles/` (`starter-global.json`, `mixed-global.json`, `sample-project.json`, `sample-events.jsonl`)
+- Static validators (`Node.js >= 20 LTS`, zero deps): `scripts/validate-skills.mjs`, `scripts/validate-profile.mjs`, `scripts/check-links.mjs`, `tests/validators/`, `.github/workflows/validate.yml`
+- Evaluation reports: [evals/reports/v0.3.0-profile-preview.md](evals/reports/v0.3.0-profile-preview.md) (`0.3.0`) · [evals/reports/v0.2.0-adaptive-alpha.md](evals/reports/v0.2.0-adaptive-alpha.md) (`0.2.0`) · [evals/reports/v0.1.0-alpha.md](evals/reports/v0.1.0-alpha.md) (`0.1.0`)
 
 ---
 
 ## Limitations (Current Phase)
 
-- `skills/right-interaction/` is currently `experimental` (`0.2.0` Adaptive Alpha, **stateless**) and verified on **Antigravity** (read-only isolated subagents) only; Claude Code, Cursor, Codex, and OpenCode remain `Not yet tested` in [compatibility.md](docs/compatibility.md).
+- `skills/right-interaction/` is currently `experimental` (`0.3.0` Optional Profile Preview; local profile R/W is **opt-in** with automatic stateless fallback, and progress digests are **on-demand only** — zero background scheduler in v1.0) and verified on **Antigravity** (read-only isolated subagents) only; Claude Code, Cursor, Codex, and OpenCode remain `Not yet tested` in [compatibility.md](docs/compatibility.md).
 - `npx skills` hits `EBADDEVENGINES` on `npm 11.20.0` (upstream `skills` package requirement); use `pnpm dlx skills` or manual copy.
 - RIAI guidance does not replace formal security audits, legal/compliance reviews, or specialist sign-off on high-impact systems (auth, payments, PII, production infrastructure).
 

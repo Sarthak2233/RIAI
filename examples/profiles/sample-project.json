@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "profile_version": 1,
+  "layer": "project",
+  "project_key": "sample-shop-a1b2c3d4",
+  "updated_at": "2026-12-29T09:15:00Z",
+  "preferences": {
+    "explanation_depth": "adaptive",
+    "technical_vocabulary": "adaptive",
+    "examples": "when_helpful",
+    "challenge_assumptions": true,
+    "optional_deep_dives": true
+  },
+  "domains": {
+    "order_pipeline": {
+      "concepts": {
+        "status_transitions": {
+          "state": "applied_with_guidance",
+          "confidence": "medium",
+          "source": "agent",
+          "last_evidence_at": "2026-12-29",
+          "evidence_summary": "Distinguished already-shipped from cancelled transitions before enqueueing."
+        }
+      }
+    },
+    "auth_middleware": {
+      "concepts": {
+        "tenant_scoping": {
+          "state": "exposed",
+          "confidence": "low",
+          "source": "agent",
+          "last_evidence_at": "2026-12-28",
+          "evidence_summary": "Saw why org_id checks belong server-side; not yet applied independently."
+        }
+      }
+    }
+  }
+}

@@ -24,6 +24,9 @@ jobs:
       - name: Validate Agent Skills
         run: node scripts/validate-skills.mjs --strict
 
+      - name: Validate profile & event-log examples
+        run: node scripts/validate-profile.mjs
+
       - name: Check Markdown links, anchors, naming, and SVGs
         run: node scripts/check-links.mjs
 

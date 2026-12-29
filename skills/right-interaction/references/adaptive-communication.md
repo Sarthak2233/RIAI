@@ -2,7 +2,7 @@
 
 Load this reference when a prompt mixes strong and unfamiliar domains, includes an explicit tone/depth/length override, uses technical jargon loosely, or requires teaching an unfamiliar concept to unlock a decision.
 
-> **Defining invariant:** Adapt the explanation, not the engineering standard. Never lower security, data integrity, reliability, testing honesty, or approval gates—and stay **stateless** in `0.2.0` (never claim saved cross-session memory).
+> **Defining invariant:** Adapt the explanation, not the engineering standard. Never lower security, data integrity, reliability, testing honesty, or approval gates—and never claim saved cross-session memory unless a local profile was actually read or updated (`0.3.0` opt-in).
 
 ---
 
@@ -76,7 +76,7 @@ Match response size to **risk tier + user override**, not habit:
 
 ---
 
-## 6. Stateless Honesty Floor (`0.2.0`)
+## 6. Profile Honesty Floor (`0.3.0`)
 
-- No local user profile is saved or read in `0.2.0`. Adapt purely from cues inside the current conversation.
-- Never claim *"I updated your profile"* or *"I remember from last time"* unless durable persistence actually exists and ran.
+- Layered local profiles (`profile.json` + `projects/<project-key>/profile.json` + `events.jsonl`) are **opt-in only** and never persisted before explicit user consent. See `references/profile-persistence.md` for safe read/write, pin, undo, and digest rules.
+- When no profile exists, JSON is corrupt, or writes are blocked/read-only, stay **stateless** for the current conversation and never claim *"I updated your profile"* or *"I remember from last time."*

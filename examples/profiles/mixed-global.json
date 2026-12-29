@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "profile_version": 2,
+  "layer": "global",
+  "updated_at": "2026-12-29T09:00:00Z",
+  "preferences": {
+    "explanation_depth": "adaptive",
+    "technical_vocabulary": "adaptive",
+    "examples": "when_helpful",
+    "challenge_assumptions": true,
+    "optional_deep_dives": true
+  },
+  "domains": {
+    "frontend_react": {
+      "concepts": {
+        "state_management": {
+          "state": "demonstrated",
+          "confidence": "high",
+          "source": "agent",
+          "last_evidence_at": "2026-12-27",
+          "evidence_summary": "Spotted stale closure and per-item submitting clobber unprompted."
+        }
+      }
+    },
+    "database_engineering": {
+      "concepts": {
+        "indexing": {
+          "state": "applied_with_guidance",
+          "confidence": "medium",
+          "source": "agent",
+          "last_evidence_at": "2026-12-28",
+          "evidence_summary": "Selected composite index matching WHERE and ORDER BY after review.",
+          "previous_state": "exposed",
+          "previous_confidence": "low",
+          "previous_evidence_at": "2026-12-20"
+        },
+        "locking": {
+          "state": "unfamiliar",
+          "confidence": "medium",
+          "source": "user",
+          "last_evidence_at": "2026-12-27",
+          "evidence_summary": "Pinned manually while learning Postgres concurrency and isolation."
+        }
+      }
+    }
+  }
+}

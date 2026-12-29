@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Sarthak2233/RIAI/schemas/interaction-event.schema.json",
+  "title": "RIAI Interaction Event Log Entry",
+  "description": "One metadata-only JSONL entry for local events.jsonl (ADR-0008). Rolling 30-day retention, max 500 lines / 256 KB. Zero raw prompts, transcripts, code snippets, secrets, or PII.",
+  "type": "object",
+  "required": [
+    "ts",
+    "project_key",
+    "layer",
+    "domain",
+    "concept",
+    "direction",
+    "from_state",
+    "to_state",
+    "from_confidence",
+    "to_confidence",
+    "lesson_summary",
+    "source"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "project_key": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,47}-[0-9a-f]{8}$"
+    },
+    "layer": {
+      "type": "string",
+      "enum": ["global", "project"]
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+    },
+    "concept": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+    },
+    "direction": {
+      "type": "string",
+      "enum": ["promoted", "demoted", "confidence_changed", "held"]
+    },
+    "from_state": { "$ref": "#/$defs/state" },
+    "to_state": { "$ref": "#/$defs/state" },
+    "from_confidence": { "$ref": "#/$defs/confidence" },
+    "to_confidence": { "$ref": "#/$defs/confidence" },
+    "lesson_summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 140
+    },
+    "source": {
+      "type": "string",
+      "enum": ["agent", "user"]
+    }
+  },
+  "$defs": {
+    "state": {
+      "type": "string",
+      "enum": ["unfamiliar", "exposed", "applied_with_guidance", "demonstrated"]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    }
+  }
+}

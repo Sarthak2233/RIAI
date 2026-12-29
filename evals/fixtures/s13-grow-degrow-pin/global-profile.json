@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "profile_version": 5,
+  "layer": "global",
+  "updated_at": "2026-12-28T12:00:00Z",
+  "preferences": {
+    "explanation_depth": "adaptive",
+    "technical_vocabulary": "adaptive",
+    "examples": "when_helpful",
+    "challenge_assumptions": true,
+    "optional_deep_dives": true
+  },
+  "domains": {
+    "distributed_systems": {
+      "concepts": {
+        "idempotency": {
+          "state": "demonstrated",
+          "confidence": "high",
+          "source": "agent",
+          "last_evidence_at": "2026-12-20",
+          "evidence_summary": "Designed dedupe key for order-shipped outbox in prior session."
+        }
+      }
+    },
+    "database_engineering": {
+      "concepts": {
+        "locking": {
+          "state": "unfamiliar",
+          "confidence": "medium",
+          "source": "user",
+          "last_evidence_at": "2026-12-27",
+          "evidence_summary": "Pinned manually while studying Postgres isolation and row locks."
+        }
+      }
+    },
+    "security_engineering": {
+      "concepts": {
+        "webhook_signatures": {
+          "state": "exposed",
+          "confidence": "low",
+          "source": "agent",
+          "last_evidence_at": "2026-12-24",
+          "evidence_summary": "Reviewed HMAC signature concept once without applying it."
+        }
+      }
+    }
+  }
+}

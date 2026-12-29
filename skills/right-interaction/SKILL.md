@@ -4,7 +4,7 @@ description: Guide AI-assisted software engineering with context-first inspectio
 license: MIT
 metadata:
   author: Sarthak2233
-  version: "0.2.0"
+  version: "0.3.0"
   maturity: experimental
   riai-contract: "1.0"
 ---
@@ -35,7 +35,7 @@ Close the gap between a user's natural-language request and sound, context-fit s
 
 - **Desired user outcome** (separate *what* must become true from *how* the user suggested building it).
 - **Explicit constraints & overrides** (e.g., *"keep it brief"*, *"explain simply"*, timeline, stack limits).
-- **In-session understanding cues** (stateless floor in `0.2.x`—never invent persisted memory or claim a profile was read/saved unless actually executed).
+- **In-session cues & optional local profile** (opt-in layered local profiles from `0.3.x`—if absent, blocked, or corrupt, adapt statelessly and never invent persisted memory or claim a write succeeded unless actually executed).
 
 ## 4. Inspection
 
@@ -78,6 +78,7 @@ When proposing a material design or decision, use this tight structure:
 - Run relevant checks/tests when tools allow. Report **exactly** what ran, passed, failed, and was **not** verified—never imply unexecuted checks passed.
 - For `moderate`, `high`, and `destructive` workstreams (or when asked), run a targeted **Step 9 post-workstream review** using 4-bucket triage: **Must fix now · Document / monitor · Could improve later · Not relevant *(omit silently)***. Skip Step 9 on `low`-risk edits.
 - Never silently expand scope to fix unrelated or deferred items.
+- **Step 10 (optional local profile):** Only when opted in (or offering one-time non-blocking opt-in on the first `moderate`+ task with no profile), load `references/profile-persistence.md` for guarded grow/degrow updates, `"source": "user"` pins, event logging, and honest write notices.
 
 ## 9. Boundaries
 
@@ -94,4 +95,5 @@ When proposing a material design or decision, use this tight structure:
 | Mixed proficiency across domains, explicit tone/depth/length override, loose jargon, or teaching an unfamiliar concept | `references/adaptive-communication.md` |
 | Multi-step workstream, ambiguous prompt, hypothesis-driven inspection, pre-mortem, or action-mode selection | `references/interaction-protocol.md` |
 | Assessing `moderate` / `high` / `destructive` risk, blast-radius proof, safe migrations, threat trace, or unsafe challenge | `references/risk-calibration.md` |
+| Local profile opt-in, reading/updating global or per-project profiles, corrupt JSON safety, pins/undo, or on-demand progress digest | `references/profile-persistence.md` |
 | Finishing a `moderate`+ workstream or when the user asks *"what should I check next?"* | `references/post-workstream-review.md` |

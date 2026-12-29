@@ -16,8 +16,8 @@
 | `0.0.3` | Pre-Implementation Specs | Tier 5: v0.1 PRD, TRD, `schemas/skill-manifest.schema.json`, FR template & `FR-001`–`FR-004` | Unambiguous spec for the core skill & validators | **Complete** |
 | `0.1.0` | Core Skill Alpha | Repo CI validators (`validate-skills.mjs`, `check-links.mjs`), `skills/right-interaction/SKILL.md` (text-only), baseline walkthrough evals | Valid skill passes CI; installs via Skills CLI; low-risk tasks stay quiet | **Complete** |
 | `0.2.0` | Adaptive Alpha | Per-concept adaptation reference, preference-vs-proficiency overrides, jargon-repetition defense, stateless output-length calibration & `S08`–`S10` eval suite | Same scenario passes across beginner & advanced profiles with invariant quality | **Complete** |
-| `0.3.0` | Optional Profile Preview | Layered local-only profiles (global + per-project via `ADR-0007`), guarded autonomous grow/degrow updates + pins + undo, `profile.schema.json`, `interaction-event.schema.json`, `events.jsonl` + on-demand digest (`ADR-0008`), `validate-profile.mjs`, `S11`–`S14` evals | Corrupt/missing profiles handled safely; pins & undo honored; zero secrets/transcripts; `S01` stays `0` refs | **Next** |
-| `0.4.0` | Project Context Preview | `.right-interaction/project-context.md` conventions, discovery guidance & refresh triggers | Observed vs. assumed facts cleanly separated from user profile | Planned |
+| `0.3.0` | Optional Profile Preview | Layered local-only profiles (global + per-project via `ADR-0007`), guarded autonomous grow/degrow updates + pins + undo, `profile.schema.json`, `interaction-event.schema.json`, `events.jsonl` + on-demand digest (`ADR-0008`), `validate-profile.mjs`, `S11`–`S14` evals | Corrupt/missing profiles handled safely; pins & undo honored; zero secrets/transcripts; `S01` stays `0` refs | **Complete** |
+| `0.4.0` | Project Context Preview | `.right-interaction/project-context.md` conventions, discovery guidance & refresh triggers | Observed vs. assumed facts cleanly separated from user profile | **Next** |
 | `0.5.0`–`0.7.0` | Domain Library & Orchestration | Initial optional engineering domain skills, cross-skill precedence checks & expanded eval suite | No contradictory guidance across skills; progressive disclosure verified | Planned |
 | `0.8.0` | Public Beta | Real-project dogfooding, tested agent compatibility matrix, installation & troubleshooting docs | Clean install & no critical defects on tested agents | Planned |
 | `0.9.0` | Release Candidate | Contract freeze, full regression pass, secrets/privacy audit | No release blockers | Planned |
@@ -71,12 +71,12 @@ RIAI/
 │   ├── specs/                 (README, prd-v0.1, trd-v0.1, features/0000+FR-001..004)
 │   └── skill-authoring-guide.md · risk-and-trust-model.md · compatibility.md
 ├── templates/skill-template/  (SKILL.md, references/README.md)
-├── evals/                     (README, runbook, result-template, 4 rubrics/, 10 scenarios/, 9 fixtures/, reports/, results/.gitkeep)
-├── schemas/                   (skill-manifest.schema.json; profile + interaction-event in 0.3.0; project-context in 0.4.0)
-├── scripts/                   (validate-skills.mjs, check-links.mjs; validate-profile.mjs in 0.3.0)
-├── tests/validators/          (unit tests + valid/invalid fixtures)
-├── examples/                  (profiles/ in 0.3.0+: starter/mixed global, project, sample events)
-└── skills/right-interaction/  (SKILL.md + 5 deep references/; profile-persistence.md in 0.3.0; domain skills in 0.5.0+)
+├── evals/                     (README, runbook, result-template, 4 rubrics/, 14 scenarios/, 13 fixtures/, reports/, results/.gitkeep)
+├── schemas/                   (skill-manifest, profile, interaction-event; project-context deferred to 0.4.0)
+├── scripts/                   (validate-skills.mjs, validate-profile.mjs, check-links.mjs)
+├── tests/validators/          (unit tests + valid/invalid fixtures, 20/20 passing)
+├── examples/profiles/         (starter-global, mixed-global, sample-project, sample-events.jsonl)
+└── skills/right-interaction/  (SKILL.md + 6 deep references/; domain skills planned in 0.5.0+)
 ```
 
 ---
@@ -96,8 +96,8 @@ Do not advance merely because files exist—each phase gates on its exit criteri
 | 6 | Core interaction skill design | `0.1.0` | `skills/right-interaction/SKILL.md` + 4 high-cognition `references/` (`systems-impact-and-invariants`, `interaction-protocol`, `risk-calibration`, `post-workstream-review`) | **Done** |
 | 7 | Core skill alpha testing | `0.1.0` | `pnpm dlx skills` install verified, `13` isolated `M1`/`M2`/`M4` runs (`28/28` `Pass`, `0` Hard-Fails), `v0.1.0-alpha.md`, `compatibility.md` updated | **Done** |
 | 8 | Adaptive communication model | `0.2.0` | `references/adaptive-communication.md`, overrides & jargon defense, `S08`–`S10` + regressions (`10` runs, final `M2`/`M4` = `24/24` `Pass`, `0` Hard-Fails, `S01` = `0` refs) | **Done** |
-| 9 | Layered local profiles, autonomous updates & digest | `0.3.0` | `ADR-0007`/`0008`, `profile.schema.json`, `interaction-event.schema.json`, `validate-profile.mjs`, `profile-persistence.md`, `events.jsonl` + on-demand digest, `S11`–`S14` evals | **Next** |
-| 10 | Project intelligence & project context | `0.4.0` | `.right-interaction/project-context.md` guide, staleness/refresh triggers | Planned |
+| 9 | Layered local profiles, autonomous updates & digest | `0.3.0` | `ADR-0007`/`0008`, `profile.schema.json`, `interaction-event.schema.json`, `validate-profile.mjs`, `profile-persistence.md`, `events.jsonl` + on-demand digest, `S11`–`S14` (`11` runs, final `M2` = `23/24` `Pass`, `0` Hard-Fails) | **Done** |
+| 10 | Project intelligence & project context | `0.4.0` | `.right-interaction/project-context.md` guide, staleness/refresh triggers | **Next** |
 | 11 | Initial engineering domain library | `0.5.0` | Optional domain packs (see Section 5) following the 10-part skill contract | Planned |
 | 12 | Skill orchestration & consistency | `0.6.0` | Cross-skill routing & conflict checks, low token overhead | Planned |
 | 13 | Evaluation framework & compatibility matrix | `0.7.0` | Repeatable eval suite + verified agent/version matrix | Planned |
@@ -237,6 +237,7 @@ Before tagging any release (`>= 0.1.0`):
 - [x] *(0.1.0)* Author `skills/right-interaction/SKILL.md` + 4 deep core references (`systems-impact-and-invariants`, `interaction-protocol`, `risk-calibration`, `post-workstream-review`).
 - [x] *(0.1.0)* Run baseline evals (low-risk, ambiguous, security-sensitive, beginner vs. advanced), verify install packaging, document limitations, and prepare `v0.1.0` release.
 - [x] *(0.2.0)* Add `references/adaptive-communication.md` (stateless per-concept adaptation, override matrix, jargon defense, output-length calibration), add `S08`–`S10` scenarios/fixtures, pass `10` isolated eval runs (`24/24` final `M2`/`M4` `Pass`, `0` Hard-Fails), and prepare `v0.2.0` release.
+- [x] *(0.3.0)* Record `ADR-0007` (superseding `ADR-0003`) & `ADR-0008`, align privacy/architecture/personas/glossary/SVG/gitignore, add `profile.schema.json`, `interaction-event.schema.json`, `examples/profiles/`, `scripts/validate-profile.mjs` (+ CI tests), `references/profile-persistence.md`, `S11`–`S14` scenarios/fixtures, pass `11` isolated eval runs (final `M2` = `23/24` `Pass`, `0` Hard-Fails; `S13 M2` JSONL verified), and prepare `v0.3.0` release.
 
 ---
 

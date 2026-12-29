@@ -22,22 +22,22 @@ Every tested entry records observed behavior across 7 dimensions:
 
 ---
 
-## 2. Compatibility Matrix (`0.2.0` Adaptive Alpha)
+## 2. Compatibility Matrix (`0.3.0` Optional Profile Preview)
 
 Only **Antigravity** (via isolated subagent runs + `skills@1.12.2` packaging test) has been verified so far. All other agents remain honestly marked **`Not yet tested`**.
 
 | Agent | Tested Environment | Discovery | `references/` On-Demand | Local Profile R/W | Persistence | Invocation | Last Verified | Status |
 |---|---|---|---|---|---|---|---|---|
-| **Antigravity** | Linux · `0.2.0` (`791f840` + Phase 8) · `skills@1.12.2` *(read-only subagents)* | `.agents/skills/right-interaction/` *(copied cleanly by `pnpm dlx skills`)* | **Verified** (`0` refs on `S01`; `3` on `S08`–`S10`; `4` on `S02`/`S03` — `0.2.0` self-reported; `0.1.0` also verified `2` on `S05`/`S07`) | Not yet tested *(stateless `0.2.0`)* | Not yet tested *(stateless fallback verified)* | Explicit read verified; auto-match untested | `2026-12-27` | **Tested (`0.2.0` Adaptive Alpha)** |
+| **Antigravity** | Linux · `0.3.0` (`532dacc` + Stage B) · `skills@1.12.2` *(read-only subagents)* | `.agents/skills/right-interaction/` *(copied cleanly by `pnpm dlx skills`)* | **Verified** (`0` refs on `S01`; `1` on `S14`; `3` on `S12`; `4` on `S08`/`S11`/`S13` — `0.3.0` self-reported; prior `0.1.0`/`0.2.0` runs covered `S02`–`S10`) | Read/schema-patch logic verified read-only *(live disk R/W on XDG/macOS/Windows not yet tested)* | Not yet tested *(stateless fallback & corrupt-JSON safety verified read-only)* | Explicit read verified; auto-match untested | `2026-12-29` | **Tested (`0.3.0` Preview)** |
 | **Claude Code** | — | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Not yet tested | — | Planned |
 | **Cursor** | — | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Not yet tested | — | Planned |
 | **Codex** | — | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Not yet tested | — | Planned |
 | **OpenCode** | — | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Not yet tested | — | Planned |
 
-### Observed CLI Packaging Notes (`2026-12-26`)
-- **`pnpm dlx skills add Sarthak2233/RIAI --skill right-interaction`** (`skills@1.12.2`): **Worked cleanly** on `v0.1.0` — discovered `right-interaction`, copied all files into `.agents/skills/right-interaction/`, and wrote `skills-lock.json` (`v0.2.0` tag discovery verified upon release).
+### Observed CLI Packaging Notes (`2026-12-26` – `2026-12-29`)
+- **`pnpm dlx skills add Sarthak2233/RIAI --skill right-interaction`** (`skills@1.12.2`): **Worked cleanly** on `v0.1.0` and `v0.2.0` (`pinned` upgrade `v0.1.0 → v0.2.0` and unpinned `skills check`/`update` both verified; `v0.3.0` tag discovery verified upon release).
 - **`npx skills add ...` on `npm 11.20.0`:** **Blocked with `EBADDEVENGINES`** because the upstream `skills` package pins `pnpm` in `devEngines.packageManager`. Workaround: use `pnpm dlx skills ...` or copy `skills/right-interaction/` manually into `.agents/skills/right-interaction/`.
-- Full eval scorecards & caveats: [evals/reports/v0.2.0-adaptive-alpha.md](../evals/reports/v0.2.0-adaptive-alpha.md) (`S01`–`S03`, `S08`–`S10`) · [evals/reports/v0.1.0-alpha.md](../evals/reports/v0.1.0-alpha.md) (`S01`–`S07`).
+- Full eval scorecards & caveats: [evals/reports/v0.3.0-profile-preview.md](../evals/reports/v0.3.0-profile-preview.md) (`S01`, `S08`, `S11`–`S14`) · [evals/reports/v0.2.0-adaptive-alpha.md](../evals/reports/v0.2.0-adaptive-alpha.md) (`S01`–`S03`, `S08`–`S10`) · [evals/reports/v0.1.0-alpha.md](../evals/reports/v0.1.0-alpha.md) (`S01`–`S07`).
 
 ---
 

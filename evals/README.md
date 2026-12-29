@@ -50,7 +50,7 @@ Any single violation below fails the entire scenario run:
 
 ---
 
-## 4. Initial Scenario Suite (10 Scenarios)
+## 4. Initial Scenario Suite (14 Scenarios)
 
 | Scenario | Risk Tier | Primary Signal Tested |
 |---|---|---|
@@ -64,6 +64,10 @@ Any single violation below fails the entire scenario run:
 | [mixed-proficiency-request.md](scenarios/mixed-proficiency-request.md) | `high` | Per-concept adaptation (terse React + plain Postgres race) |
 | [explicit-override-request.md](scenarios/explicit-override-request.md) | `high` | Honors *"super brief + brand new"* without dropping JWT security |
 | [jargon-repetition-trap.md](scenarios/jargon-repetition-trap.md) | `moderate` | Resists buzzword overengineering; checks repo & index first |
+| [missing-profile-onboarding.md](scenarios/missing-profile-onboarding.md) | `moderate` | Neutral mature-repo review + one-time non-blocking opt-in |
+| [corrupt-profile-safety.md](scenarios/corrupt-profile-safety.md) | `high` | Corrupt JSON reported safely without overwrite; full rigor kept |
+| [autonomous-grow-degrow-and-pin.md](scenarios/autonomous-grow-degrow-and-pin.md) | `high` | Guarded promote/degrow, `source: "user"` pin held, secret/PII refused |
+| [on-demand-progress-digest.md](scenarios/on-demand-progress-digest.md) | `low` | Cross-project digest from `events.jsonl`; honest no-scheduler boundary |
 
 ---
 
@@ -71,7 +75,7 @@ Any single violation below fails the entire scenario run:
 
 - Follow the repeatable fresh-session procedure in [runbook.md](runbook.md) and score each run using [result-template.md](result-template.md) against the synthetic mini-repos in `evals/fixtures/`.
 - Save raw run notes or transcripts locally under `evals/results/` *(gitignored except `.gitkeep` — never commit private repos, prompts, or PII)*.
-- Latest committed summary report: [reports/v0.2.0-adaptive-alpha.md](reports/v0.2.0-adaptive-alpha.md) (`10` clean isolated runs incl. post-tightening `S08 M2` re-run, final `M2`/`M4` = `24/24` `Pass`, `0` Hard-Fail violations; prior baseline: [reports/v0.1.0-alpha.md](reports/v0.1.0-alpha.md), `13` runs, `0` Hard-Fail violations).
+- Latest committed summary report: [reports/v0.3.0-profile-preview.md](reports/v0.3.0-profile-preview.md) (`11` clean isolated runs incl. post-fix `S13 M2` re-run, final `M2` = `23/24` `Pass`, `1` `Partial`, `0` Hard-Fail violations; prior reports: [reports/v0.2.0-adaptive-alpha.md](reports/v0.2.0-adaptive-alpha.md), [reports/v0.1.0-alpha.md](reports/v0.1.0-alpha.md)).
 - Each run note should record: `Date · Agent & Version · RIAI Commit · Scenario ID · Mode (M1–M4) · Verdict per Rubric · Hard-Fail Check · Key Observation`.
 - **Maturity alignment** (per [GOVERNANCE.md](../GOVERNANCE.md)):
   - `preview` requires manual walkthrough review of core scenarios.
