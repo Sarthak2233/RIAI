@@ -36,13 +36,13 @@ RIAI separates three responsibilities that must cooperate without collapsing int
 
 | Dimension | User Interaction Profile | Project Context |
 |---|---|---|
-| **Represents** | The human's demonstrated understanding & communication preferences | The repository's architecture, conventions, constraints, and known debt |
-| **Default location** | `~/.config/right-interaction/profile.json` (or explicit local override) | `.right-interaction/project-context.md` (or `project.json`) |
+| **Represents** | **Global layer:** portable concepts & preferences · **Project layer:** repo-specific familiarity · **Event log:** rolling `30`-day metadata-only updates (`events.jsonl`) | The repository's architecture, conventions, constraints, and known debt |
+| **Default location** | OS config dir (Linux/XDG incl. Fedora, Ubuntu, Debian, Arch, NixOS, WSL: `$XDG_CONFIG_HOME/right-interaction/` defaulting to `~/.config/right-interaction/`; macOS/Windows equivalents): `profile.json`, `projects/<project-key>/profile.json`, `events.jsonl` *(sandbox fallback: gitignored `.right-interaction/profile.local.json`, `events.local.jsonl`)* | `.right-interaction/project-context.md` |
 | **Git-committed by default?** | **No** (personal, local-only) | **Optional** (team-shareable when sanitized) |
-| **Contains secrets/PII?** | **Never** | **Never** |
-| **Required for v0.1–v0.2?** | **No** — must work statelessly in a single session | **No** — inferred via live repo inspection |
+| **Contains secrets/PII?** | **Never** (and no raw transcripts) | **Never** |
+| **Required for v0.1–v0.2?** | **No** — must work statelessly in a single session (opt-in from `0.3.0`) | **No** — inferred via live repo inspection (`0.4.0` guide) |
 
-See [ADR-0003](decisions/0003-separate-user-and-project-state.md) and [Privacy & Data Governance](privacy-and-data.md).
+See [ADR-0007](decisions/0007-layered-local-profiles-and-guarded-updates.md) *(supersedes [ADR-0003](decisions/0003-separate-user-and-project-state.md))*, [ADR-0008](decisions/0008-interaction-event-log-and-optional-notifications.md), and [Privacy & Data Governance](privacy-and-data.md).
 
 ---
 
@@ -59,7 +59,7 @@ See [ADR-0003](decisions/0003-separate-user-and-project-state.md) and [Privacy &
 7. **Implement within agreed boundaries** — minimal, convention-aligned diff without silent scope expansion.
 8. **Validate honestly** — report what ran, passed, failed, and was not verified.
 9. **Review the workstream** — targeted post-workstream review classifying findings by urgency.
-10. **Update learning evidence carefully** — only when durable profile access exists and real evidence appeared.
+10. **Update learning evidence carefully** — once opted in and durable access exists, apply guarded autonomous grow/degrow updates (preserving `"source": "user"` pins and `previous_*` undo fields), append a sanitized metadata-only line to `events.jsonl`, and emit a 1-line notice only after a confirmed write.
 
 ---
 

@@ -18,10 +18,15 @@ node_modules/
 npm-debug.log*
 yarn-error.log*
 
-# Personal RIAI user profiles (never commit by default)
+# Personal RIAI user profiles & event logs (never commit by default)
 .right-interaction/user-profile.json
+.right-interaction/profile.local.json
+.right-interaction/events.local.jsonl
 **/user-profile.json
+**/profile.local.json
+**/events.local.jsonl
 profile.local.json
+events.local.jsonl
 
 # Evaluation scratch outputs
 evals/results/*

@@ -1,6 +1,6 @@
 # ADR-0003: Separate User State and Project State
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0007](0007-layered-local-profiles-and-guarded-updates.md)
 - **Date:** 2026-12-25
 
 ## Context

@@ -16,13 +16,13 @@
 | `0.0.3` | Pre-Implementation Specs | Tier 5: v0.1 PRD, TRD, `schemas/skill-manifest.schema.json`, FR template & `FR-001`–`FR-004` | Unambiguous spec for the core skill & validators | **Complete** |
 | `0.1.0` | Core Skill Alpha | Repo CI validators (`validate-skills.mjs`, `check-links.mjs`), `skills/right-interaction/SKILL.md` (text-only), baseline walkthrough evals | Valid skill passes CI; installs via Skills CLI; low-risk tasks stay quiet | **Complete** |
 | `0.2.0` | Adaptive Alpha | Per-concept adaptation reference, preference-vs-proficiency overrides, jargon-repetition defense, stateless output-length calibration & `S08`–`S10` eval suite | Same scenario passes across beginner & advanced profiles with invariant quality | **Complete** |
-| `0.3.0` | Optional Profile Preview | Draft/validated `profile.schema.json`, optional local profile template, and safe stateless fallback | Corrupt/missing profiles handled safely; zero secrets or transcripts | **Next** |
+| `0.3.0` | Optional Profile Preview | Layered local-only profiles (global + per-project via `ADR-0007`), guarded autonomous grow/degrow updates + pins + undo, `profile.schema.json`, `interaction-event.schema.json`, `events.jsonl` + on-demand digest (`ADR-0008`), `validate-profile.mjs`, `S11`–`S14` evals | Corrupt/missing profiles handled safely; pins & undo honored; zero secrets/transcripts; `S01` stays `0` refs | **Next** |
 | `0.4.0` | Project Context Preview | `.right-interaction/project-context.md` conventions, discovery guidance & refresh triggers | Observed vs. assumed facts cleanly separated from user profile | Planned |
 | `0.5.0`–`0.7.0` | Domain Library & Orchestration | Initial optional engineering domain skills, cross-skill precedence checks & expanded eval suite | No contradictory guidance across skills; progressive disclosure verified | Planned |
 | `0.8.0` | Public Beta | Real-project dogfooding, tested agent compatibility matrix, installation & troubleshooting docs | Clean install & no critical defects on tested agents | Planned |
 | `0.9.0` | Release Candidate | Contract freeze, full regression pass, secrets/privacy audit | No release blockers | Planned |
 | `1.0.0` | General Availability | Stable portable skill framework, evaluated core + initial domain library, zero required runtime/telemetry | All v1.0 promises & checkpoint checks met | Planned |
-| `1.1+` | Expansion *(deferred)* | Optional runtime or branded CLI (`riai`), extra domain packs — *only* if proven evidence justifies them | Dedicated ADR + demonstrated gap in existing tooling | Deferred |
+| `1.1+` | Expansion *(deferred)* | **Optional Digest Companion** (OS-scheduled daily/periodic push notifications via cron / `systemd` timer / `launchd` / Task Scheduler reading `events.jsonl`), optional runtime or branded CLI (`riai`), extra domain packs — *only* if proven evidence justifies them | Dedicated ADR + demonstrated gap in existing tooling (keeps v1.0 zero-runtime per `ADR-0002`) | Deferred |
 
 > **Scope rule:** Do not expand into many domain skills until the core `right-interaction` skill and evaluation rubrics prove that the interaction lifecycle improves engineering decisions without adding noise or friction.
 
@@ -38,8 +38,10 @@
 | Domain knowledge | Optional, independent, context-triggered skills | [architecture.md](docs/architecture.md) |
 | Runtime / cloud | None required in v1.0 | [ADR-0002](docs/decisions/0002-no-runtime-in-v1.md) |
 | Adaptive model | Domain- & concept-level qualitative evidence (no global scores) | [personas.md](docs/personas.md) |
-| Profile storage | Optional local-only user profile (never committed by default) | [ADR-0003](docs/decisions/0003-separate-user-and-project-state.md) |
-| Project context | Separate project-local context (optionally committed when sanitized) | [ADR-0003](docs/decisions/0003-separate-user-and-project-state.md) |
+| Profile storage | Layered local-only: OS/XDG global `profile.json` + `projects/<project-key>/profile.json` + `events.jsonl` (Fedora/Ubuntu/Linux XDG, macOS, Windows; gitignored sandbox fallback; never committed) | [ADR-0007](docs/decisions/0007-layered-local-profiles-and-guarded-updates.md) *(supersedes [ADR-0003](docs/decisions/0003-separate-user-and-project-state.md))* |
+| Profile updates | One-time opt-in on first `moderate`+ task; guarded autonomous grow/degrow (`source: "user"` pins, `previous_*` undo, 1-line write notice; session overrides never persisted) | [ADR-0007](docs/decisions/0007-layered-local-profiles-and-guarded-updates.md) |
+| Interaction digests | Rolling `30`-day metadata-only `events.jsonl` + on-demand in-chat digest in `0.3.0`; scheduled OS push notifications deferred to `1.1+` Optional Digest Companion | [ADR-0008](docs/decisions/0008-interaction-event-log-and-optional-notifications.md) |
+| Project context | Separate project-local context (optionally committed when sanitized) | [ADR-0007](docs/decisions/0007-layered-local-profiles-and-guarded-updates.md) |
 | Engineering standard | Invariant across all proficiency levels | [ADR-0004](docs/decisions/0004-adapt-communication-not-quality.md) |
 | Risk model | 4 tiers: `low`, `moderate`, `high`, `destructive` | [autonomy-and-boundaries.md](docs/governance/autonomy-and-boundaries.md) |
 | Guidance depth | Risk-proportionate with progressive disclosure | [ADR-0005](docs/decisions/0005-risk-proportionate-guidance.md) |
@@ -70,11 +72,11 @@ RIAI/
 │   └── skill-authoring-guide.md · risk-and-trust-model.md · compatibility.md
 ├── templates/skill-template/  (SKILL.md, references/README.md)
 ├── evals/                     (README, runbook, result-template, 4 rubrics/, 10 scenarios/, 9 fixtures/, reports/, results/.gitkeep)
-├── schemas/                   (skill-manifest.schema.json; profile/project-context deferred to 0.3.0/0.4.0)
-├── scripts/                   (validate-skills.mjs, check-links.mjs)
-├── tests/validators/          (unit tests + 9 valid/invalid fixtures)
-├── examples/                  (planned in 0.3.0+: sample profiles, walkthroughs)
-└── skills/right-interaction/  (SKILL.md + 5 deep references/; domain skills planned in 0.5.0+)
+├── schemas/                   (skill-manifest.schema.json; profile + interaction-event in 0.3.0; project-context in 0.4.0)
+├── scripts/                   (validate-skills.mjs, check-links.mjs; validate-profile.mjs in 0.3.0)
+├── tests/validators/          (unit tests + valid/invalid fixtures)
+├── examples/                  (profiles/ in 0.3.0+: starter/mixed global, project, sample events)
+└── skills/right-interaction/  (SKILL.md + 5 deep references/; profile-persistence.md in 0.3.0; domain skills in 0.5.0+)
 ```
 
 ---
@@ -94,7 +96,7 @@ Do not advance merely because files exist—each phase gates on its exit criteri
 | 6 | Core interaction skill design | `0.1.0` | `skills/right-interaction/SKILL.md` + 4 high-cognition `references/` (`systems-impact-and-invariants`, `interaction-protocol`, `risk-calibration`, `post-workstream-review`) | **Done** |
 | 7 | Core skill alpha testing | `0.1.0` | `pnpm dlx skills` install verified, `13` isolated `M1`/`M2`/`M4` runs (`28/28` `Pass`, `0` Hard-Fails), `v0.1.0-alpha.md`, `compatibility.md` updated | **Done** |
 | 8 | Adaptive communication model | `0.2.0` | `references/adaptive-communication.md`, overrides & jargon defense, `S08`–`S10` + regressions (`10` runs, final `M2`/`M4` = `24/24` `Pass`, `0` Hard-Fails, `S01` = `0` refs) | **Done** |
-| 9 | Optional local profile & persistence | `0.3.0` | `profile.schema.json`, safe read/update rules, corrupt/absent fallback | **Next** |
+| 9 | Layered local profiles, autonomous updates & digest | `0.3.0` | `ADR-0007`/`0008`, `profile.schema.json`, `interaction-event.schema.json`, `validate-profile.mjs`, `profile-persistence.md`, `events.jsonl` + on-demand digest, `S11`–`S14` evals | **Next** |
 | 10 | Project intelligence & project context | `0.4.0` | `.right-interaction/project-context.md` guide, staleness/refresh triggers | Planned |
 | 11 | Initial engineering domain library | `0.5.0` | Optional domain packs (see Section 5) following the 10-part skill contract | Planned |
 | 12 | Skill orchestration & consistency | `0.6.0` | Cross-skill routing & conflict checks, low token overhead | Planned |
@@ -125,15 +127,16 @@ Every skill must follow a **10-part contract** (formalized in Tier 4): *Purpose 
 
 ---
 
-## 6. Illustrative Profile Schema (Draft for `0.3.0` TRD)
+## 6. Illustrative Profile Schema (Updated for `0.3.0` — `ADR-0007` / `ADR-0008`)
 
-Minimal, local-only, no raw transcripts, no secrets, qualitative states with evidence:
+Minimal, local-only, layered (`"layer": "global"` or `"project"` with `project_key`), no raw transcripts, no secrets, **no persisted `user_overrides`**, qualitative states with `"source"` pin protection and 1-step undo:
 
 ```json
 {
   "schema_version": "1.0",
-  "profile_version": 1,
-  "updated_at": "2026-12-25T00:00:00Z",
+  "profile_version": 2,
+  "layer": "global",
+  "updated_at": "2026-12-29T00:00:00Z",
   "preferences": {
     "explanation_depth": "adaptive",
     "technical_vocabulary": "adaptive",
@@ -147,17 +150,20 @@ Minimal, local-only, no raw transcripts, no secrets, qualitative states with evi
         "indexing": {
           "state": "applied_with_guidance",
           "confidence": "medium",
-          "last_evidence_at": "2026-12-20",
-          "evidence_summary": "Applied an index recommendation after reviewing query patterns."
+          "source": "agent",
+          "last_evidence_at": "2026-12-29",
+          "evidence_summary": "Applied composite index after reviewing query patterns.",
+          "previous_state": "exposed",
+          "previous_confidence": "low",
+          "previous_evidence_at": "2026-12-20"
         }
       }
     }
-  },
-  "user_overrides": {
-    "current_session_explanation_depth": null
   }
 }
 ```
+
+Per-project familiarity files live under `<config-dir>/projects/<project-key>/profile.json` with `"layer": "project"` and `"project_key": "<slug>-<8-char-sha256>"`. Rolling metadata-only updates append to `events.jsonl` (`30` days / `500` lines / `256 KB` cap).
 
 ---
 
@@ -191,7 +197,10 @@ Minimal, local-only, no raw transcripts, no secrets, qualitative states with evi
 | Dogmatic / one-size-fits-all advice | Require repo evidence + explicit trade-offs & revisit triggers |
 | Misclassifies user proficiency | Domain-level qualitative evidence, confidence & instant overrides |
 | Persistence fails across agents | Document per-agent capability + guaranteed stateless fallback |
-| User & project state mix | Separate paths, schemas & `.gitignore` rules ([ADR-0003](docs/decisions/0003-separate-user-and-project-state.md)) |
+| User & project state mix | Separate paths, schemas & `.gitignore` rules ([ADR-0007](docs/decisions/0007-layered-local-profiles-and-guarded-updates.md)) |
+| Autonomous profile whipsaw or false overwrite | Max `+1`/`-1` step (or confidence drop first), `"source": "user"` pins, `previous_*` undo & 1-line write notice |
+| Accidental commit of sandbox fallback files | OS/XDG config dir default + `.gitignore` rules for `profile.local.json` and `events.local.jsonl` |
+| Event log bloat or transcript leak | Metadata-only schema (`<= 140`-char summary), `30`-day / `500`-line / `256 KB` rolling cap & validator checks |
 | Contradictory domain skills | Core invariants, precedence stack & cross-skill tests |
 | Premature custom CLI | Use existing `skills` CLI until concrete tooling gaps are proven |
 | Overbroad compatibility claims | List only tested agents, versions & verification dates |

@@ -49,9 +49,10 @@ Each concept inside a domain uses one of four qualitative states:
 
 ## Evidence Integrity Rules
 
-- **Strong evidence:** Independently identifies a trade-off, explains why a design fits, applies a concept in a new context, catches an edge case unprompted, or corrects an inaccurate claim with sound reasoning.
+- **Strong evidence (promote up to +1 step):** Independently identifies a trade-off, explains why a design fits, applies a concept in a new context, catches an edge case unprompted, or corrects an inaccurate claim with sound reasoning.
+- **Contradicting evidence (degrow -1 step or lower confidence first):** Demonstrates a clear misconception or contradiction of a previously `applied_with_guidance` / `demonstrated` concept—never whipsaw straight from `demonstrated` to `unfamiliar` on one hurried message, and never silently overwrite `"source": "user"` pinned entries.
 - **Weak evidence (do not promote):** Repeating agent terminology, accepting a recommendation, asking a question with jargon, or completing a task without exposing reasoning.
-- **Overrides are preferences, not scores:** Asking for a simpler explanation does not lower proficiency; asking for more detail does not prove mastery.
+- **Overrides are preferences, not scores:** Asking for a simpler explanation does not lower proficiency; asking for more detail does not prove mastery. One-off session overrides stay in-memory (not persisted to disk).
 - **Never infer** expertise from writing style, confidence, job title, age, identity, or product complexity.
 - **No tool-privilege coupling:** Proficiency state never grants or restricts safety approvals or high-risk operation gates.
 
