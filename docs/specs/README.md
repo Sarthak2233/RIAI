@@ -29,3 +29,7 @@ This directory translates RIAI's governance contracts (`0.0.1`–`0.0.2`) into b
 | **FR-002** — Risk Calibration & Gates | [autonomy-and-boundaries.md](../governance/autonomy-and-boundaries.md), [instruction-precedence.md](../governance/instruction-precedence.md), [risk-and-trust-model.md](../risk-and-trust-model.md), [ADR-0005](../decisions/0005-risk-proportionate-guidance.md) | `S01`, `S05`, `S06`, `S07` | `references/risk-calibration.md` |
 | **FR-003** — Post-Workstream Review | [ADR-0006](../decisions/0006-post-workstream-review-model.md), [interaction-friction.md](../../evals/rubrics/interaction-friction.md) | `S01` *(skip)*, `S02`, `S03`, `S07` | `references/post-workstream-review.md` |
 | **FR-004** — Validator & CI Pipeline | [skill-authoring-guide.md](../skill-authoring-guide.md), [ADR-0002](../decisions/0002-no-runtime-in-v1.md), [AGENTS.md](../../AGENTS.md) | Fixture suite (`node --test`) + `xmllint` + CI green | `scripts/validate-skills.mjs`, `scripts/check-links.mjs`, `.github/workflows/validate.yml` |
+
+---
+
+> **Looking for post-v1.0 concepts?** Non-committed future proposals live separately in [docs/proposals/README.md](../proposals/README.md) so active specifications stay focused on committed milestones.

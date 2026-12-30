@@ -66,7 +66,8 @@ RIAI/
 │   ├── problem-statement.md · philosophy.md · personas.md · glossary.md
 │   ├── architecture.md · privacy-and-data.md
 │   ├── governance/            (autonomy-and-boundaries, instruction-precedence)
-│   ├── decisions/             (README, 0000-adr-template, 0001..0006 ADRs)
+│   ├── decisions/             (README, 0000-adr-template, 0001..0008 ADRs)
+│   ├── proposals/             (README, independent-session-collaboration — Track 2 / 1.1+ deferred)
 │   ├── assets/diagrams/       (15 minimalist infographic SVGs)
 │   ├── specs/                 (README, prd-v0.1, trd-v0.1, features/0000+FR-001..004)
 │   └── skill-authoring-guide.md · risk-and-trust-model.md · compatibility.md
@@ -97,7 +98,7 @@ Do not advance merely because files exist—each phase gates on its exit criteri
 | 7 | Core skill alpha testing | `0.1.0` | `pnpm dlx skills` install verified, `13` isolated `M1`/`M2`/`M4` runs (`28/28` `Pass`, `0` Hard-Fails), `v0.1.0-alpha.md`, `compatibility.md` updated | **Done** |
 | 8 | Adaptive communication model | `0.2.0` | `references/adaptive-communication.md`, overrides & jargon defense, `S08`–`S10` + regressions (`10` runs, final `M2`/`M4` = `24/24` `Pass`, `0` Hard-Fails, `S01` = `0` refs) | **Done** |
 | 9 | Layered local profiles, autonomous updates & digest | `0.3.0` | `ADR-0007`/`0008`, `profile.schema.json`, `interaction-event.schema.json`, `validate-profile.mjs`, `profile-persistence.md`, `events.jsonl` + on-demand digest, `S11`–`S14` (`11` runs, final `M2` = `23/24` `Pass`, `0` Hard-Fails) | **Done** |
-| 10 | Project intelligence & project context | `0.4.0` | `.right-interaction/project-context.md` guide, staleness/refresh triggers | **Next** |
+| 10 | Project intelligence & project context | `0.4.0` | `.right-interaction/project-context.md` guide, observed-vs-assumed contracts & decisions, staleness/refresh triggers (keystone for both single-session and future multi-session coordination) | **Next** |
 | 11 | Initial engineering domain library | `0.5.0` | Optional domain packs (see Section 5) following the 10-part skill contract | Planned |
 | 12 | Skill orchestration & consistency | `0.6.0` | Cross-skill routing & conflict checks, low token overhead | Planned |
 | 13 | Evaluation framework & compatibility matrix | `0.7.0` | Repeatable eval suite + verified agent/version matrix | Planned |
@@ -105,6 +106,15 @@ Do not advance merely because files exist—each phase gates on its exit criteri
 | 15 | Private alpha & real-project dogfooding | `0.8.0` | Multiple real workstreams completed end-to-end with recorded findings | Planned |
 | 16 | Public beta hardening & RC freeze | `0.9.0` | Contract freeze, full regression pass, privacy/security audit | Planned |
 | 17 | GA & post-v1.0 evaluation | `1.0.0` / `1.1+` | Stable v1.0 release; evaluate optional runtime/CLI *only* if evidence warrants | Planned |
+
+### 4.1 Track 2 — Deferred Optional Companions (`1.1+`, Post-v1.0)
+
+Track 1 (`0.4.0`–`1.0.0`) remains strictly skill-first with **zero required runtime** ([ADR-0002](docs/decisions/0002-no-runtime-in-v1.md)). Two optional post-v1.0 companions are tracked here without displacing Track 1:
+
+| Companion | Source / Reference | Proposed Scope | Gate Before Starting |
+|---|---|---|---|
+| **Optional Digest Companion** | [ADR-0008](docs/decisions/0008-interaction-event-log-and-optional-notifications.md) | OS-scheduled daily/periodic push notifications (`cron`, `systemd` timer, `launchd`, Task Scheduler) reading local `events.jsonl` | Dogfooding demand + cross-OS notification check |
+| **Independent Session Collaboration** | [docs/proposals/independent-session-collaboration.md](docs/proposals/independent-session-collaboration.md) | Phases `A`–`I`: manual 2-session validation (`A`), host MCP capability matrix (`B`), protocol & threat model (`C`), local 2-session PoC (`D`), human routing & decision inbox (`E`), shared contracts (`F`), bounded handoffs (`G`), broader adapters (`H`), optional distributed (`I`) | `A`–`B` may collect evidence opportunistically during `0.8.0` testing; **`D+` requires a new ADR** (recommended separate repo: `Sarthak2233/riai-collab`) |
 
 ---
 
@@ -201,6 +211,8 @@ Per-project familiarity files live under `<config-dir>/projects/<project-key>/pr
 | Autonomous profile whipsaw or false overwrite | Max `+1`/`-1` step (or confidence drop first), `"source": "user"` pins, `previous_*` undo & 1-line write notice |
 | Accidental commit of sandbox fallback files | OS/XDG config dir default + `.gitignore` rules for `profile.local.json` and `events.local.jsonl` |
 | Event log bloat or transcript leak | Metadata-only schema (`<= 140`-char summary), `30`-day / `500`-line / `256 KB` rolling cap & validator checks |
+| Premature runtime creep before multi-agent core validation | Track 1 / Track 2 split; gate collaboration runtime (`Phase D+`) behind `0.8.0` evidence & a new ADR |
+| Cross-session prompt injection / loopback impersonation (Track 2) | Treat peer messages as untrusted data; enforce per-session tokens, `Origin`/`Host` checks, `max_hops`/turn caps & Git worktrees |
 | Contradictory domain skills | Core invariants, precedence stack & cross-skill tests |
 | Premature custom CLI | Use existing `skills` CLI until concrete tooling gaps are proven |
 | Overbroad compatibility claims | List only tested agents, versions & verification dates |

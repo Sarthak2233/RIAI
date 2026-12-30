@@ -34,6 +34,18 @@ Only **Antigravity** (via isolated subagent runs + `skills@1.12.2` packaging tes
 | **Codex** | — | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Not yet tested | — | Planned |
 | **OpenCode** | — | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Not yet tested | — | Planned |
 
+### 2.1 Future Collaboration-Readiness Columns *(Track 2 — Not Required for v1.0)*
+
+Prepared to record Phase B evidence opportunistically during `0.8.0` multi-agent testing for [Independent Session Collaboration](proposals/independent-session-collaboration.md). **No agent is claimed as supporting background receive or wake-up until tested end-to-end.**
+
+| Agent | MCP Tool Invocation | Session Identity | Background Receive | Session Wake / Resume | Status |
+|---|---|---|---|---|---|
+| **Antigravity** | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Planned (Track 2) |
+| **Claude Code** | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Planned (Track 2) |
+| **Cursor** | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Planned (Track 2) |
+| **Codex** | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Planned (Track 2) |
+| **OpenCode** | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Planned (Track 2) |
+
 ### Observed CLI Packaging Notes (`2026-12-26` – `2026-12-29`)
 - **`pnpm dlx skills add Sarthak2233/RIAI --skill right-interaction`** (`skills@1.12.2`): **Worked cleanly** on `v0.1.0` and `v0.2.0` (`pinned` upgrade `v0.1.0 → v0.2.0` and unpinned `skills check`/`update` both verified; `v0.3.0` tag discovery verified upon release).
 - **`npx skills add ...` on `npm 11.20.0`:** **Blocked with `EBADDEVENGINES`** because the upstream `skills` package pins `pnpm` in `devEngines.packageManager`. Workaround: use `pnpm dlx skills ...` or copy `skills/right-interaction/` manually into `.agents/skills/right-interaction/`.

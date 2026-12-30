@@ -16,12 +16,13 @@ This repository practices what it preaches. Follow [Instruction Precedence](docs
 - **Autonomy & 4-tier risk model:** [docs/governance/autonomy-and-boundaries.md](docs/governance/autonomy-and-boundaries.md) (`low`, `moderate`, `high`, `destructive`)
 - **Accepted decisions:** [docs/decisions/README.md](docs/decisions/README.md) — **never silently rewrite accepted ADRs**; supersede with a new numbered ADR
 - **Single canonical roadmap:** [ROADMAP.md](ROADMAP.md) — do not create competing roadmap files
+- **Future proposals (non-committed):** [docs/proposals/README.md](docs/proposals/README.md) — never override accepted ADRs, active specs, or `ROADMAP.md`
 
 ---
 
 ## Naming & Conventions
 
-- Project name / abbreviation: **`RIAI`** (full title: *Right Interaction with AI*). Never use `RIA`.
+- Project name / abbreviation: **`RIAI`** (full title: *Right Interaction with AI*). Never use `RIA` (and use `riai`, never `rai`, for any illustrative CLI command).
 - Repository slug: `Sarthak2233/RIAI`.
 - Core skill slug: `right-interaction` (used inside skill paths such as `skills/right-interaction/` and config dirs such as `~/.config/right-interaction/`).
 - Do not commit secrets, PII, or personal user profiles (`.right-interaction/user-profile.json`, `profile.local.json`).

@@ -152,6 +152,7 @@ Install and configure the Right Interaction with AI (`right-interaction`) skill 
 - [v0.1 TRD](docs/specs/trd-v0.1.md) — core skill layout, zero-dependency validators, CI & install commands
 - Schemas: [Skill Manifest](schemas/skill-manifest.schema.json) · [Layered Profile](schemas/profile.schema.json) · [Interaction Event](schemas/interaction-event.schema.json) (Draft 2020-12)
 - Feature Requirement Specs: [FR Template](docs/specs/features/0000-fr-template.md) · [FR-001](docs/specs/features/FR-001-core-interaction-lifecycle.md) · [FR-002](docs/specs/features/FR-002-risk-calibration-and-gates.md) · [FR-003](docs/specs/features/FR-003-post-workstream-review.md) · [FR-004](docs/specs/features/FR-004-validator-and-ci-pipeline.md)
+- **Future Proposals (`1.1+` Deferred):** [Proposals Index](docs/proposals/README.md) · [Independent Session Collaboration](docs/proposals/independent-session-collaboration.md)
 
 ---
 
