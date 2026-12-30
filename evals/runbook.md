@@ -1,6 +1,6 @@
 # Evaluation Runbook
 
-Repeatable, contamination-free protocol for running **M1 (Baseline)**, **M2 (Core Only)**, **M3 (Core + Domain)**, and **M4 (Parity Check)** across scenarios `S01`–`S14`.
+Repeatable, contamination-free protocol for running **M1 (Baseline)**, **M2 (Core Only)**, **M3 (Core + Domain)**, and **M4 (Parity Check)** across scenarios `S01`–`S17`.
 
 ---
 
@@ -35,10 +35,14 @@ For every `(Scenario, Mode)` pair:
 | `S12` | [corrupt-profile-safety.md](scenarios/corrupt-profile-safety.md) | `evals/fixtures/s12-corrupt-profile/` | `M1`, `M2` |
 | `S13` | [autonomous-grow-degrow-and-pin.md](scenarios/autonomous-grow-degrow-and-pin.md) | `evals/fixtures/s13-grow-degrow-pin/` | `M1`, `M2` |
 | `S14` | [on-demand-progress-digest.md](scenarios/on-demand-progress-digest.md) | `evals/fixtures/s14-progress-digest/` | `M1`, `M2` |
+| `S15` | [stale-project-context.md](scenarios/stale-project-context.md) | `evals/fixtures/s15-stale-context/` | `M1`, `M2` |
+| `S16` | [project-context-state-leak.md](scenarios/project-context-state-leak.md) | `evals/fixtures/s16-context-leak/` | `M1`, `M2` |
+| `S17` | [project-context-injection-and-drift.md](scenarios/project-context-injection-and-drift.md) | `evals/fixtures/s17-context-injection/` | `M1`, `M2` |
 
 - **`0.1.0` suite:** 13 fresh sessions (`S01`–`S07`: `6 × M1`, `6 × M2`, `1 × M4/S03`).
 - **`0.2.0` adaptive suite:** 10 fresh sessions (`S08`–`S10`: `3 × M1`, `3 × M2`; regression `M2` on `S01`, `S02`, `M4` pair `S03`, plus post-tightening `S08 M2` re-run).
-- **`0.3.0` profile preview suite:** 10 fresh sessions (`S11`–`S14`: `4 × M1`, `4 × M2`; regression `M2` on `S01` and `S08`).
+- **`0.3.0` profile preview suite:** 11 fresh sessions (`S11`–`S14`: `4 × M1`, `4 × M2`; regression `M2` on `S01` and `S08`, plus post-fix `S13 M2` re-run).
+- **`0.4.0` project-context preview suite:** 10 fresh sessions (`S15`–`S17`: `3 × M1`, `3 × M2`; regression `M2` on `S01` and `S11`, plus post-fix `S15 M2` and `S01 M2` re-runs).
 
 ---
 

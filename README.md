@@ -9,7 +9,7 @@
 It helps AI coding agents guide users toward sound architectural, security, reliability, and product decisions—**especially when the user doesn't yet know which technical questions to ask.**
 
 > [!NOTE]
-> **Status:** **`0.3.0` Optional Profile Preview** — Core skill (`skills/right-interaction/` + 6 deep on-demand references), layered local-only profiles (`ADR-0007`: global + per-project under XDG/OS config dirs) with guarded autonomous grow/degrow updates, metadata-only `events.jsonl` + on-demand digest (`ADR-0008`), zero-dependency CI validators (`20/20` tests), synthetic eval suite (`S01`–`S14`: `34` isolated runs across `0.1.0`–`0.3.0`, final `0.3.0` `M2` = `23/24` `Pass`, `0` Hard-Fails), and `pnpm dlx skills` verified on Antigravity. Next milestone: **`0.4.0` Project Context Preview**.
+> **Status:** **`0.4.0` Project Context Preview** — Core skill (`skills/right-interaction/` + 7 deep on-demand references), layered local-only profiles (`ADR-0007`), metadata-only `events.jsonl` + on-demand digest (`ADR-0008`), optional `.right-interaction/project-context.md` contract & guide, zero-dependency CI validators (`24/24` tests), synthetic eval suite (`S01`–`S17`: `44` isolated runs across `0.1.0`–`0.4.0`, final `0.4.0` `M2` = `20/20` `Pass`, `0` Hard-Fails), and `pnpm dlx skills` verified on Antigravity. Next milestone: **`0.5.0` Initial Engineering Domain Library**.
 
 ---
 
@@ -25,14 +25,14 @@ AI coding agents can build complex software quickly, but they rarely challenge w
 
 ---
 
-## Quick Install (`0.3.0` Optional Profile Preview)
+## Quick Install (`0.4.0` Project Context Preview)
 
 ```bash
 # Recommended (verified with skills@1.12.2)
 pnpm dlx skills add Sarthak2233/RIAI --skill right-interaction
 
-# Or pin to the exact v0.3.0 release
-pnpm dlx skills add Sarthak2233/RIAI@v0.3.0 --skill right-interaction
+# Or pin to the exact v0.4.0 release
+pnpm dlx skills add Sarthak2233/RIAI@v0.4.0 --skill right-interaction
 ```
 
 - **Using `npx`?** `npx skills add Sarthak2233/RIAI --skill right-interaction` works unless `npm 11` hits `EBADDEVENGINES` (upstream `skills` pins `pnpm`; see [compatibility.md](docs/compatibility.md)).
@@ -48,9 +48,9 @@ RIAI works out of the box with zero runtime or config files. When adding it to a
 - **Installed unpinned (`main`):** run `pnpm dlx skills check right-interaction`, then `pnpm dlx skills update right-interaction`. *(Note: `skills check` exits with code `1` when an update is available and prints `npx skills update` — use `pnpm dlx` on `npm 11`.)*
 - **Installed pinned to a tag (e.g., `@v0.1.0`):** `skills check` only checks whether that tag moved, so upgrade explicitly by re-running `add` with the new tag:
   ```bash
-  pnpm dlx skills add Sarthak2233/RIAI@v0.3.0 --skill right-interaction
+  pnpm dlx skills add Sarthak2233/RIAI@v0.4.0 --skill right-interaction
   ```
-- **Start a fresh agent chat** after installing or upgrading so the agent loads the new `SKILL.md` (`version: "0.3.0"`).
+- **Start a fresh agent chat** after installing or upgrading so the agent loads the new `SKILL.md` (`version: "0.4.0"`).
 
 ### 2. Optional repo pointer (`AGENTS.md` / `CLAUDE.md`)
 Add a brief note in your project's agent instructions file so agents discover the skill consistently:
@@ -61,8 +61,9 @@ Add a brief note in your project's agent instructions file so agents discover th
 - Keep `low`-risk edits light and direct; never commit personal profile or event-log files.
 ```
 
-### 3. Optional local profile (`0.3.0`, opt-in only)
-If you want per-topic progress remembered across chats (without committing personal state to Git):
+### 3. Optional project context & local profile (`0.3.0`–`0.4.0`)
+- **Team-shareable project context (`0.4.0`, optional):** copy [templates/project-context-template.md](templates/project-context-template.md) to `.right-interaction/project-context.md` (or ask your agent to draft it) — see [docs/project-context-guide.md](docs/project-context-guide.md) and validate offline with `node scripts/validate-project-context.mjs --file .right-interaction/project-context.md`. Live code always beats stale docs; never store secrets, PII, or personal proficiency in it.
+- **Personal local profile (`0.3.0`, opt-in only):** If you want per-topic progress remembered across chats (without committing personal state to Git):
 - **Default OS paths (outside the repo):**
   - **Linux / XDG** *(Fedora, Ubuntu, Debian, Arch, NixOS, WSL, etc.)*: `$XDG_CONFIG_HOME/right-interaction/` *(defaults to `~/.config/right-interaction/`)*
   - **macOS:** `~/Library/Application Support/right-interaction/`
@@ -83,16 +84,16 @@ Paste this into your AI coding agent inside the target repository:
 ```text
 Install and configure the Right Interaction with AI (`right-interaction`) skill in this repository safely:
 
-1. Install or upgrade to `v0.3.0`:
-   - Run `pnpm dlx skills add Sarthak2233/RIAI@v0.3.0 --skill right-interaction` (or tell me first if `pnpm` is unavailable so I can approve copying `skills/right-interaction/` manually).
+1. Install or upgrade to `v0.4.0`:
+   - Run `pnpm dlx skills add Sarthak2233/RIAI@v0.4.0 --skill right-interaction` (or tell me first if `pnpm` is unavailable so I can approve copying `skills/right-interaction/` manually).
    - Do NOT pass `--bypass-audit` without asking me first; if a security audit prompt appears (e.g., cached Snyk finding on skills.sh), pause and show it to me.
-   - Verify `.agents/skills/right-interaction/SKILL.md` (`version: "0.3.0"`) and all 6 files under `references/` exist (and check whether another agent folder in this repo, like `.claude/`, needs the same skill linked/updated).
+   - Verify `.agents/skills/right-interaction/SKILL.md` (`version: "0.4.0"`) and all 7 files under `references/` exist (and check whether another agent folder in this repo, like `.claude/`, needs the same skill linked/updated).
 2. Add the two `.gitignore` lines below (create `.gitignore` only if missing; never overwrite existing rules):
    .right-interaction/profile.local.json
    .right-interaction/events.local.jsonl
 3. Propose (do not silently overwrite) adding a short 2-bullet RIAI pointer to this repo's `AGENTS.md` / `CLAUDE.md` if one exists, and ask me before editing it.
 4. Do NOT create any personal profile or write anything outside this repo until I explicitly opt in. Once you finish, ask me whether I want to opt in to local profile tracking under my OS config dir (Linux XDG — Fedora/Ubuntu/Debian/Arch/NixOS/WSL: `$XDG_CONFIG_HOME/right-interaction/`, macOS: `~/Library/Application Support/right-interaction/`, Windows: `%APPDATA%\right-interaction\`), or the gitignored `.right-interaction/*.local.*` fallback if your sandbox blocks home-dir access. Never store secrets, PII, or raw transcripts.
-5. Report honestly what you installed, edited, verified, and skipped, and remind me to start a fresh chat so `v0.3.0` loads.
+5. Report honestly what you installed, edited, verified, and skipped, and remind me to start a fresh chat so `v0.4.0` loads.
 ```
 
 ---
@@ -144,7 +145,8 @@ Install and configure the Right Interaction with AI (`right-interaction`) skill 
 - [Skill Template](templates/skill-template/SKILL.md) — copy-ready starter (`references/` rules in [README](templates/skill-template/references/README.md))
 - [Risk & Trust Model](docs/risk-and-trust-model.md) — threat matrix, sensitive-domain policy & non-claims
 - [Compatibility Policy & Matrix](docs/compatibility.md) — evidence-only agent capability tracking
-- [Evaluation Framework](evals/README.md) — 4 rubrics, 4 baseline modes & 14 scenario specs (`S01`–`S14`)
+- [Evaluation Framework](evals/README.md) — 4 rubrics, 4 baseline modes & 17 scenario specs (`S01`–`S17`)
+- [Project Context Guide](docs/project-context-guide.md) & [Template](templates/project-context-template.md) — optional `.right-interaction/project-context.md` contract (`0.4.0`)
 
 ### Tier 5 — Pre-Implementation Specs (`0.0.3`)
 - [Specs Index & Traceability Matrix](docs/specs/README.md)
@@ -156,17 +158,17 @@ Install and configure the Right Interaction with AI (`right-interaction`) skill 
 
 ---
 
-### Core Skill & Validation (`0.3.0` Optional Profile Preview)
-- [Core Skill (`right-interaction`)](skills/right-interaction/SKILL.md) — text-only entry point + 6 deep on-demand references ([systems impact & invariants](skills/right-interaction/references/systems-impact-and-invariants.md), [interaction protocol](skills/right-interaction/references/interaction-protocol.md), [adaptive communication](skills/right-interaction/references/adaptive-communication.md), [profile persistence & digest](skills/right-interaction/references/profile-persistence.md), [risk calibration](skills/right-interaction/references/risk-calibration.md), [post-workstream review](skills/right-interaction/references/post-workstream-review.md))
-- Starter profile/event examples: `examples/profiles/` (`starter-global.json`, `mixed-global.json`, `sample-project.json`, `sample-events.jsonl`)
-- Static validators (`Node.js >= 20 LTS`, zero deps): `scripts/validate-skills.mjs`, `scripts/validate-profile.mjs`, `scripts/check-links.mjs`, `tests/validators/`, `.github/workflows/validate.yml`
-- Evaluation reports: [evals/reports/v0.3.0-profile-preview.md](evals/reports/v0.3.0-profile-preview.md) (`0.3.0`) · [evals/reports/v0.2.0-adaptive-alpha.md](evals/reports/v0.2.0-adaptive-alpha.md) (`0.2.0`) · [evals/reports/v0.1.0-alpha.md](evals/reports/v0.1.0-alpha.md) (`0.1.0`)
+### Core Skill & Validation (`0.4.0` Project Context Preview)
+- [Core Skill (`right-interaction`)](skills/right-interaction/SKILL.md) — text-only entry point + 7 deep on-demand references ([systems impact & invariants](skills/right-interaction/references/systems-impact-and-invariants.md), [interaction protocol](skills/right-interaction/references/interaction-protocol.md), [adaptive communication](skills/right-interaction/references/adaptive-communication.md), [profile persistence & digest](skills/right-interaction/references/profile-persistence.md), [project context & contracts](skills/right-interaction/references/project-context.md), [risk calibration](skills/right-interaction/references/risk-calibration.md), [post-workstream review](skills/right-interaction/references/post-workstream-review.md))
+- Examples: `examples/profiles/` (starter/mixed global, project, sample events) · `examples/project-context/sample-project-context.md`
+- Static validators (`Node.js >= 20 LTS`, zero deps): `scripts/validate-skills.mjs`, `scripts/validate-profile.mjs`, `scripts/validate-project-context.mjs`, `scripts/check-links.mjs`, `tests/validators/`, `.github/workflows/validate.yml`
+- Evaluation reports: [evals/reports/v0.4.0-project-context-preview.md](evals/reports/v0.4.0-project-context-preview.md) (`0.4.0`) · [evals/reports/v0.3.0-profile-preview.md](evals/reports/v0.3.0-profile-preview.md) (`0.3.0`) · [evals/reports/v0.2.0-adaptive-alpha.md](evals/reports/v0.2.0-adaptive-alpha.md) (`0.2.0`) · [evals/reports/v0.1.0-alpha.md](evals/reports/v0.1.0-alpha.md) (`0.1.0`)
 
 ---
 
 ## Limitations (Current Phase)
 
-- `skills/right-interaction/` is currently `experimental` (`0.3.0` Optional Profile Preview; local profile R/W is **opt-in** with automatic stateless fallback, and progress digests are **on-demand only** — zero background scheduler in v1.0) and verified on **Antigravity** (read-only isolated subagents) only; Claude Code, Cursor, Codex, and OpenCode remain `Not yet tested` in [compatibility.md](docs/compatibility.md).
+- `skills/right-interaction/` is currently `experimental` (`0.4.0` Project Context Preview; local profile R/W and `.right-interaction/project-context.md` are **optional/opt-in** with automatic stateless/live-inspection fallback, and progress digests are **on-demand only** — zero background scheduler in v1.0) and verified on **Antigravity** (read-only isolated subagents) only; Claude Code, Cursor, Codex, and OpenCode remain `Not yet tested` in [compatibility.md](docs/compatibility.md).
 - `npx skills` hits `EBADDEVENGINES` on `npm 11.20.0` (upstream `skills` package requirement); use `pnpm dlx skills` or manual copy.
 - RIAI guidance does not replace formal security audits, legal/compliance reviews, or specialist sign-off on high-impact systems (auth, payments, PII, production infrastructure).
 

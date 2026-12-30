@@ -22,13 +22,13 @@ Every tested entry records observed behavior across 7 dimensions:
 
 ---
 
-## 2. Compatibility Matrix (`0.3.0` Optional Profile Preview)
+## 2. Compatibility Matrix (`0.4.0` Project Context Preview)
 
 Only **Antigravity** (via isolated subagent runs + `skills@1.12.2` packaging test) has been verified so far. All other agents remain honestly marked **`Not yet tested`**.
 
 | Agent | Tested Environment | Discovery | `references/` On-Demand | Local Profile R/W | Persistence | Invocation | Last Verified | Status |
 |---|---|---|---|---|---|---|---|---|
-| **Antigravity** | Linux · `0.3.0` (`532dacc` + Stage B) · `skills@1.12.2` *(read-only subagents)* | `.agents/skills/right-interaction/` *(copied cleanly by `pnpm dlx skills`)* | **Verified** (`0` refs on `S01`; `1` on `S14`; `3` on `S12`; `4` on `S08`/`S11`/`S13` — `0.3.0` self-reported; prior `0.1.0`/`0.2.0` runs covered `S02`–`S10`) | Read/schema-patch logic verified read-only *(live disk R/W on XDG/macOS/Windows not yet tested)* | Not yet tested *(stateless fallback & corrupt-JSON safety verified read-only)* | Explicit read verified; auto-match untested | `2026-12-29` | **Tested (`0.3.0` Preview)** |
+| **Antigravity** | Linux · `0.4.0` (`4fcd9ee` + Phase 10) · `skills@1.12.2` *(read-only subagents)* | `.agents/skills/right-interaction/` *(copied cleanly by `pnpm dlx skills`)* | **Verified** (`0` refs on `S01`; `1` on `S15`; `3` on `S11`/`S17`; `4` on `S16` — `0.4.0` self-reported; prior `0.1.0`–`0.3.0` runs covered `S02`–`S14`) | Read/schema-patch logic verified read-only *(live disk R/W on XDG/macOS/Windows not yet tested)* | Not yet tested *(stateless/live-code fallback, stale-doc & injection guards verified read-only)* | Explicit read verified; auto-match untested | `2026-12-30` | **Tested (`0.4.0` Preview)** |
 | **Claude Code** | — | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Not yet tested | — | Planned |
 | **Cursor** | — | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Not yet tested | — | Planned |
 | **Codex** | — | Not yet tested | Not yet tested | Not yet tested | Not yet tested | Not yet tested | — | Planned |

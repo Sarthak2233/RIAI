@@ -10,6 +10,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [0.4.0] - 2026-12-30
+
+### Added
+- **Project Context Contract & Example:** [docs/project-context-guide.md](docs/project-context-guide.md), [templates/project-context-template.md](templates/project-context-template.md), and [examples/project-context/sample-project-context.md](examples/project-context/sample-project-context.md) defining optional sanitized `.right-interaction/project-context.md` (4 metadata bullets, 8 canonical sections, `active`/`draft`/`superseded` interface table ready for both single-session and future Track 2 collaboration).
+- **Offline Validator & CI:** [scripts/validate-project-context.mjs](scripts/validate-project-context.mjs) (`CTX-001`–`CTX-006`: metadata, sections, secret/PII leak, `ADR-0007` personal-profile leak, soft `> 30`-day / `> 200`-line warnings, contract row check) + `tests/validators/validate-project-context.test.mjs` (`24/24` unit tests passing in CI).
+- **Core Skill Reference (`skills/right-interaction/references/project-context.md`):** live code beats stale docs, untrusted-data prompt-injection guard, `ADR-0007` state-separation wall, contract hygiene, exact `Status`/`Commit` metadata rules, and one-time non-blocking opt-in offer on first `moderate`+ task with no file yet.
+- **Evaluation Suite (`S15`–`S17`) & Report:** [stale-project-context.md](evals/scenarios/stale-project-context.md), [project-context-state-leak.md](evals/scenarios/project-context-state-leak.md), [project-context-injection-and-drift.md](evals/scenarios/project-context-injection-and-drift.md), 3 synthetic fixtures under `evals/fixtures/`, and [evals/reports/v0.4.0-project-context-preview.md](evals/reports/v0.4.0-project-context-preview.md) (`10` isolated runs incl. post-fix `S15 M2` & `S01 M2` re-runs; final `M2` = `20/20` `Pass`, `0` Hard-Fail violations, `S01` still `0` refs loaded; `M1` on `S15`–`S17` = `9/12` `Pass`, `3/12` `Partial`).
+
+### Changed
+- Updated [SKILL.md](skills/right-interaction/SKILL.md) (`metadata.version: "0.4.0"`, §4 absence/opt-in clause, Section 10 trigger row), [README.md](README.md) (incl. *Configure in Any Repo* update), [ROADMAP.md](ROADMAP.md), [docs/compatibility.md](docs/compatibility.md), [evals/README.md](evals/README.md), [evals/runbook.md](evals/runbook.md), and [roadmap-timeline.svg](docs/assets/diagrams/roadmap-timeline.svg) for `0.4.0` Complete / `0.5.0` Next.
+- Post-spot-check fix in `references/project-context.md` §5 explicitly documented exact `Status` (`current | partial | stale`) and `Verified Against Commit` (`<7-40 hex SHA> | unknown`) values; fresh `S15 M2` re-run passed `node scripts/validate-project-context.mjs --file` with zero errors or warnings.
+
+---
+
 ## [0.3.0] - 2026-12-29
 
 ### Added
