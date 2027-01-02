@@ -34,7 +34,7 @@
 | Decision | Locked Default | Reference |
 |---|---|---|
 | Product form | Open-source framework distributed as portable Agent Skills | [ADR-0001](docs/decisions/0001-agent-skills-first.md) |
-| Initial installer | Existing `skills` CLI (`npx skills add Sarthak2233/RIAI --skill right-interaction`) | [ADR-0001](docs/decisions/0001-agent-skills-first.md) |
+| Initial installer | Existing `skills` CLI (`pnpm dlx skills add Sarthak2233/RIAI@v0.5.0 --skill right-interaction`) | [ADR-0001](docs/decisions/0001-agent-skills-first.md) |
 | Core entry point | One `right-interaction` skill (text-only in v1.0) | [architecture.md](docs/architecture.md) |
 | Domain knowledge | Optional, independent, context-triggered skills | [architecture.md](docs/architecture.md) |
 | Runtime / cloud | None required in v1.0 | [ADR-0002](docs/decisions/0002-no-runtime-in-v1.md) |

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="300" viewBox="0 0 1040 300" role="img" aria-labelledby="s2i-title s2i-desc">
   <title id="s2i-title">Spec-to-Implementation Traceability Chain</title>
-  <desc id="s2i-desc">Four-stage horizontal chain tracing Governance (0.0.1–0.0.2) into Pre-Implementation Specs (0.0.3: PRD, TRD, FRs, and JSON Schema), into Core Skill Alpha Build (0.1.0: right-interaction, validators, CI), and finally into Evidence (eval runs and compatibility matrix).</desc>
+  <desc id="s2i-desc">Four-stage horizontal chain tracing Governance (0.0.1–0.0.2) into Pre-Implementation Specs (0.0.3: PRD, TRD, FRs, and JSON Schema), into Build (0.1.0–0.5.0: core skill, 4 Wave 1 domain skills, validators, CI — complete), and finally into Verified Evidence (S01–S17 across 53 isolated runs, 0 hard-fails, tag v0.5.0).</desc>
   <defs>
     <style>
       .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -41,27 +41,28 @@
   <line x1="510" y1="165" x2="532" y2="165" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr-s2i)"/>
 
   <!-- Stage 3: Build -->
-  <rect x="536" y="98" width="214" height="134" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
-  <rect x="552" y="98" width="182" height="4" rx="2" fill="#B45309"/>
-  <text x="554" y="126" class="mono" font-size="10.5" font-weight="700" fill="#B45309">0.1.0 · BUILD</text>
-  <text x="554" y="150" class="sans" font-size="15.5" font-weight="700" fill="#0F172A">Core Skill &amp; CI</text>
-  <text x="554" y="172" class="sans" font-size="11.5" fill="#475569">right-interaction + 4 refs,</text>
-  <text x="554" y="188" class="sans" font-size="11.5" fill="#475569">validators &amp; GH Actions</text>
-  <rect x="554" y="200" width="64" height="20" rx="5" fill="#FEF3C7"/>
-  <text x="586" y="214" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#92400E">NEXT</text>
+  <rect x="536" y="98" width="214" height="134" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.25"/>
+  <rect x="552" y="98" width="182" height="4" rx="2" fill="#0F766E"/>
+  <text x="554" y="126" class="mono" font-size="10.5" font-weight="700" fill="#0F766E">0.1.0–0.5.0 · BUILD</text>
+  <text x="554" y="150" class="sans" font-size="15.5" font-weight="700" fill="#0F172A">5 Skills &amp; CI</text>
+  <text x="554" y="172" class="sans" font-size="11.5" fill="#334155">Core + 4 Wave 1 domains,</text>
+  <text x="554" y="188" class="sans" font-size="11.5" fill="#334155">validators &amp; GH Actions</text>
+  <rect x="554" y="200" width="84" height="20" rx="5" fill="#CCFBF1"/>
+  <text x="596" y="214" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#0F766E">COMPLETE</text>
 
   <line x1="754" y1="165" x2="776" y2="165" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr-s2i)"/>
 
   <!-- Stage 4: Evidence -->
-  <rect x="780" y="98" width="212" height="134" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.25" stroke-dasharray="5 3"/>
-  <text x="798" y="126" class="mono" font-size="10.5" font-weight="700" fill="#64748B">EXIT GATE</text>
+  <rect x="780" y="98" width="212" height="134" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.25"/>
+  <rect x="796" y="98" width="180" height="4" rx="2" fill="#0F766E"/>
+  <text x="798" y="126" class="mono" font-size="10.5" font-weight="700" fill="#0F766E">VERIFIED · v0.5.0</text>
   <text x="798" y="150" class="sans" font-size="15.5" font-weight="700" fill="#0F172A">Real Evidence</text>
-  <text x="798" y="172" class="sans" font-size="11.5" fill="#64748B">S01–S07 pass (0 hard-fail)</text>
-  <text x="798" y="188" class="sans" font-size="11.5" fill="#64748B">+ 1 tested agent row</text>
-  <rect x="798" y="200" width="96" height="20" rx="5" fill="#F1F5F9"/>
-  <text x="846" y="214" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#475569">TAG v0.1.0</text>
+  <text x="798" y="172" class="sans" font-size="11.5" fill="#334155">S01–S17 (53 runs, 0 HF)</text>
+  <text x="798" y="188" class="sans" font-size="11.5" fill="#334155">+ Antigravity verified</text>
+  <rect x="798" y="200" width="96" height="20" rx="5" fill="#CCFBF1"/>
+  <text x="846" y="214" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#0F766E">TAG v0.5.0</text>
 
   <!-- Footer -->
   <rect x="48" y="250" width="944" height="30" rx="8" fill="#0F172A"/>
-  <text x="520" y="269" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#F8FAFC" letter-spacing="0.6">EVERY 0.1.0 FILE TRACES TO AN FR   ·   EVERY FR TRACES TO AN ADR &amp; EVAL SCENARIO</text>
+  <text x="520" y="269" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#F8FAFC" letter-spacing="0.6">SHIPPED ARTIFACTS TRACE TO FRs / ADRs   ·   VERIFIED THROUGH v0.5.0 (53 ISOLATED RUNS)</text>
 </svg>
