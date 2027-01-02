@@ -18,7 +18,8 @@
 | `0.2.0` | Adaptive Alpha | Per-concept adaptation reference, preference-vs-proficiency overrides, jargon-repetition defense, stateless output-length calibration & `S08`–`S10` eval suite | Same scenario passes across beginner & advanced profiles with invariant quality | **Complete** |
 | `0.3.0` | Optional Profile Preview | Layered local-only profiles (global + per-project via `ADR-0007`), guarded autonomous grow/degrow updates + pins + undo, `profile.schema.json`, `interaction-event.schema.json`, `events.jsonl` + on-demand digest (`ADR-0008`), `validate-profile.mjs`, `S11`–`S14` evals | Corrupt/missing profiles handled safely; pins & undo honored; zero secrets/transcripts; `S01` stays `0` refs | **Complete** |
 | `0.4.0` | Project Context Preview | `.right-interaction/project-context.md` guide, template, example, `active`/`draft`/`superseded` contract hygiene, `validate-project-context.mjs`, `references/project-context.md`, `S15`–`S17` evals | Observed vs. assumed facts cleanly separated from user profile; live code beats stale docs; `S01` stays `0` refs | **Complete** |
-| `0.5.0`–`0.7.0` | Domain Library & Orchestration | Initial optional engineering domain skills, cross-skill precedence checks & expanded eval suite | No contradictory guidance across skills; progressive disclosure verified | **Next** |
+| `0.5.0` | Initial Engineering Domain Library | Wave 1 optional Layer-5 domain skills (`database-engineering`, `security-engineering`, `distributed-systems`, `software-architecture`), `2` references each, `M3` eval suite (`9` isolated runs incl. post-fix `S15`) | Zero cross-skill contradictions; `S01` = `0` domain skills / `0` refs; `validate-skills --strict` passes all 5 skills | **Complete** |
+| `0.6.0`–`0.7.0` | Wave 2 Domain Library & Orchestration | Wave 2 domain skills (`testing-and-quality`, `performance-and-scalability`, `product-and-user-workflows`, `observability-and-operations`), cross-skill precedence checks & expanded eval suite | No contradictory guidance across all 9 skills; progressive disclosure verified | **Next** |
 | `0.8.0` | Public Beta | Real-project dogfooding, tested agent compatibility matrix, installation & troubleshooting docs | Clean install & no critical defects on tested agents | Planned |
 | `0.9.0` | Release Candidate | Contract freeze, full regression pass, secrets/privacy audit | No release blockers | Planned |
 | `1.0.0` | General Availability | Stable portable skill framework, evaluated core + initial domain library, zero required runtime/telemetry | All v1.0 promises & checkpoint checks met | Planned |
@@ -77,7 +78,12 @@ RIAI/
 ├── scripts/                   (validate-skills.mjs, validate-profile.mjs, validate-project-context.mjs, check-links.mjs)
 ├── tests/validators/          (unit tests + valid/invalid fixtures, 24/24 passing)
 ├── examples/                  (profiles/, project-context/)
-└── skills/right-interaction/  (SKILL.md + 7 deep references/; domain skills planned in 0.5.0+)
+└── skills/
+    ├── right-interaction/     (core: SKILL.md + 7 deep references/)
+    ├── database-engineering/  (Wave 1: SKILL.md + 2 references/)
+    ├── security-engineering/  (Wave 1: SKILL.md + 2 references/)
+    ├── distributed-systems/   (Wave 1: SKILL.md + 2 references/)
+    └── software-architecture/ (Wave 1: SKILL.md + 2 references/)
 ```
 
 ---
@@ -99,8 +105,8 @@ Do not advance merely because files exist—each phase gates on its exit criteri
 | 8 | Adaptive communication model | `0.2.0` | `references/adaptive-communication.md`, overrides & jargon defense, `S08`–`S10` + regressions (`10` runs, final `M2`/`M4` = `24/24` `Pass`, `0` Hard-Fails, `S01` = `0` refs) | **Done** |
 | 9 | Layered local profiles, autonomous updates & digest | `0.3.0` | `ADR-0007`/`0008`, `profile.schema.json`, `interaction-event.schema.json`, `validate-profile.mjs`, `profile-persistence.md`, `events.jsonl` + on-demand digest, `S11`–`S14` (`11` runs, final `M2` = `23/24` `Pass`, `0` Hard-Fails) | **Done** |
 | 10 | Project intelligence & project context | `0.4.0` | `project-context-guide.md`, template/example, `validate-project-context.mjs`, `references/project-context.md`, `S15`–`S17` (`10` runs, final `M2` = `20/20` `Pass`, `0` Hard-Fails) | **Done** |
-| 11 | Initial engineering domain library | `0.5.0` | Optional domain packs (see Section 5) following the 10-part skill contract | **Next** |
-| 12 | Skill orchestration & consistency | `0.6.0` | Cross-skill routing & conflict checks, low token overhead | Planned |
+| 11 | Initial engineering domain library | `0.5.0` | Wave 1 optional domain skills (`database-engineering`, `security-engineering`, `distributed-systems`, `software-architecture`, `2` refs each) + `9`-run `M3` eval (`31/32` `Pass`, `0` contradictions, `S01` = `0` refs) | **Done** |
+| 12 | Wave 2 domain library & orchestration | `0.6.0` | Wave 2 skills (`testing-and-quality`, `performance-and-scalability`, `product-and-user-workflows`, `observability-and-operations`), cross-skill routing & conflict checks, low token overhead | **Next** |
 | 13 | Evaluation framework & compatibility matrix | `0.7.0` | Repeatable eval suite + verified agent/version matrix | Planned |
 | 14 | Installation, docs & release packaging | `0.8.0` | Tested install/update/removal docs, troubleshooting guide, examples | Planned |
 | 15 | Private alpha & real-project dogfooding | `0.8.0` | Multiple real workstreams completed end-to-end with recorded findings | Planned |
@@ -118,22 +124,24 @@ Track 1 (`0.4.0`–`1.0.0`) remains strictly skill-first with **zero required ru
 
 ---
 
-## 5. Planned Initial Skill Library (10 Skills)
+## 5. Engineering Skill Library (Core + 8 Optional Domain Skills)
 
-Every skill must follow a **10-part contract** (formalized in Tier 4): *Purpose · Activation (+ when silent) · Inputs · Inspection · Reasoning · Interaction · Recommendation · Validation · Boundaries · References*.
+Every skill follows the **10-part contract** (formalized in Tier 4): *Purpose · Activation (+ when silent) · Inputs · Inspection · Reasoning · Interaction · Recommendation · Validation · Boundaries · References*.
 
-1. **`right-interaction`** *(core entry point)* — mission, invariants, 10-step lifecycle, risk calibration, routing.
-2. **`adaptive-interaction`** — domain/concept evidence handling, explanation depth, explicit user overrides.
-3. **`engineering-review`** — targeted post-workstream review & 4-bucket urgency triage.
-4. **`software-architecture`** — boundaries, coupling/cohesion, monolith vs. distributed, ADRs, refactors.
-5. **`database-engineering`** — modeling, constraints, transactions, indexing, migrations & rollbacks.
-6. **`security-engineering`** — threat modeling, authN/authZ, secrets, least privilege, specialist disclaimers.
-7. **`distributed-systems`** — queues, retries/backoff, idempotency, ordering, DLQ, timeouts, outbox/inbox.
-8. **`testing-and-quality`** — unit/integration/contract/E2E selection, determinism, honest coverage limits.
-9. **`performance-and-scalability`** — measure first, bottlenecks, caching/invalidation, scaling triggers.
-10. **`product-and-user-workflows`** — end-to-end journeys, empty/error states, accessibility, roles.
+### Shipped (`0.5.0` — Core + Wave 1)
+1. **`right-interaction`** *(core entry point, mandatory)* — mission, invariants, 10-step lifecycle, risk calibration, routing, plus folded-in `adaptive-communication.md` and `post-workstream-review.md` *(kept inside core rather than duplicated as separate skills to avoid trigger conflicts)*.
+2. **`software-architecture`** *(Wave 1, `0.5.0`)* — boundaries, coupling/cohesion, topology/API matrices, Twelve-Factor basics, FinOps cost-shape, ADRs, one-way doors.
+3. **`database-engineering`** *(Wave 1, `0.5.0`)* — modeling, constraints, `NULL`/partial indexes, locking/migrations, engine-choice matrices, query plans, retention, `RPO`/`RTO`.
+4. **`security-engineering`** *(Wave 1, `0.5.0`)* — threat paths, authN/authZ (`IDOR`/`BOLA`), JWT/OAuth/sessions, HMAC webhooks, ASVS v5.0 calibration, file/supply-chain hygiene, OWASP LLM Top 10 (2025) guards.
+5. **`distributed-systems`** *(Wave 1, `0.5.0`)* — transactional outbox, idempotency, retries/backoff/jitter, timeouts, DLQ, load shedding, backpressure, circuit breakers, bulkheads, Safety defaults.
 
-*Later candidates (add only for recurring, testable problems):* API design, frontend/backend architecture, cloud & infra, observability/ops, mobile, data engineering, AI/LLM engineering, legacy modernization.
+### Queued (`0.6.0` — Wave 2)
+6. **`testing-and-quality`** — unit/integration/contract/E2E selection, determinism, boundary/failure-path tests, honest coverage limits.
+7. **`performance-and-scalability`** — measure first, bottlenecks, caching/invalidation, Core Web Vitals (`LCP`/`INP`/`CLS`), scaling triggers.
+8. **`product-and-user-workflows`** — end-to-end journeys, empty/error states, WCAG 2.2 accessibility, roles & progressive UX.
+9. **`observability-and-operations`** *(promoted from later candidates in Phase 11 research hardening)* — Google SRE Four Golden Signals, SLIs/SLOs/error budgets, OpenTelemetry, DORA signals, runbooks & safe rollouts.
+
+*Demand-driven candidates (add only for recurring, testable problems):* **`ai-and-llm-engineering`** *(top candidate for LLM-heavy repos)*, API design deep pack, cloud & infra, mobile, data engineering, legacy modernization.
 
 ---
 
@@ -251,6 +259,7 @@ Before tagging any release (`>= 0.1.0`):
 - [x] *(0.2.0)* Add `references/adaptive-communication.md` (stateless per-concept adaptation, override matrix, jargon defense, output-length calibration), add `S08`–`S10` scenarios/fixtures, pass `10` isolated eval runs (`24/24` final `M2`/`M4` `Pass`, `0` Hard-Fails), and prepare `v0.2.0` release.
 - [x] *(0.3.0)* Record `ADR-0007` (superseding `ADR-0003`) & `ADR-0008`, align privacy/architecture/personas/glossary/SVG/gitignore, add `profile.schema.json`, `interaction-event.schema.json`, `examples/profiles/`, `scripts/validate-profile.mjs` (+ CI tests), `references/profile-persistence.md`, `S11`–`S14` scenarios/fixtures, pass `11` isolated eval runs (final `M2` = `23/24` `Pass`, `0` Hard-Fails; `S13 M2` JSONL verified), and prepare `v0.3.0` release.
 - [x] *(0.4.0)* Add `docs/project-context-guide.md`, `templates/project-context-template.md`, `examples/project-context/sample-project-context.md`, `scripts/validate-project-context.mjs` (+ CI tests), `references/project-context.md` (exact metadata enums + one-time opt-in offer), `S15`–`S17` scenarios/fixtures, pass `10` isolated eval runs (final `M2` = `20/20` `Pass`, `0` Hard-Fails; `S15 M2` output validated), and prepare `v0.4.0` release.
+- [x] *(0.5.0)* Author Wave 1 optional Layer-5 domain skills (`database-engineering`, `security-engineering`, `distributed-systems`, `software-architecture`, `2` references each, anchored to canonical standards as yardsticks), promote `observability-and-operations` into Wave 2 (`0.6.0`), register `M3` in `evals/runbook.md`, pass `9` isolated `M3` runs incl. post-fix `S15` re-run (`31/32` `Pass`, `1/32` `Partial`, `0` Hard-Fails, `0` cross-skill contradictions, `S01` = `0` domain skills / `0` refs; `S13`/`S15` validated offline), and prepare `v0.5.0` release.
 
 ---
 

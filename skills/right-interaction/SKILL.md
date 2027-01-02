@@ -4,7 +4,7 @@ description: Guide AI-assisted software engineering with context-first inspectio
 license: MIT
 metadata:
   author: Sarthak2233
-  version: "0.4.0"
+  version: "0.5.0"
   maturity: experimental
   riai-contract: "1.0"
 ---
@@ -99,3 +99,5 @@ When proposing a material design or decision, use this tight structure:
 | `.right-interaction/project-context.md` exists (`moderate`+ task), stale context check, contract tracking, or create/refresh request | `references/project-context.md` |
 | Local profile opt-in, reading/updating global or per-project profiles, corrupt JSON safety, pins/undo, or on-demand progress digest | `references/profile-persistence.md` |
 | Finishing a `moderate`+ workstream or when the user asks *"what should I check next?"* | `references/post-workstream-review.md` |
+
+**Optional Layer-5 domain skills (`0.5.0`, standalone-safe):** When installed alongside `right-interaction`, load only the matching domain skill(s) for deeper checklists and trade-off matrices: `database-engineering`, `security-engineering`, `distributed-systems`, `software-architecture`. `right-interaction` remains fully functional on its own if none are installed.

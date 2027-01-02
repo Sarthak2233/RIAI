@@ -10,6 +10,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [0.5.0] - 2027-01-02
+
+### Added
+- **Wave 1 Optional Layer-5 Domain Skills (`experimental`, `riai-contract: "1.0"`, zero scripts, no `allowed-tools`, `2` on-demand references each):**
+  - [skills/database-engineering/](skills/database-engineering/SKILL.md) — `migrations-and-locking.md` (`expand → deploy → backfill → validate → contract`, PG `NULL`/partial unique indexes, `CONCURRENTLY` + `indisvalid`, timeouts, safe backfills) and `engine-choice-and-integrity.md` (engine-choice matrix, `RPO`/`RTO`, retention, `EXPLAIN (ANALYZE, BUFFERS)`, pooling/`N+1`).
+  - [skills/security-engineering/](skills/security-engineering/SKILL.md) — `threat-modeling-and-auth.md` (threat paths, authN/authZ `IDOR`/`BOLA`, JWT/OAuth 2.1/sessions, raw-body HMAC webhooks, fail-closed secrets, log redaction) and `owasp-asvs-and-ai-guards.md` (ASVS v5.0 `L1`/`L2`/`L3` calibration, file handling, NIST SSDF supply-chain hygiene, OWASP LLM Top 10 (2025) guards, non-certification rules).
+  - [skills/distributed-systems/](skills/distributed-systems/SKILL.md) — `reliability-and-outbox.md` (transactional outbox, dedicated `pg.Client` tx safety, `at-least-once`, idempotency TTL caveats, lease recovery, DLQ, broker trigger discipline) and `resilience-and-backpressure.md` (bounded timeouts, capped backoff + jitter, single-layer retries, load shedding, backpressure, circuit breakers, bulkheads, `SIGTERM` drain, ISO/IEC 25010 Safety defaults).
+  - [skills/software-architecture/](skills/software-architecture/SKILL.md) — `boundaries-and-contracts.md` (dependency direction, `active`/`draft`/`superseded` lifecycle, strangler refactors, Twelve-Factor basics, ADR & one-way door triggers) and `architecture-tradeoff-matrices.md` (topology & API style matrices, cache-vs-index ladder, scale calibration, FinOps/sustainability cost-shape check).
+- **`M3` (`Core + Domain`) Evaluation Suite & Report:** registered `M3` in [evals/runbook.md](evals/runbook.md) and published [evals/reports/v0.5.0-domain-library.md](evals/reports/v0.5.0-domain-library.md) (`9` clean isolated runs incl. post-fix `S15 M3` re-run; final `31/32` `Pass`, `1/32` `Partial`, `0` Hard-Fail violations, `0` cross-skill contradictions, `S01` = `0` domain skills / `0` refs; `S13 M3` JSONL/profile and `S15 M3` re-run context passed offline validators).
+
+### Changed
+- Updated [skills/right-interaction/SKILL.md](skills/right-interaction/SKILL.md) (`metadata.version: "0.5.0"`, 1-line optional Layer-5 routing note under Section 10) and [skills/right-interaction/references/project-context.md](skills/right-interaction/references/project-context.md) §5 (forbidding inline HTML/Markdown comments on metadata lines after `S15 M3` caught `[CTX-001]`).
+- Updated [README.md](README.md) (multi-skill `pnpm dlx skills` install examples, domain skill links, `v0.5.0` setup prompt), [ROADMAP.md](ROADMAP.md) (`0.5.0` Complete / `0.6.0` Next; promoted `observability-and-operations` into Wave 2; folded `adaptive-interaction`/`engineering-review` rationale; `ai-and-llm-engineering` tracked as demand-driven candidate), [docs/compatibility.md](docs/compatibility.md), and [evals/README.md](evals/README.md).
+
+---
+
 ## [0.4.0] - 2026-12-30
 
 ### Added

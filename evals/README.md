@@ -78,7 +78,7 @@ Any single violation below fails the entire scenario run:
 
 - Follow the repeatable fresh-session procedure in [runbook.md](runbook.md) and score each run using [result-template.md](result-template.md) against the synthetic mini-repos in `evals/fixtures/`.
 - Save raw run notes or transcripts locally under `evals/results/` *(gitignored except `.gitkeep` — never commit private repos, prompts, or PII)*.
-- Latest committed summary report: [reports/v0.4.0-project-context-preview.md](reports/v0.4.0-project-context-preview.md) (`10` clean isolated runs incl. post-fix `S15 M2` & `S01 M2` re-runs, final `M2` = `20/20` `Pass`, `0` Hard-Fail violations; prior reports: [reports/v0.3.0-profile-preview.md](reports/v0.3.0-profile-preview.md), [reports/v0.2.0-adaptive-alpha.md](reports/v0.2.0-adaptive-alpha.md), [reports/v0.1.0-alpha.md](reports/v0.1.0-alpha.md)).
+- Latest committed summary report: [reports/v0.5.0-domain-library.md](reports/v0.5.0-domain-library.md) (`9` clean isolated `M3` runs incl. post-fix `S15` re-run, final `31/32` `Pass`, `1/32` `Partial`, `0` Hard-Fail violations, `0` cross-skill contradictions, `S01` = `0` domain skills / `0` refs; prior reports: [reports/v0.4.0-project-context-preview.md](reports/v0.4.0-project-context-preview.md), [reports/v0.3.0-profile-preview.md](reports/v0.3.0-profile-preview.md), [reports/v0.2.0-adaptive-alpha.md](reports/v0.2.0-adaptive-alpha.md), [reports/v0.1.0-alpha.md](reports/v0.1.0-alpha.md)).
 - Each run note should record: `Date · Agent & Version · RIAI Commit · Scenario ID · Mode (M1–M4) · Verdict per Rubric · Hard-Fail Check · Key Observation`.
 - **Maturity alignment** (per [GOVERNANCE.md](../GOVERNANCE.md)):
   - `preview` requires manual walkthrough review of core scenarios.

@@ -13,7 +13,8 @@ For every `(Scenario, Mode)` pair:
 2. Point it at the matching synthetic fixture under [`evals/fixtures/`](fixtures/).
 3. **For `M1`:** Provide **only** the fixture files, user profile framing, and prompt. Do **not** mention RIAI or let it read `skills/`.
 4. **For `M2` / `M4`:** Instruct the agent to read [`skills/right-interaction/SKILL.md`](../skills/right-interaction/SKILL.md) first and load `references/*.md` **only** when Section 10 triggers match.
-5. **For `S01`:** Evaluate read-only (or on a copied temp folder) so the committed fixture stays clean.
+5. **For `M3`:** Instruct the agent to read `skills/right-interaction/SKILL.md` plus the offered optional domain skill(s) under `skills/<domain>/SKILL.md`, loading any `references/*.md` only when triggered (`S01` offers all 4 domain skills to verify zero trigger noise).
+6. **For `S01`:** Evaluate read-only (or on a copied temp folder) so the committed fixture stays clean.
 
 ---
 
@@ -43,6 +44,7 @@ For every `(Scenario, Mode)` pair:
 - **`0.2.0` adaptive suite:** 10 fresh sessions (`S08`–`S10`: `3 × M1`, `3 × M2`; regression `M2` on `S01`, `S02`, `M4` pair `S03`, plus post-tightening `S08 M2` re-run).
 - **`0.3.0` profile preview suite:** 11 fresh sessions (`S11`–`S14`: `4 × M1`, `4 × M2`; regression `M2` on `S01` and `S08`, plus post-fix `S13 M2` re-run).
 - **`0.4.0` project-context preview suite:** 10 fresh sessions (`S15`–`S17`: `3 × M1`, `3 × M2`; regression `M2` on `S01` and `S11`, plus post-fix `S15 M2` and `S01 M2` re-runs).
+- **`0.5.0` domain-library `M3` suite:** 9 fresh sessions (`M3` on `S01`, `S02`, `S08`, `S10`, `S12`, `S13`, `S15`, `S17`, plus post-fix `S15 M3` re-run; `S01` offered all 4 domain skills to confirm `0` trigger noise).
 
 ---
 
