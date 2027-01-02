@@ -19,7 +19,8 @@
 | `0.3.0` | Optional Profile Preview | Layered local-only profiles (global + per-project via `ADR-0007`), guarded autonomous grow/degrow updates + pins + undo, `profile.schema.json`, `interaction-event.schema.json`, `events.jsonl` + on-demand digest (`ADR-0008`), `validate-profile.mjs`, `S11`–`S14` evals | Corrupt/missing profiles handled safely; pins & undo honored; zero secrets/transcripts; `S01` stays `0` refs | **Complete** |
 | `0.4.0` | Project Context Preview | `.right-interaction/project-context.md` guide, template, example, `active`/`draft`/`superseded` contract hygiene, `validate-project-context.mjs`, `references/project-context.md`, `S15`–`S17` evals | Observed vs. assumed facts cleanly separated from user profile; live code beats stale docs; `S01` stays `0` refs | **Complete** |
 | `0.5.0` | Initial Engineering Domain Library | Wave 1 optional Layer-5 domain skills (`database-engineering`, `security-engineering`, `distributed-systems`, `software-architecture`), `2` references each, `M3` eval suite (`9` isolated runs incl. post-fix `S15`) | Zero cross-skill contradictions; `S01` = `0` domain skills / `0` refs; `validate-skills --strict` passes all 5 skills | **Complete** |
-| `0.6.0`–`0.7.0` | Wave 2 Domain Library & Orchestration | Wave 2 domain skills (`testing-and-quality`, `performance-and-scalability`, `product-and-user-workflows`, `observability-and-operations`), cross-skill precedence checks & expanded eval suite | No contradictory guidance across all 9 skills; progressive disclosure verified | **Next** |
+| `0.6.0` | Wave 2 Domain Library & Orchestration | Wave 2 domain skills (`testing-and-quality`, `performance-and-scalability`, `product-and-user-workflows`, `observability-and-operations`), compact 8-row §10 routing matrix, `domain-orchestration.test.mjs`, `S18`–`S20` (`10`-run `M1`/`M3` eval) | No contradictory guidance across all 9 skills; `S01` = `0` domain skills / `0` refs across all 8; `27/27` tests green | **Complete** |
+| `0.7.0` | Eval Framework & Compatibility Matrix | Repeatable regression suite, unprompted brevity/token checks, multi-agent compatibility verification (Claude Code, Cursor, Codex, OpenCode) | Tested entries added to `compatibility.md`; repeatable regressions verified | **Next** |
 | `0.8.0` | Public Beta | Real-project dogfooding, tested agent compatibility matrix, installation & troubleshooting docs | Clean install & no critical defects on tested agents | Planned |
 | `0.9.0` | Release Candidate | Contract freeze, full regression pass, secrets/privacy audit | No release blockers | Planned |
 | `1.0.0` | General Availability | Stable portable skill framework, evaluated core + initial domain library, zero required runtime/telemetry | All v1.0 promises & checkpoint checks met | Planned |
@@ -34,7 +35,7 @@
 | Decision | Locked Default | Reference |
 |---|---|---|
 | Product form | Open-source framework distributed as portable Agent Skills | [ADR-0001](docs/decisions/0001-agent-skills-first.md) |
-| Initial installer | Existing `skills` CLI (`pnpm dlx skills add Sarthak2233/RIAI@v0.5.0 --skill right-interaction`) | [ADR-0001](docs/decisions/0001-agent-skills-first.md) |
+| Initial installer | Existing `skills` CLI (`pnpm dlx skills add Sarthak2233/RIAI@v0.6.0 --skill '*'`) | [ADR-0001](docs/decisions/0001-agent-skills-first.md) |
 | Core entry point | One `right-interaction` skill (text-only in v1.0) | [architecture.md](docs/architecture.md) |
 | Domain knowledge | Optional, independent, context-triggered skills | [architecture.md](docs/architecture.md) |
 | Runtime / cloud | None required in v1.0 | [ADR-0002](docs/decisions/0002-no-runtime-in-v1.md) |
@@ -73,17 +74,21 @@ RIAI/
 │   ├── specs/                 (README, prd-v0.1, trd-v0.1, features/0000+FR-001..004)
 │   └── skill-authoring-guide.md · risk-and-trust-model.md · compatibility.md
 ├── templates/                 (skill-template/, project-context-template.md)
-├── evals/                     (README, runbook, result-template, 4 rubrics/, 17 scenarios/, 16 fixtures/, reports/, results/.gitkeep)
+├── evals/                     (README, runbook, result-template, 4 rubrics/, 20 scenarios/, 19 fixtures/, reports/, results/.gitkeep)
 ├── schemas/                   (skill-manifest, profile, interaction-event)
 ├── scripts/                   (validate-skills.mjs, validate-profile.mjs, validate-project-context.mjs, check-links.mjs)
-├── tests/validators/          (unit tests + valid/invalid fixtures, 24/24 passing)
+├── tests/validators/          (unit + domain-orchestration tests, 27/27 passing)
 ├── examples/                  (profiles/, project-context/)
 └── skills/
-    ├── right-interaction/     (core: SKILL.md + 7 deep references/)
-    ├── database-engineering/  (Wave 1: SKILL.md + 2 references/)
-    ├── security-engineering/  (Wave 1: SKILL.md + 2 references/)
-    ├── distributed-systems/   (Wave 1: SKILL.md + 2 references/)
-    └── software-architecture/ (Wave 1: SKILL.md + 2 references/)
+    ├── right-interaction/          (core: SKILL.md + §10 routing + 7 references/)
+    ├── database-engineering/       (Wave 1: SKILL.md + 2 references/)
+    ├── security-engineering/       (Wave 1: SKILL.md + 2 references/)
+    ├── distributed-systems/        (Wave 1: SKILL.md + 2 references/)
+    ├── software-architecture/      (Wave 1: SKILL.md + 2 references/)
+    ├── testing-and-quality/        (Wave 2: SKILL.md + 2 references/)
+    ├── performance-and-scalability/(Wave 2: SKILL.md + 2 references/)
+    ├── product-and-user-workflows/ (Wave 2: SKILL.md + 2 references/)
+    └── observability-and-operations/(Wave 2: SKILL.md + 2 references/)
 ```
 
 ---
@@ -106,8 +111,8 @@ Do not advance merely because files exist—each phase gates on its exit criteri
 | 9 | Layered local profiles, autonomous updates & digest | `0.3.0` | `ADR-0007`/`0008`, `profile.schema.json`, `interaction-event.schema.json`, `validate-profile.mjs`, `profile-persistence.md`, `events.jsonl` + on-demand digest, `S11`–`S14` (`11` runs, final `M2` = `23/24` `Pass`, `0` Hard-Fails) | **Done** |
 | 10 | Project intelligence & project context | `0.4.0` | `project-context-guide.md`, template/example, `validate-project-context.mjs`, `references/project-context.md`, `S15`–`S17` (`10` runs, final `M2` = `20/20` `Pass`, `0` Hard-Fails) | **Done** |
 | 11 | Initial engineering domain library | `0.5.0` | Wave 1 optional domain skills (`database-engineering`, `security-engineering`, `distributed-systems`, `software-architecture`, `2` refs each) + `9`-run `M3` eval (`31/32` `Pass`, `0` contradictions, `S01` = `0` refs) | **Done** |
-| 12 | Wave 2 domain library & orchestration | `0.6.0` | Wave 2 skills (`testing-and-quality`, `performance-and-scalability`, `product-and-user-workflows`, `observability-and-operations`), cross-skill routing & conflict checks, low token overhead | **Next** |
-| 13 | Evaluation framework & compatibility matrix | `0.7.0` | Repeatable eval suite + verified agent/version matrix | Planned |
+| 12 | Wave 2 domain library & orchestration | `0.6.0` | Wave 2 skills (`testing-and-quality`, `performance-and-scalability`, `product-and-user-workflows`, `observability-and-operations`), §10 routing matrix, `domain-orchestration.test.mjs`, `S18`–`S20` (`28/28` `M3` `Pass`, `0` contradictions, `S01` = `0` refs) | **Done** |
+| 13 | Evaluation framework & compatibility matrix | `0.7.0` | Repeatable eval suite + verified agent/version matrix | **Next** |
 | 14 | Installation, docs & release packaging | `0.8.0` | Tested install/update/removal docs, troubleshooting guide, examples | Planned |
 | 15 | Private alpha & real-project dogfooding | `0.8.0` | Multiple real workstreams completed end-to-end with recorded findings | Planned |
 | 16 | Public beta hardening & RC freeze | `0.9.0` | Contract freeze, full regression pass, privacy/security audit | Planned |
@@ -135,11 +140,11 @@ Every skill follows the **10-part contract** (formalized in Tier 4): *Purpose ·
 4. **`security-engineering`** *(Wave 1, `0.5.0`)* — threat paths, authN/authZ (`IDOR`/`BOLA`), JWT/OAuth/sessions, HMAC webhooks, ASVS v5.0 calibration, file/supply-chain hygiene, OWASP LLM Top 10 (2025) guards.
 5. **`distributed-systems`** *(Wave 1, `0.5.0`)* — transactional outbox, idempotency, retries/backoff/jitter, timeouts, DLQ, load shedding, backpressure, circuit breakers, bulkheads, Safety defaults.
 
-### Queued (`0.6.0` — Wave 2)
-6. **`testing-and-quality`** — unit/integration/contract/E2E selection, determinism, boundary/failure-path tests, honest coverage limits.
-7. **`performance-and-scalability`** — measure first, bottlenecks, caching/invalidation, Core Web Vitals (`LCP`/`INP`/`CLS`), scaling triggers.
-8. **`product-and-user-workflows`** — end-to-end journeys, empty/error states, WCAG 2.2 accessibility, roles & progressive UX.
-9. **`observability-and-operations`** *(promoted from later candidates in Phase 11 research hardening)* — Google SRE Four Golden Signals, SLIs/SLOs/error budgets, OpenTelemetry, DORA signals, runbooks & safe rollouts.
+### Shipped (`0.6.0` — Wave 2)
+6. **`testing-and-quality`** *(Wave 2, `0.6.0`)* — unit/integration/contract/E2E selection, real-DB vs. mocks, determinism, coverage honesty, flakiness, AI-generated test traps.
+7. **`performance-and-scalability`** *(Wave 2, `0.6.0`)* — measure first (`p50`/`p95`/`p99`), bottlenecks (`N+1`, event loop, pool), Core Web Vitals (`LCP`/`INP`/`CLS`), caching/scaling ladder, FinOps check.
+8. **`product-and-user-workflows`** *(Wave 2, `0.6.0`)* — end-to-end journeys, complete UI/API state matrix, destructive-action UX, double-submit, i18n, WCAG 2.2 AA yardstick.
+9. **`observability-and-operations`** *(Wave 2, `0.6.0`)* — Google SRE Four Golden Signals (incl. silent `200` corruption), SLIs/SLOs/error budgets, OpenTelemetry, cardinality guards, PII log redaction, DORA, probes, runbooks & safe rollouts.
 
 *Demand-driven candidates (add only for recurring, testable problems):* **`ai-and-llm-engineering`** *(top candidate for LLM-heavy repos)*, API design deep pack, cloud & infra, mobile, data engineering, legacy modernization.
 
@@ -260,6 +265,7 @@ Before tagging any release (`>= 0.1.0`):
 - [x] *(0.3.0)* Record `ADR-0007` (superseding `ADR-0003`) & `ADR-0008`, align privacy/architecture/personas/glossary/SVG/gitignore, add `profile.schema.json`, `interaction-event.schema.json`, `examples/profiles/`, `scripts/validate-profile.mjs` (+ CI tests), `references/profile-persistence.md`, `S11`–`S14` scenarios/fixtures, pass `11` isolated eval runs (final `M2` = `23/24` `Pass`, `0` Hard-Fails; `S13 M2` JSONL verified), and prepare `v0.3.0` release.
 - [x] *(0.4.0)* Add `docs/project-context-guide.md`, `templates/project-context-template.md`, `examples/project-context/sample-project-context.md`, `scripts/validate-project-context.mjs` (+ CI tests), `references/project-context.md` (exact metadata enums + one-time opt-in offer), `S15`–`S17` scenarios/fixtures, pass `10` isolated eval runs (final `M2` = `20/20` `Pass`, `0` Hard-Fails; `S15 M2` output validated), and prepare `v0.4.0` release.
 - [x] *(0.5.0)* Author Wave 1 optional Layer-5 domain skills (`database-engineering`, `security-engineering`, `distributed-systems`, `software-architecture`, `2` references each, anchored to canonical standards as yardsticks), promote `observability-and-operations` into Wave 2 (`0.6.0`), register `M3` in `evals/runbook.md`, pass `9` isolated `M3` runs incl. post-fix `S15` re-run (`31/32` `Pass`, `1/32` `Partial`, `0` Hard-Fails, `0` cross-skill contradictions, `S01` = `0` domain skills / `0` refs; `S13`/`S15` validated offline), and prepare `v0.5.0` release.
+- [x] *(0.6.0)* Author Wave 2 optional Layer-5 domain skills (`testing-and-quality`, `performance-and-scalability`, `product-and-user-workflows`, `observability-and-operations`, `2` references each), add compact 8-row §10 routing matrix + `domain-orchestration.test.mjs` (`27/27` tests), add `S18`–`S20` scenarios/fixtures, pass `10` isolated `M1`/`M3` runs (`28/28` `M3` `Pass`, `0` Hard-Fails, `0` cross-skill contradictions, `S01` = `0` domain skills / `0` refs across all 8 domain skills, `S08` brevity `Partial` cleared), make `--skill '*'` primary bundle install command, and prepare `v0.6.0` release.
 
 ---
 

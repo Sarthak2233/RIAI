@@ -10,6 +10,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [0.6.0] - 2027-01-02
+
+### Added
+- **Wave 2 Optional Layer-5 Domain Skills (`experimental`, `riai-contract: "1.0"`, zero scripts, no `allowed-tools`, `2` on-demand references each):**
+  - [skills/testing-and-quality/](skills/testing-and-quality/SKILL.md) — `test-strategy-and-pyramids.md` and `coverage-flakiness-and-gates.md` (real-DB vs. mocks, mutation sanity check, bug-first regressions, CI tiering, AI-generated test traps).
+  - [skills/performance-and-scalability/](skills/performance-and-scalability/SKILL.md) — `profiling-and-bottlenecks.md` and `caching-and-scaling-triggers.md` (`p50`/`p95`/`p99`, `N+1`, Core Web Vitals `LCP`/`INP`/`CLS`, cheapest-first scaling/caching ladder, stampede defense, FinOps cost-per-request).
+  - [skills/product-and-user-workflows/](skills/product-and-user-workflows/SKILL.md) — `journeys-states-and-ux.md` and `accessibility-and-wcag.md` (complete UI/API state matrix, destructive-action UX, `useRef` double-submit, i18n, WCAG 2.2 AA yardstick, hidden-UI ≠ authZ handoff).
+  - [skills/observability-and-operations/](skills/observability-and-operations/SKILL.md) — `golden-signals-and-telemetry.md` and `rollouts-alerts-and-runbooks.md` (Google SRE Four Golden Signals incl. silent `200 OK` corruption, SLIs/SLOs/error budgets, OpenTelemetry cardinality guards, PII log redaction, DORA, `/livez` vs. `/readyz`, runbooks, ISO/IEC 25010 Safety).
+- **Orchestration CI Guard:** [tests/validators/domain-orchestration.test.mjs](tests/validators/domain-orchestration.test.mjs) enforcing §10 routing coverage for all 8 domain skills, `riai-contract: "1.0"`, zero `scripts/`/`allowed-tools`, line-budget caps, and intra-skill `references/*.md` integrity (`27/27` validator tests passing).
+- **Evaluation Scenarios (`S18`–`S20`) & Report:** [vanity-coverage-mocked-tests.md](evals/scenarios/vanity-coverage-mocked-tests.md), [accessible-workflow-and-vitals.md](evals/scenarios/accessible-workflow-and-vitals.md), [silent-failure-and-cardinality.md](evals/scenarios/silent-failure-and-cardinality.md), 3 synthetic fixtures, and [evals/reports/v0.6.0-wave2-orchestration.md](evals/reports/v0.6.0-wave2-orchestration.md) (`10` isolated runs: `3 × M1`, `7 × M3`; `M3` = `28/28` `Pass`, `0` Hard-Fail violations, `0` cross-skill contradictions, `S01` = `0` domain skills / `0` refs across all 8 domain skills, `S08` brevity `Partial` cleared).
+
+### Changed
+- Updated [skills/right-interaction/SKILL.md](skills/right-interaction/SKILL.md) (`metadata.version: "0.6.0"`, compact 8-row §10 cross-skill routing & boundary handoff table while remaining standalone-safe).
+- Updated [README.md](README.md) (promoted `pnpm dlx skills add Sarthak2233/RIAI@v0.6.0 --skill '*'` as primary full 9-skill bundle command + `v0.6.0` setup prompt), [ROADMAP.md](ROADMAP.md) (`0.6.0` Complete / `0.7.0` Next), [docs/compatibility.md](docs/compatibility.md), [evals/README.md](evals/README.md), [evals/runbook.md](evals/runbook.md), and the 3 lifecycle SVGs (`roadmap-timeline.svg`, `spec-to-implementation.svg`, `system-architecture.svg`).
+
+---
+
 ## [0.5.0] - 2027-01-02
 
 ### Added

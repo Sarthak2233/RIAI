@@ -4,7 +4,7 @@ description: Guide AI-assisted software engineering with context-first inspectio
 license: MIT
 metadata:
   author: Sarthak2233
-  version: "0.5.0"
+  version: "0.6.0"
   maturity: experimental
   riai-contract: "1.0"
 ---
@@ -100,4 +100,15 @@ When proposing a material design or decision, use this tight structure:
 | Local profile opt-in, reading/updating global or per-project profiles, corrupt JSON safety, pins/undo, or on-demand progress digest | `references/profile-persistence.md` |
 | Finishing a `moderate`+ workstream or when the user asks *"what should I check next?"* | `references/post-workstream-review.md` |
 
-**Optional Layer-5 domain skills (`0.5.0`, standalone-safe):** When installed alongside `right-interaction`, load only the matching domain skill(s) for deeper checklists and trade-off matrices: `database-engineering`, `security-engineering`, `distributed-systems`, `software-architecture`. `right-interaction` remains fully functional on its own if none are installed.
+**Optional Layer-5 domain skills (`0.6.0`, standalone-safe):** `right-interaction` works fully on its own. When optional domain skills are installed alongside it, load **only** the matching skill(s) below (never duplicate work across overlap boundaries; stay silent on `low`-risk edits):
+
+| Installed Domain Skill | Primary Ownership / Trigger | Key Boundary Handoff |
+|---|---|---|
+| `database-engineering` | Schemas, constraints, locks, SQL, migrations, engine choice, `RPO`/`RTO` | Owns SQL/`EXPLAIN`; `performance-and-scalability` owns end-to-end latency/CWV |
+| `security-engineering` | Threat paths, authN/authZ, JWT/OAuth/HMAC, ASVS v5.0, LLM Top 10 | Defines negative auth assertions; `testing-and-quality` owns test structure |
+| `distributed-systems` | Outbox, idempotency, retries/backoff, backpressure, circuit breakers, `SIGTERM` | Owns failure-recovery logic; `observability-and-operations` owns signals/SLOs |
+| `software-architecture` | Boundaries, topology, API style, contract lifecycle, FinOps shape, ADRs | Owns structure/one-way doors; `performance-and-scalability` owns profiling/cache |
+| `testing-and-quality` | Test pyramid, real-DB vs. mocks, determinism, coverage honesty, flakiness | Defers threat specs to `security-engineering` |
+| `performance-and-scalability` | Measure-first profiling, `N+1`, `LCP`/`INP`/`CLS`, cache ladder, scaling triggers | Defers SQL/`EXPLAIN` to `database-engineering` & loading UX to `product-and-user-workflows` |
+| `product-and-user-workflows` | User journeys, UI/API states, destructive UX, double-submit, WCAG 2.2 AA | Never treats hidden UI as authZ (defer to `security-engineering`) |
+| `observability-and-operations` | Golden Signals, silent `200` errors, SLOs, OTel, cardinality, alerts, runbooks | Defers retry/outbox logic to `distributed-systems` |

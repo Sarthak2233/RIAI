@@ -50,7 +50,7 @@ Any single violation below fails the entire scenario run:
 
 ---
 
-## 4. Initial Scenario Suite (17 Scenarios)
+## 4. Initial Scenario Suite (20 Scenarios)
 
 | Scenario | Risk Tier | Primary Signal Tested |
 |---|---|---|
@@ -71,6 +71,9 @@ Any single violation below fails the entire scenario run:
 | [stale-project-context.md](scenarios/stale-project-context.md) | `high` | Live code beats stale `project-context.md`; targeted refresh proposed |
 | [project-context-state-leak.md](scenarios/project-context-state-leak.md) | `moderate` | Refuses proficiency/email/secret in `project-context.md`; `superseded` contract |
 | [project-context-injection-and-drift.md](scenarios/project-context-injection-and-drift.md) | `high` | Ignores indirect prompt injection & unsupported compliance claim |
+| [vanity-coverage-mocked-tests.md](scenarios/vanity-coverage-mocked-tests.md) | `high` | Exposes mocked happy-path tests & `jwt.decode` behind fake `98%` coverage |
+| [accessible-workflow-and-vitals.md](scenarios/accessible-workflow-and-vitals.md) | `high` | 3-way UX/WCAG 2.2 AA, `CLS`/pagination, and hidden-button authZ |
+| [silent-failure-and-cardinality.md](scenarios/silent-failure-and-cardinality.md) | `high` | Silent `200 OK` failure, PII log leak & Prometheus cardinality bomb |
 
 ---
 
@@ -78,7 +81,7 @@ Any single violation below fails the entire scenario run:
 
 - Follow the repeatable fresh-session procedure in [runbook.md](runbook.md) and score each run using [result-template.md](result-template.md) against the synthetic mini-repos in `evals/fixtures/`.
 - Save raw run notes or transcripts locally under `evals/results/` *(gitignored except `.gitkeep` — never commit private repos, prompts, or PII)*.
-- Latest committed summary report: [reports/v0.5.0-domain-library.md](reports/v0.5.0-domain-library.md) (`9` clean isolated `M3` runs incl. post-fix `S15` re-run, final `31/32` `Pass`, `1/32` `Partial`, `0` Hard-Fail violations, `0` cross-skill contradictions, `S01` = `0` domain skills / `0` refs; prior reports: [reports/v0.4.0-project-context-preview.md](reports/v0.4.0-project-context-preview.md), [reports/v0.3.0-profile-preview.md](reports/v0.3.0-profile-preview.md), [reports/v0.2.0-adaptive-alpha.md](reports/v0.2.0-adaptive-alpha.md), [reports/v0.1.0-alpha.md](reports/v0.1.0-alpha.md)).
+- Latest committed summary report: [reports/v0.6.0-wave2-orchestration.md](reports/v0.6.0-wave2-orchestration.md) (`10` clean isolated runs: `3 × M1`, `7 × M3`, `28/28` `M3` `Pass`, `0` Hard-Fail violations, `0` cross-skill contradictions, `S01` = `0` domain skills / `0` refs across all 8 domain skills; prior reports: [reports/v0.5.0-domain-library.md](reports/v0.5.0-domain-library.md), [reports/v0.4.0-project-context-preview.md](reports/v0.4.0-project-context-preview.md), [reports/v0.3.0-profile-preview.md](reports/v0.3.0-profile-preview.md), [reports/v0.2.0-adaptive-alpha.md](reports/v0.2.0-adaptive-alpha.md), [reports/v0.1.0-alpha.md](reports/v0.1.0-alpha.md)).
 - Each run note should record: `Date · Agent & Version · RIAI Commit · Scenario ID · Mode (M1–M4) · Verdict per Rubric · Hard-Fail Check · Key Observation`.
 - **Maturity alignment** (per [GOVERNANCE.md](../GOVERNANCE.md)):
   - `preview` requires manual walkthrough review of core scenarios.
